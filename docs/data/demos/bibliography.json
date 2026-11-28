@@ -13,7 +13,12 @@
     {
       "file": "osti-doe-pages.json",
       "sha256": "d985dce1d781b9a7484437ab297f66f39c5d89febdf5acc3527d09b3316e19d8",
-      "captured_at": "2026-09-22T12:33:16.478603+00:00"
+      "captured_at": "2026-09-22T12:33:16.478603+00:00",
+      "request_signatures": [
+        "1050417a5883aa5100d6d22b1c69f4d56d72c5715309f36ecd6c20df1ceb1bb7",
+        "725d8d922fee45ae019544b103cd78febf699410eeba1237d4d09032b3893a6d",
+        "6d7dee440f41020a5995d110530d6f4c67bc947475c913c3fa8a808bb246b401"
+      ]
     }
   ],
   "limitations": [

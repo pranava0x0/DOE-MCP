@@ -13,22 +13,36 @@
     {
       "file": "doe-code-json.json",
       "sha256": "09a02ccb524f4c2f7757929d119742484fa7e44a720395a4d95eba9caa418047",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "85948f597845bbc91b3e458cb7fbdbed1f2b0d052a20861b04e4343dbdedccfd"
+      ]
     },
     {
       "file": "doe-open-data-catalog.json",
       "sha256": "e4153a473c6afd89401ea09a16617ba16736056f6b9bf524c4276d94c40728a6",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "69f271b8a6f2769945992dcfeebe2a13a93262cf07aff8327c6428c1b7fe625d"
+      ]
     },
     {
       "file": "ornl-openenergyhub.json",
       "sha256": "b475b04ed1b8c1a58a08b110c277e087c0b3f9dcf0dbbe8a9ec41bed289cd6aa",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "d40d25156324d16220468a4a6b9f275c8ac3dd729abc27011299c35fb7ae7be7",
+        "acd3dc01a54273306dba1b5e69461daf9c0f2669ab56065b1a24ce82cbb608f5"
+      ]
     },
     {
       "file": "osti-data-explorer.json",
       "sha256": "71a7e71e7056856c76fcebc8d0234e049c0109bd35e2b1777768e408072ad398",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "373cf514d3b18db00b681da006d3311b8f75c8aa44d8d47f0ef42d25cb63dd1d",
+        "d5f269a685da985b3c00f8c754a266b4f290fe4750a2eb00a73e98452cc1e8af"
+      ]
     }
   ],
   "limitations": [

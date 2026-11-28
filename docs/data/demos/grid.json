@@ -13,7 +13,11 @@
     {
       "file": "bpa-operations.json",
       "sha256": "4d69703d9b889d9a1c13fb09ec2476a79e4c0977f5f2a2b79a1fc4fd0139e394",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "21c397fa85b5ef42f8281b06cb72f057e767c2b5f187c8e76bb4a07306d4e9e3",
+        "059cd6e76b9d6100d6b18b3f3a72ce60995beca037f57635ec17d94aa0153e85"
+      ]
     }
   ],
   "limitations": [

@@ -1,0 +1,21 @@
+{
+  "note": "Recorded live from the ORNL Daymet single-pixel API by tools/record_fixtures.py --weather-points. Asheville point; original CSV preamble, citation, units and calendar retained. Existing Daymet recordings are unchanged.",
+  "recorded_at": "2026-11-28T22:09:38.123003+00:00",
+  "redaction": "Email addresses replaced with redacted@example.invalid and credential values with 'redacted' at record time. Field shapes and lengths are otherwise the publisher's.",
+  "interactions": [
+    {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data",
+      "params": {
+        "lat": "35.5951",
+        "lon": "-82.5515",
+        "vars": "tmax",
+        "start": "2024-12-26",
+        "end": "2024-12-31"
+      },
+      "headers": {
+        "content-type": "text/csv; charset=utf-8"
+      },
+      "body": "Latitude: 35.5951  Longitude: -82.5515\nX & Y on Lambert Conformal Conic: 1509971.38 -574827.63\nTile: 11209\nElevation: 666 meters\nAll years; all variables; Daymet Software Version 4.0\nHow to cite: Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129\nyear,yday,tmax (deg c)\n2024,361,11.67\n2024,362,7.86\n2024,363,13.78\n2024,364,15.01\n2024,365,15.26\n"
+    }
+  ]
+}

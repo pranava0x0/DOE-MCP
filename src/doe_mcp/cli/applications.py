@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 from ..adapters.base import close_shared_client
-from ..applications import bpa_observations, dockets, energy_assumptions, forecast, forecast_panel, gcam, research_linkage, weather
+from ..applications import bpa_observations, dockets, energy_assumptions, forecast, forecast_panel, gcam, research_linkage, weather, weather_points
 from ..applications.samples import APPLICATIONS
 from ..applications.bundle import Run, export_bundle
 from ..core.credentials import Credentials
@@ -50,7 +50,7 @@ async def execute(args):
         return forecast_panel.build(args.plan.read_bytes(), args.actuals.read_bytes(), args.forecasts.read_bytes())
     if args.live:
         source = getattr(args, "source", "")
-        server = {"forecast-benchmark": "doe-energy-data", "weather-package": "doe-earth",
+        server = {"forecast-benchmark": "doe-energy-data", "weather-package": "doe-earth", weather_points.NAME: "doe-earth",
                   "docket-tracker": "doe-research", gcam.NAME: "doe-mcp", "research-linkage": "doe-research", "energy-assumptions": "doe-energy-tech"}[args.application]
         creds = Credentials(values={}, path=Path("/nonexistent"), file_exists=False)
         if args.application == "docket-tracker" and source == "regulations":
@@ -73,9 +73,13 @@ async def execute(args):
                                          timezone_name=args.actual_timezone, intervals=args.intervals)
         elif args.application == "weather-package":
             files = await weather.build(run, latitude=args.latitude, longitude=args.longitude, start=args.start, end=args.end, variables=args.variables)
+        elif args.application == weather_points.NAME:
+            plan = json.loads(args.plan.read_bytes()) if args.plan else None
+            files = await weather_points.build(run, plan=plan)
         elif args.application == "energy-assumptions":
             filters = json.loads(args.filters) if args.filters is not None else None
-            files = await energy_assumptions.build(run, edition=args.edition, filters=filters, rows=args.rows, offset=args.offset)
+            files = await energy_assumptions.build(run, edition=args.edition, filters=filters, rows=args.rows, offset=args.offset,
+                complete=args.complete, row_budget=args.row_budget, page_budget=args.page_budget, request_limit=args.request_limit)
         elif args.application == gcam.NAME:
             plan = gcam.validate_plan(json.loads(args.plan.read_bytes())) if args.plan else None
             files = await gcam.build(run, plan=plan)
@@ -147,11 +151,17 @@ def register(sub):
             parser.add_argument("--start", default="2024-12-26")
             parser.add_argument("--end", default="2024-12-31")
             parser.add_argument("--variables", default="tmax")
+        elif name == weather_points.NAME:
+            parser.add_argument("--plan", type=Path, help="JSON point plan; default packages the two recorded points")
         elif name == "energy-assumptions":
             parser.add_argument("--edition", type=int, default=2024, help="explicit supported edition; recorded preset is ATB 2024 v4.0.0")
             parser.add_argument("--filters", help="JSON object of exact publisher dimension text or null")
             parser.add_argument("--rows", type=int, default=10)
             parser.add_argument("--offset", type=int, default=0)
+            parser.add_argument("--complete", action="store_true", help="collect from offset zero until complete or a budget ends")
+            parser.add_argument("--row-budget", type=int, default=500)
+            parser.add_argument("--page-budget", type=int, default=10)
+            parser.add_argument("--request-limit", type=int, default=4, help="HTTP attempts including retries/redirects; cache hits cost zero")
         elif name == gcam.NAME:
             parser.add_argument("--plan", type=Path, help="JSON selections and side-by-side pairs; default is the recorded GCAM preset")
         elif name == "research-linkage":

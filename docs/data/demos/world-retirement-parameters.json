@@ -13,7 +13,16 @@
     {
       "file": "gcam-power.json",
       "sha256": "7485cdd26030b7c15f0812c534223aca205cba855c96bd61c767668207b9cbc8",
-      "captured_at": "2026-11-10T04:46:58.079479+00:00"
+      "captured_at": "2026-11-10T04:46:58.079479+00:00",
+      "request_signatures": [
+        "3c4a47300085ae54697299617546c89baf1fd1e2a0d9a161745443e35fb4c236",
+        "e8c4b1a621a49ff4476bb3a1471ccb45626c5ad2f8849666fc06ec5e829b1b09",
+        "c810c73620e9e3bf012e02985eac93a71d0d5998a61e026e7a71cc18781d6070",
+        "22020282794d19cb84a0791b805c2b13faf4b84d5481645805c269833701d9be",
+        "a204cc5a722a07f69277c2439325021eea327559dac67ac38d14bca5d8a08c9a",
+        "0d76376954709d750a83b4f99497a17a0a7d3ed251fd5a35ec5fbd010ecdbb32",
+        "d2f4a0589bd8db44c7050ea8de4d1e2e5213d4965f2ddf5ad3af1de289cfa9e1"
+      ]
     }
   ],
   "answer": "6 of 35 technology-period rows provide both parameters. The remaining 29 leave half-life blank.",
