@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .core.envelope import Envelope
+from .atb_export import collect as collect_atb
 from .core.errors import SourceUnavailable
 from .core.registry import DeclaredState
 from . import daymet_package
@@ -42,6 +43,11 @@ CASES = {
     "earth": ("Environmental study brief", "Find permafrost datasets and inspect modelled weather at Oak Ridge."),
     "global-climate-archive": ("Find Canadian climate simulations", "What historical near-surface air temperature output does ORNL index for CanESM5?"),
     "materials": ("Materials evidence sheet", "Inspect a computed GaN structure and a separate basis-set example."),
+    "weather-points": ("Package weather for two points", "Can two Daymet extracts retain separate calendars, units and file evidence?"),
+    "weather-points-budget": ("When a weather plan stops early", "Which point remains unread when a two-point plan has one HTTP attempt?"),
+    "atb-export": ("Export all matching ATB assumptions", "Can a bounded export retain every qualified row and its page evidence?"),
+    "atb-export-budget": ("When an ATB export stops early", "What remains unread when a ten-row budget stops a 56-row selection?"),
+    "research-relationships": ("Trace a publisher DOI relationship", "Does an EAGLE-I IsPartOf assertion identify a unique record across DOE catalogs?"),
     "atb-assumptions": ("ATB assumptions across editions", "What fixed O&M does each ATB edition assign to the same qualified offshore-wind case?"),
 }
 
@@ -64,7 +70,10 @@ CASE_SKILLS = {
     "outage-history": "grid-status-brief", "grid": "grid-status-brief",
     "eia": "grid-status-brief", "site": "energy-project-site-screen",
     "blocked": "energy-project-site-screen", "earth": "environmental-study-brief",
-    "materials": "materials-structure-and-code", "facility-status": None,
+    "materials": "materials-structure-and-code", "facility-status": "read-facility-status",
+    "weather-points": "package-multiple-weather-points", "weather-points-budget": "package-multiple-weather-points",
+    "atb-export": "export-atb-selection", "atb-export-budget": "export-atb-selection",
+    "research-relationships": "trace-research-relationships",
     "atb-assumptions": "atb-assumptions",
 }
 """The skill each walkthrough exercises; None for a tool-only demo. The
@@ -108,6 +117,8 @@ async def run_workflow(ctx: RuntimeContext, case: str, *, mode: str = "recorded"
     limits: list[str] = []
     drafts: list[dict] = []
     worksheet = None
+    export = None
+    weather_package = None
 
     async def call(tool_name: str, **args) -> Envelope:
         env = await tool_spec(tool_name).fn(ctx, **args)
@@ -218,6 +229,11 @@ async def run_workflow(ctx: RuntimeContext, case: str, *, mode: str = "recorded"
         board = await call("compute.facility_status")
         if not board.data["systems"]:
             raise SourceUnavailable("the status board returned no systems")
+        worksheet = {"caption": "Facility status evidence clocks", "columns": [
+            "Record kind", "Record ID", "Publisher change or start time", "Step 1 evidence ID"],
+            "rows": [["System" if "@" not in e.record_id else "Planned outage",
+                      e.record_id, e.effective_at, e.id] for e in board.evidence],
+            "evidence_note": "Each evidence ID refers to step 1. The source reference selects the separate board or planned-outage fetch metadata. Publisher times have no stated zone."}
         limits += ["One facility. ALCF and OLCF are registered and not read here; their absence says nothing about whether they are up.",
                    "Status is not queue position, allocation or permission to run a job.",
                    "The board's timestamps carry no time zone, and updated_at is the last change, not the last check. This is a recorded board, not current status."]
@@ -277,6 +293,72 @@ async def run_workflow(ctx: RuntimeContext, case: str, *, mode: str = "recorded"
                    start="2023-06-01", end="2023-06-05", variables="prcp,tmax,tmin")
         limits += ["The dataset search and Oak Ridge weather example are independent; no geographic or temporal relationship is asserted.",
                    "Daymet values are modelled grid-cell estimates, not station observations."]
+    elif case in {"weather-points", "weather-points-budget"}:
+        from types import SimpleNamespace
+        from .applications import weather_points
+        plan = copy.deepcopy(weather_points.PRESET)
+        if case == "weather-points-budget":
+            plan["request_limit"] = 1
+        run = SimpleNamespace(ctx=ctx, call=call, report={"steps": steps, "limitations": []})
+        await weather_points.build(run, plan=plan)
+        weather_package = {k: v for k, v in run.report.items() if k not in {"steps", "limitations"}}
+        weather_package["evidence_document"] = case + ".json"
+        answer = (f"Package {weather_package['status']}: {weather_package['completed_points']} of "
+                  f"{weather_package['requested_points']} points completed, using {weather_package['requests_used']} "
+                  f"of {weather_package['request_limit']} HTTP attempts. Each complete point has five daily maxima; December 31 is absent in Daymet's leap-year calendar.")
+        worksheet = {"caption": "Weather point package receipts", "columns": [
+            "Point", "Requested latitude", "Requested longitude", "Status", "Daily rows", "Units", "Evidence step"],
+            "rows": [[p["label"], p["latitude"], p["longitude"], p["status"].replace("_", " "), p["row_count"],
+                      "; ".join(c["units"] for c in p["columns"]) if p["columns"] else None,
+                      p["step"] + 1 if p["step"] is not None else None] for p in weather_package["points"]],
+            "evidence_note": "Step numbers identify the original point envelopes in the JSON. Unknown means the request budget left the point unread."}
+        limits += run.report["limitations"]
+        limits.append("This walkthrough exports receipts and evidence. The multi-point application on the Applications page supplies the per-point CSV/Croissant files, plan, point manifest and full bundle.")
+    elif case in {"atb-export", "atb-export-budget"}:
+        filters = {"technology": "OffShoreWind", "core_metric_parameter": "Fixed O&M",
+                   "scenario": "Moderate", "core_metric_variable": "2035"}
+        export, pages = await collect_atb(call, edition=2024, filters=filters,
+            rows=50, row_budget=100 if case == "atb-export" else 10, page_budget=2, request_limit=4)
+        answer = (f"Export {export['status']}: {export['returned']} of {export['total_matches']} matching rows. "
+                  f"Stop reason: {export['stop_reason'].replace('_', ' ')}. All financial and resource cases remain distinct.")
+        worksheet = {"caption": "ATB export page receipts", "columns": [
+            "Step", "Offset", "Returned", "Total matches", "Page coverage", "Asset SHA-256"],
+            "rows": [[i, p.data["offset"], p.data["returned"], p.data["total_matches"],
+                      p.coverage.pagination.value, p.data["asset_sha256"]] for i, p in enumerate(pages, 1)],
+            "evidence_note": "Step numbers identify the original envelopes in the JSON. Each exported record retains its row number and that step's evidence ID."}
+        limits += ["Completeness applies only to the exact filters in ATB 2024, not the whole release or other editions.",
+                   "Multiple matches are separate assumptions. Exporting them does not select a financial case or a resource class.",
+                   "Row, page and HTTP attempt budgets are independent. Cached pages use no HTTP attempts; an exhausted budget leaves an incomplete export.",
+                   "All rows retain their original qualifiers, units, nulls and source evidence. Monetary values retain the edition's currency basis."]
+    elif case == "research-relationships":
+        found = await call("research.search_datasets", query="EAGLE-I", rows=2, detailed=True)
+        origins = [(record, assertion) for record in found.data["datasets"]
+                   for assertion in record.get("related_artifacts", {}).get("assertions", [])
+                   if assertion["target_namespace"] == "doi"]
+        if not origins:
+            raise SourceUnavailable("no typed publisher DOI assertion was returned")
+        record, assertion = origins[0]
+        origin = next(e for e in found.evidence if e.record_id == record["id"])
+        resolved = await call("research.resolve_doi", doi=assertion["target_identifier"],
+                              request_limit=4, rows=5, page_budget=1)
+        data = resolved.data
+        entries = []
+        sources = {p.id: p.source_id for p in resolved.provenance}
+        for candidate in data["candidates"]:
+            evidence = next(e for e in resolved.evidence if e.record_id == candidate["record_id"]
+                            and sources[e.source_ref] == candidate["source_id"])
+            entries.append([record["id"], assertion["relationship"], data["target_identifier"],
+                            origin.id, candidate["source_id"], candidate["record_id"], evidence.id])
+        worksheet = {"caption": "Publisher assertion and DOI candidates", "columns": [
+            "Origin record", "Publisher relationship", "Target DOI", "Step 1 evidence ID",
+            "Candidate source", "Candidate record", "Step 2 evidence ID"], "rows": entries,
+            "evidence_note": "The origin assertion is in step 1; candidate records and their source evidence are in step 2. Matching a DOI does not verify the publisher's relationship."}
+        answer = (f"Publisher relationship: {assertion['relationship']}. DOI lookup is {data['status']}: "
+                  f"{len(data['candidates'])} source-scoped candidates; search complete: {data['search_complete']}. No candidate is chosen automatically.")
+        limits += ["The typed relationship is a publisher assertion, not an independently verified scientific dependency.",
+                   "The example follows the first typed DOI assertion in returned order and retains its origin. It does not infer links from titles or topics.",
+                   "One hop across four fixed catalogs only. No DOI target, repository content or returned relationship is fetched.",
+                   "Unresolved means unresolved in this bounded scope. Multiple source-scoped candidates remain ambiguous even when their DOI agrees."]
     elif case == "atb-assumptions":
         filters = {"technology": "OffShoreWind", "techdetail": "Class3",
                    "techdetail2": "Fixed-Bottom", "resourcedetail": "Class3",
@@ -311,6 +393,7 @@ async def run_workflow(ctx: RuntimeContext, case: str, *, mode: str = "recorded"
         await call("chemistry.get_basis_set", name="6-31g", output_format="nwchem", elements="H,C,O")
         limits += ["Computed structures are not experimental validation.",
                    "The H/C/O basis set is a separate chemistry example, not a recommendation for gallium nitride."]
+    from .replay import used_fixtures
     clock = f"{ctx.sources.revision}T00:00:00Z"
     return {
         "format_version": "1", "case": case, "title": CASES[case][0], "question": CASES[case][1],
@@ -320,8 +403,9 @@ async def run_workflow(ctx: RuntimeContext, case: str, *, mode: str = "recorded"
         "timestamp_note": ("Envelope retrieval timestamps use a fixed replay clock, not publisher retrieval times. "
                            "Actual fixture capture times appear in the manifest; null means unrecorded."
                            if mode == "recorded" else "Retrieval timestamps come from the fetch; cached results retain their original time."),
-        "fixtures": [f for f in (fixtures or []) if f["file"].removesuffix(".json") in
-                     {source["source_id"] for step in steps for source in step["envelope"]["provenance"]}],
+        "fixtures": used_fixtures(ctx, fixtures or []),
+        **({"weather_package": weather_package} if weather_package is not None else {}),
+        **({"export": export} if export is not None else {}),
         **({"answer": answer} if answer is not None else {}),
         "limitations": limits,
         "steps": freeze(steps, clock) if mode == "recorded" else steps,

@@ -8,7 +8,7 @@
     "labs": 17,
     "capabilities": 60,
     "capabilities_served": 43,
-    "skills": 33,
+    "skills": 37,
     "program_offices": 19,
     "pmas": 4,
     "servers_shipping": 11,
@@ -809,6 +809,13 @@
       ]
     },
     {
+      "name": "export-atb-selection",
+      "summary": "Use when exporting every matching ATB assumption under explicit row, page and request budgets while retaining qualifiers and evidence.",
+      "servers": [
+        "doe-energy-tech"
+      ]
+    },
+    {
       "name": "find-doe-data",
       "summary": "Find whether the US Department of Energy publishes a given kind of data, where it lives, and how to actually get at it \u2014 ending in a real locator or in a named reason there is not one.",
       "servers": [
@@ -952,6 +959,20 @@
       ]
     },
     {
+      "name": "package-multiple-weather-points",
+      "summary": "Use when packaging Daymet weather for several points with separate CSVs, field metadata, calendar checks, source evidence and one request budget.",
+      "servers": [
+        "doe-earth"
+      ]
+    },
+    {
+      "name": "read-facility-status",
+      "summary": "Use when interpreting a NERSC status board and planned outages without inferring queue access, job permission or other facilities' availability.",
+      "servers": [
+        "doe-research"
+      ]
+    },
+    {
       "name": "read-geothermal-grades",
       "summary": "Use when working with GCAM inputs on this question: How much heat input does the model assign to Japan's second hydrothermal grade?.",
       "servers": [
@@ -994,6 +1015,13 @@
       "servers": [
         "doe-economy",
         "doe-water"
+      ]
+    },
+    {
+      "name": "trace-research-relationships",
+      "summary": "Use when checking whether DOE catalog records carry an explicit paper, dataset or software relationship and resolving a publisher-supplied DOI.",
+      "servers": [
+        "doe-research"
       ]
     },
     {

@@ -1,0 +1,37 @@
+checked:
+- task: 1
+  case: weather-points
+  expect_report:
+    weather_package.status: complete
+    weather_package.completed_points: 2
+    weather_package.points.0.row_count: 5
+    weather_package.points.1.row_count: 5
+- task: 2
+  case: weather-points-budget
+  expect_report:
+    weather_package.status: incomplete
+    weather_package.requests_used: 1
+    weather_package.completed_points: 1
+    weather_package.points.1.status: not_read_budget
+    weather_package.points.1.row_count: null
+- task: 3
+  case: weather-points
+  expect_report:
+    steps.1.envelope.data.latitude: 35.5951
+    steps.1.envelope.data.longitude: -82.5515
+    steps.1.envelope.data.columns.0.units: deg c
+    steps.1.envelope.data.dates_absent:
+    - '2024-12-31'
+- task: 4
+  case: weather-points
+  expect_report:
+    steps.0.envelope.data.days.0.values.tmax: 14.51
+    steps.1.envelope.data.days.0.values.tmax: 11.67
+    weather_package.points.0.step: 0
+    weather_package.points.1.step: 1
+reader: []
+workflows:
+- task: 1
+  case: weather-points
+- task: 2
+  case: weather-points-budget

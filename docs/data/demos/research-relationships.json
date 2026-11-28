@@ -1,0 +1,676 @@
+{
+  "format_version": "1",
+  "case": "research-relationships",
+  "title": "Trace a publisher DOI relationship",
+  "question": "Does an EAGLE-I IsPartOf assertion identify a unique record across DOE catalogs?",
+  "mode": "recorded",
+  "simulation": false,
+  "registry_revision": "2026-11-21",
+  "generated_at": null,
+  "replay_clock": "2026-11-21T00:00:00Z",
+  "timestamp_note": "Envelope retrieval timestamps use a fixed replay clock, not publisher retrieval times. Actual fixture capture times appear in the manifest; null means unrecorded.",
+  "fixtures": [
+    {
+      "file": "research-relationships.json",
+      "sha256": "9996e9d9f8a64cfc0e393f93bf45e059175ff66bc009febba7194bb647dee503",
+      "captured_at": "2026-11-22T06:42:31.231247+00:00",
+      "request_signatures": [
+        "491514678a562414ac6155d78f6730b6116fe0e8fd0b8ca614ae93d65fad24f9",
+        "0468e17279b3607073a3ea51a95d16ad39d06ef190ff86ef559c8ddf7008e4c0",
+        "5e7caa9e91778a79b0978896e21d7de598a16e61a49579a7e379d746cd717dd2",
+        "fe817515e80cdbd8bdf3d0e6159588f6ef1f1bca225ece48e6e1c66a3bed54b5",
+        "6ec878547e3afd210c7f5505a7e84ac0fbb97326020c03112a67dfffd00a3605"
+      ]
+    }
+  ],
+  "answer": "Publisher relationship: IsPartOf. DOI lookup is ambiguous: 2 source-scoped candidates; search complete: True. No candidate is chosen automatically.",
+  "limitations": [
+    "The typed relationship is a publisher assertion, not an independently verified scientific dependency.",
+    "The example follows the first typed DOI assertion in returned order and retains its origin. It does not infer links from titles or topics.",
+    "One hop across four fixed catalogs only. No DOI target, repository content or returned relationship is fetched.",
+    "Unresolved means unresolved in this bounded scope. Multiple source-scoped candidates remain ambiguous even when their DOI agrees."
+  ],
+  "steps": [
+    {
+      "tool": "research.search_datasets",
+      "args": {
+        "query": "EAGLE-I",
+        "rows": 2,
+        "detailed": true
+      },
+      "envelope": {
+        "data": {
+          "datasets": [
+            {
+              "id": "1975203",
+              "title": "EAGLE-I Power Outage Data Information",
+              "authors": [
+                "Tansakul, Varisara [ORNL-OLCF]",
+                "Myers, Aaron",
+                "Tennille, Sarah",
+                "Denman, Matthew",
+                "Hamaker, Alec"
+              ],
+              "publication_date": "2023-05-25",
+              "product_type": "Dataset",
+              "authors_truncated": 13,
+              "doi": "10.13139/ORNLNCCS/1975203",
+              "research_orgs": [
+                "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States). Oak Ridge Leadership Computing Facility (OLCF)",
+                "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)"
+              ],
+              "site_code": "ORNL-OLCF",
+              "related_artifacts": {
+                "assertions": [],
+                "unparsed_count": 0
+              },
+              "description": "This DOI contains information on the EAGLE-I power outage dataset and serves as a blanket DOI for all EAGLE-I historic data. Historic power outage data from specific years have been linked to this DOI.",
+              "subjects": [
+                "24 POWER TRANSMISSION AND DISTRIBUTION",
+                "Metadata, Electric Customer Outages, EAGLE-I"
+              ],
+              "sponsor_orgs": [
+                "Office of Electricity Delivery and Energy Reliability (OE), Infrastructure Security and Energy Restoration (ISER) (OE-30)",
+                "Department of Energy\u00e2\u0080\u0099s Office of Cybersecurity Energy Security and Emergency Response (CESER)"
+              ],
+              "site_url": "https://doi.ccs.ornl.gov/ui/doi/436",
+              "source_id": "osti-data-explorer"
+            },
+            {
+              "id": "2297398",
+              "title": "EAGLE-I Power Outage Data 2023",
+              "authors": [
+                "Tansakul, Varisara [Oak Ridge National Laboratory]",
+                "Myers, Aaron [Oak Ridge National Laboratory]",
+                "Tennille, Sarah [Oak Ridge National Laboratory]",
+                "Broughton, Mitchell [Oak Ridge National Laboratory]",
+                "Denman, Matthew [Oak Ridge National Laboratory]"
+              ],
+              "publication_date": "2024-02-11",
+              "product_type": "Dataset",
+              "authors_truncated": 8,
+              "doi": "10.13139/OLCF/2297398",
+              "research_orgs": [
+                "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)"
+              ],
+              "site_code": "ORNL-OLCF",
+              "related_artifacts": {
+                "assertions": [
+                  {
+                    "relationship": "IsPartOf",
+                    "target_namespace": "doi",
+                    "target_identifier": "10.13139/ornlnccs/1975203",
+                    "origin_field": "related_identifiers/0",
+                    "publisher_value": "CURATED; IsPartOf; {\"related_identifier\" : \"10.13139/ORNLNCCS/1975203\", \"related_identifier_type\" : \"DOI\", \"relation_type\" : \"IsPartOf\", \"title\" : \"EAGLE-I Power Outage Data Information\", \"source_name\" : [\"Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States). Oak Ridge Leadership Computing Facility (OLCF); Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)\"], \"publication_date\" : \"2023-01-01T05:00:00Z\", \"optional_data_json_string\" : \"{\\\"author1LastName\\\": \\\"Tansakul\\\", \\\"author2LastName\\\": \\\"Myers\\\", \\\"author3LastName\\\": \\\"Tennille\\\", \\\"author1FirstName\\\": \\\"Varisara\\\", \\\"author2FirstName\\\": \\\"Aaron\\\", \\\"author3FirstName\\\": \\\"Sarah\\\", \\\"crossrefProductType\\\": \\\"dataset\\\"}\"}"
+                  }
+                ],
+                "unparsed_count": 0
+              },
+              "description": "The provided EAGLE-I historic dataset includes 1 year of power outage information at the county level for 2023 at 15-minute intervals collected by the EAGLE-I program at ORNL. The data has been collected from utility's public outage maps using an ETL process. The dataset details FIPS code, county name, state name, total number of customers without power, and a date/timestamp. Also included is the EAGLE-I coverage of each state for each year. For detailed metadata, refer to the metadata DOI.",
+              "subjects": [
+                "24 POWER TRANSMISSION AND DISTRIBUTION",
+                "EAGLE-I",
+                "Electric Customer Outages"
+              ],
+              "sponsor_orgs": [
+                "Office of Electricity Delivery and Energy Reliability (OE), Infrastructure Security and Energy Restoration (ISER) (OE-30)",
+                "Department of Energy Office of Cybersecurity Energy Security and Emergency Response"
+              ],
+              "site_url": "https://doi.ccs.ornl.gov/dataset/2e1dac8d-800d-5e09-812e-8abf52f11e27",
+              "source_id": "osti-data-explorer"
+            }
+          ],
+          "record_count": 2,
+          "total_matches": 9,
+          "note": "These are metadata records pointing at data held elsewhere. DOE Data Explorer hosts nothing itself: use the DOI or landing page in access_recipes to reach the actual data, and expect some repositories to require an account this record does not mention."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "osti-data-explorer",
+            "steward": "Office of Scientific and Technical Information",
+            "system": "DOE Data Explorer",
+            "dataset": "DOE Data Explorer",
+            "dataset_version": "current",
+            "authority_level": "official_secondary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "1975203",
+            "locator": "https://www.osti.gov/dataexplorer/biblio/1975203",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2023-05-26T18:14:12Z",
+            "transformations": [
+              "normalize"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_02",
+            "source_ref": "source_01",
+            "record_id": "2297398",
+            "locator": "https://www.osti.gov/dataexplorer/biblio/2297398",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2026-11-04T06:57:43Z",
+            "transformations": [
+              "normalize"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "truncated",
+          "source_claim": "partial",
+          "result": "hit",
+          "sources_searched": [
+            "osti-data-explorer"
+          ],
+          "known_limitations": [
+            "A record's `site_url` points wherever the submitting repository said, and that host is outside this source's egress allowlist. The URL is returned as data and never fetched.",
+            "Coverage depends on submission. A repository that never registered its datasets with OSTI is invisible here however public it is, so an empty result is a statement about registration, not about existence.",
+            "Points at data, never holds it. A DDE record answers \"where is this dataset and what is its DOI\"; reaching the bytes is a second step, and one that may need an account the record does not mention.",
+            "`site_ownership_code` is the field that makes single-repository views possible (DOE-GDR returns 1,035 records, checked live 2026-09-02) but its vocabulary is OSTI's own and is not published as an enumerable list. Codes are discovered from returned records, not from a dictionary."
+          ]
+        },
+        "warnings": [
+          {
+            "code": "terms_note",
+            "message": "No published rate limit, same as the rest of the OSTI family.",
+            "source_id": "osti-data-explorer"
+          },
+          {
+            "code": "derived_layer",
+            "message": "Dataset discovery returns catalog metadata, not measurements. For user-facility raw data \u2014 beamlines, reactors, tokamaks \u2014 there is generally nothing to find: that data is proposal-gated by design and is not a coverage gap here.",
+            "source_id": "osti-data-explorer"
+          }
+        ],
+        "access_recipes": [
+          {
+            "kind": "doi",
+            "uri": "https://doi.org/10.13139/ORNLNCCS/1975203",
+            "label": "EAGLE-I Power Outage Data Information",
+            "instructions": null,
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "fulltext_pdf",
+            "uri": "https://www.osti.gov/dataexplorer/servlets/purl/1975203",
+            "label": "Full text (OSTI)",
+            "instructions": null,
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "landing_page",
+            "uri": "https://doi.ccs.ornl.gov/ui/doi/436",
+            "label": "Dataset landing page",
+            "instructions": "The repository that actually holds this data. It may require an account the catalog record does not mention.",
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "doi",
+            "uri": "https://doi.org/10.13139/OLCF/2297398",
+            "label": "EAGLE-I Power Outage Data 2023",
+            "instructions": null,
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "fulltext_pdf",
+            "uri": "https://www.osti.gov/dataexplorer/servlets/purl/2297398",
+            "label": "Full text (OSTI)",
+            "instructions": null,
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "landing_page",
+            "uri": "https://doi.ccs.ornl.gov/dataset/2e1dac8d-800d-5e09-812e-8abf52f11e27",
+            "label": "Dataset landing page",
+            "instructions": "The repository that actually holds this data. It may require an account the catalog record does not mention.",
+            "requires_account": false,
+            "approximate_size": null
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "research.search_datasets",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    },
+    {
+      "tool": "research.resolve_doi",
+      "args": {
+        "doi": "10.13139/ornlnccs/1975203",
+        "request_limit": 4,
+        "rows": 5,
+        "page_budget": 1
+      },
+      "envelope": {
+        "data": {
+          "target_namespace": "doi",
+          "target_identifier": "10.13139/ornlnccs/1975203",
+          "status": "ambiguous",
+          "candidates": [
+            {
+              "node_id": "osti-data-explorer:1975203",
+              "source_id": "osti-data-explorer",
+              "record_id": "1975203",
+              "record_indices": [
+                1
+              ]
+            },
+            {
+              "node_id": "osti-gov-records:1975203",
+              "source_id": "osti-gov-records",
+              "record_id": "1975203",
+              "record_indices": [
+                0
+              ]
+            }
+          ],
+          "records": [
+            {
+              "id": "1975203",
+              "title": "EAGLE-I Power Outage Data Information",
+              "authors": [
+                "Tansakul, Varisara [ORNL-OLCF]",
+                "Myers, Aaron",
+                "Tennille, Sarah",
+                "Denman, Matthew",
+                "Hamaker, Alec"
+              ],
+              "publication_date": "2023-05-26",
+              "product_type": "Dataset",
+              "authors_truncated": 13,
+              "doi": "10.13139/ORNLNCCS/1975203",
+              "report_number": "None",
+              "research_orgs": [
+                "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States). Oak Ridge Leadership Computing Facility (OLCF)",
+                "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)"
+              ],
+              "related_artifacts": {
+                "assertions": [],
+                "unparsed_count": 0
+              },
+              "description": "This DOI contains information on the EAGLE-I power outage dataset and serves as a blanket DOI for all EAGLE-I historic data. Historic power outage data from specific years have been linked to this DOI.",
+              "subjects": [
+                "24 POWER TRANSMISSION AND DISTRIBUTION",
+                "Metadata, Electric Customer Outages, EAGLE-I"
+              ],
+              "sponsor_orgs": [
+                "Office of Electricity Delivery and Energy Reliability (OE), Infrastructure Security and Energy Restoration (ISER) (OE-30)",
+                "Department of Energy\u00e2\u0080\u0099s Office of Cybersecurity Energy Security and Emergency Response (CESER)"
+              ],
+              "source_id": "osti-gov-records"
+            },
+            {
+              "id": "1975203",
+              "title": "EAGLE-I Power Outage Data Information",
+              "authors": [
+                "Tansakul, Varisara [ORNL-OLCF]",
+                "Myers, Aaron",
+                "Tennille, Sarah",
+                "Denman, Matthew",
+                "Hamaker, Alec"
+              ],
+              "publication_date": "2023-05-25",
+              "product_type": "Dataset",
+              "authors_truncated": 13,
+              "doi": "10.13139/ORNLNCCS/1975203",
+              "research_orgs": [
+                "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States). Oak Ridge Leadership Computing Facility (OLCF)",
+                "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)"
+              ],
+              "site_code": "ORNL-OLCF",
+              "related_artifacts": {
+                "assertions": [],
+                "unparsed_count": 0
+              },
+              "description": "This DOI contains information on the EAGLE-I power outage dataset and serves as a blanket DOI for all EAGLE-I historic data. Historic power outage data from specific years have been linked to this DOI.",
+              "subjects": [
+                "24 POWER TRANSMISSION AND DISTRIBUTION",
+                "Metadata, Electric Customer Outages, EAGLE-I"
+              ],
+              "sponsor_orgs": [
+                "Office of Electricity Delivery and Energy Reliability (OE), Infrastructure Security and Energy Restoration (ISER) (OE-30)",
+                "Department of Energy\u00e2\u0080\u0099s Office of Cybersecurity Energy Security and Emergency Response (CESER)"
+              ],
+              "site_url": "https://doi.ccs.ornl.gov/ui/doi/436",
+              "source_id": "osti-data-explorer"
+            }
+          ],
+          "search_scope": [
+            {
+              "source_id": "osti-gov-records",
+              "pages": [
+                {
+                  "page": 1,
+                  "rows": 5,
+                  "total_matches": 1,
+                  "returned": 1,
+                  "pagination": "complete",
+                  "requests_used": 1,
+                  "repeated_records": false
+                }
+              ],
+              "status": "complete",
+              "requests_used": 1
+            },
+            {
+              "source_id": "osti-doe-pages",
+              "pages": [
+                {
+                  "page": 1,
+                  "rows": 5,
+                  "total_matches": 0,
+                  "returned": 0,
+                  "pagination": "complete",
+                  "requests_used": 1,
+                  "repeated_records": false
+                }
+              ],
+              "status": "complete",
+              "requests_used": 1
+            },
+            {
+              "source_id": "osti-data-explorer",
+              "pages": [
+                {
+                  "page": 1,
+                  "rows": 5,
+                  "total_matches": 1,
+                  "returned": 1,
+                  "pagination": "complete",
+                  "requests_used": 1,
+                  "repeated_records": false
+                }
+              ],
+              "status": "complete",
+              "requests_used": 1
+            },
+            {
+              "source_id": "osti-doe-code",
+              "pages": [
+                {
+                  "page": 1,
+                  "rows": 5,
+                  "total_matches": 0,
+                  "returned": 0,
+                  "pagination": "complete",
+                  "requests_used": 1,
+                  "repeated_records": false
+                }
+              ],
+              "status": "complete",
+              "requests_used": 1
+            }
+          ],
+          "search_complete": true,
+          "request_limit": 4,
+          "requests_used": 4,
+          "request_accounting": "HTTP attempts including retries and redirects; replay counts recorded fetches; cache hits use zero requests",
+          "note": "Only exact normalized returned DOIs are candidates. Multiple source-scoped records are ambiguous. Empty or unresolved is limited to these catalogs; no target URLs or relationships are fetched."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "osti-gov-records",
+            "steward": "Office of Scientific and Technical Information",
+            "system": "OSTI.GOV Search API",
+            "dataset": "OSTI.GOV Search API",
+            "dataset_version": "current",
+            "authority_level": "primary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          },
+          {
+            "id": "source_02",
+            "source_id": "osti-doe-pages",
+            "steward": "Office of Scientific and Technical Information",
+            "system": "DOE PAGES (Public Access Gateway for Energy and Science)",
+            "dataset": "DOE PAGES (Public Access Gateway for Energy and Science)",
+            "dataset_version": "current",
+            "authority_level": "primary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          },
+          {
+            "id": "source_03",
+            "source_id": "osti-data-explorer",
+            "steward": "Office of Scientific and Technical Information",
+            "system": "DOE Data Explorer",
+            "dataset": "DOE Data Explorer",
+            "dataset_version": "current",
+            "authority_level": "official_secondary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          },
+          {
+            "id": "source_04",
+            "source_id": "osti-doe-code",
+            "steward": "Office of Scientific and Technical Information",
+            "system": "DOE CODE",
+            "dataset": "DOE CODE",
+            "dataset_version": "current",
+            "authority_level": "primary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "1975203",
+            "locator": "https://www.osti.gov/biblio/1975203",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2023-05-26T22:14:12Z",
+            "transformations": [
+              "normalize"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_02",
+            "source_ref": "source_03",
+            "record_id": "1975203",
+            "locator": "https://www.osti.gov/dataexplorer/biblio/1975203",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2023-05-26T18:14:12Z",
+            "transformations": [
+              "normalize"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "complete",
+          "source_claim": "partial",
+          "result": "hit",
+          "sources_searched": [
+            "osti-gov-records",
+            "osti-doe-pages",
+            "osti-data-explorer",
+            "osti-doe-code"
+          ]
+        },
+        "warnings": [
+          {
+            "code": "terms_note",
+            "message": "No published rate limit means none of us knows what the real one is. If OSTI ever publishes one, or answers an email about it, this field becomes a number and the politeness budget follows it.",
+            "source_id": "osti-gov-records"
+          },
+          {
+            "code": "terms_note",
+            "message": "No published rate limit, same as the rest of the OSTI family.",
+            "source_id": "osti-doe-pages"
+          },
+          {
+            "code": "terms_note",
+            "message": "No published rate limit, same as the rest of the OSTI family.",
+            "source_id": "osti-data-explorer"
+          }
+        ],
+        "access_recipes": [
+          {
+            "kind": "doi",
+            "uri": "https://doi.org/10.13139/ORNLNCCS/1975203",
+            "label": "EAGLE-I Power Outage Data Information",
+            "instructions": null,
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "fulltext_pdf",
+            "uri": "https://www.osti.gov/servlets/purl/1975203",
+            "label": "Full text (OSTI)",
+            "instructions": null,
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "fulltext_pdf",
+            "uri": "https://www.osti.gov/dataexplorer/servlets/purl/1975203",
+            "label": "Full text (OSTI)",
+            "instructions": null,
+            "requires_account": false,
+            "approximate_size": null
+          },
+          {
+            "kind": "landing_page",
+            "uri": "https://doi.ccs.ornl.gov/ui/doi/436",
+            "label": "Dataset landing page",
+            "instructions": "The repository that actually holds this data. It may require an account the catalog record does not mention.",
+            "requires_account": false,
+            "approximate_size": null
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "research.resolve_doi",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    }
+  ],
+  "worksheet": {
+    "caption": "Publisher assertion and DOI candidates",
+    "columns": [
+      "Origin record",
+      "Publisher relationship",
+      "Target DOI",
+      "Step 1 evidence ID",
+      "Candidate source",
+      "Candidate record",
+      "Step 2 evidence ID"
+    ],
+    "rows": [
+      [
+        "2297398",
+        "IsPartOf",
+        "10.13139/ornlnccs/1975203",
+        "evidence_02",
+        "osti-data-explorer",
+        "1975203",
+        "evidence_02"
+      ],
+      [
+        "2297398",
+        "IsPartOf",
+        "10.13139/ornlnccs/1975203",
+        "evidence_02",
+        "osti-gov-records",
+        "1975203",
+        "evidence_01"
+      ]
+    ],
+    "evidence_note": "The origin assertion is in step 1; candidate records and their source evidence are in step 2. Matching a DOI does not verify the publisher's relationship."
+  }
+}

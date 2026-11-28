@@ -14,7 +14,7 @@ from doe_mcp.replay import fixture_manifest, load_replay_context
 from doe_mcp.workflows import freeze
 
 TITLES = {"forecast-benchmark": "Grid forecast benchmark lab",
-          "weather-package": "Weather package builder", "docket-tracker": "DOE docket notice tracker",
+          "weather-package": "Weather package builder", "weather-points": "Multi-point weather packages", "docket-tracker": "DOE docket notice tracker",
           "gcam-comparison": "GCAM comparison receipts",
           "research-linkage": "Research artifact linkage explorer",
           "forecast-panel": "Forecast panel with common cohorts",
@@ -101,6 +101,24 @@ async def write_applications(root: Path) -> None:
                 f"This preset contains **{report['row_count']} days**. "
                 "Daymet keeps February 29 and omits December 31 in leap years; it reports modelled grid-cell weather.", "",
                 f"[Weather CSV](data/apps/{name}/weather.csv) · [Croissant metadata](data/apps/{name}/weather-croissant.json)", ""]
+        elif name == "weather-points":
+            lines += ["Package separate Daymet extracts for Oak Ridge and Asheville from one bounded plan. "
+                "Each point keeps its own CSV, Croissant metadata, response units, calendar and original envelope evidence.", "",
+                f"Plan status: **{report['status']}**. Completed **{report['completed_points']} of {report['requested_points']} points** "
+                f"using {report['requests_used']} of {report['request_limit']} allowed HTTP attempts.", "",
+                "[Complete walkthrough](demos.html#weather-points) · [One-request budget stop](demos.html#weather-points-budget) · "
+                "[Custom plan options](apps.html#multi-point-weather-packages)", "",
+                f"[Point plan JSON](data/apps/{name}/plan.json) · [Per-point manifest](data/apps/{name}/points.json)", "",
+                "| Point | Coordinates | Daily rows | Calendar dates absent | Units |", "|---|---|---:|---|---|"]
+            for point in report["points"]:
+                lines.append("| " + " | ".join(cell(v) for v in [point["label"],
+                    f"{point['latitude']}, {point['longitude']}", point["row_count"], ", ".join(point["dates_absent"] or []),
+                    "; ".join(c["units"] for c in (point["columns"] or []))]) + " |")
+            lines += ["", "Daymet values are modelled grid-cell estimates. Each point's calendar omits December 31, 2024; no missing values are filled.", ""]
+            for point in report["points"]:
+                lines += [f"{point['label']}: " + " · ".join(
+                    f"[{('Weather CSV' if file['file'].endswith('.csv') else 'Croissant metadata')}](data/apps/{name}/{file['file']})"
+                    for file in point["files"]), ""]
         elif name == "gcam-comparison":
             lines += [
                 f"[Selection plan JSON](data/apps/{name}/plan.json) · [Receipt CSV](data/apps/{name}/receipts.csv) · "

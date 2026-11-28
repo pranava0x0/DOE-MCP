@@ -467,6 +467,21 @@ redistributed:
       own rights; no artifact content is captured.
     attribution_required: false
 
+  - source_id: daymet-points
+    publisher: Oak Ridge National Laboratory Distributed Active Archive Center, funded by NASA
+    system: Daymet single-pixel extraction, additional weather-package point
+    url: https://daymet.ornl.gov/single-pixel/api/data
+    retrieved: "2026-11-28"
+    content: >
+      One recorded Asheville point time series at 35.5951, -82.5515 for
+      December 26 through 31, 2024, including its original CSV preamble,
+      units and citation. The publisher returns five daily maxima.
+    rights: >
+      Same Daymet public API and NASA-funded data as the ornl-daac entry.
+      The publisher citation returned in the response is retained in each package.
+    attribution_required: true
+
+
 citation_required_when_integrated:
   - source_id: arm-data-center
     publisher: ARM Data Center (ORNL)

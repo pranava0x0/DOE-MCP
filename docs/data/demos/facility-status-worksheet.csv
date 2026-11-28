@@ -1,0 +1,27 @@
+Run mode,Registry revision,Record kind,Record ID,Publisher change or start time,Step 1 evidence ID
+recorded,2026-11-21,System,perlmutter,2026-09-22T17:00:00,evidence_01
+recorded,2026-11-21,System,global_common,2026-08-03T17:35:00,evidence_02
+recorded,2026-11-21,System,community_filesystem,2026-08-03T17:35:00,evidence_03
+recorded,2026-11-21,System,global_homes,2026-08-06T15:30:30,evidence_04
+recorded,2026-11-21,System,dtns,2026-09-24T11:00:00,evidence_05
+recorded,2026-11-21,System,sgns,2026-08-03T17:35:00,evidence_06
+recorded,2026-11-21,System,sciencedatabases,2026-09-16T12:15:00,evidence_07
+recorded,2026-11-21,System,spin,2026-09-16T17:40:00,evidence_08
+recorded,2026-11-21,System,globus,2026-08-03T17:35:00,evidence_09
+recorded,2026-11-21,System,jupyter,2026-08-16T08:55:00,evidence_10
+recorded,2026-11-21,System,website,2026-06-09T15:25:00,evidence_11
+recorded,2026-11-21,System,network,2026-09-16T10:21:00,evidence_12
+recorded,2026-11-21,System,authentication_servi,2026-09-01T11:00:00,evidence_13
+recorded,2026-11-21,System,thinlinc,2026-09-21T09:25:00,evidence_14
+recorded,2026-11-21,System,helpportal,2026-08-03T17:35:00,evidence_15
+recorded,2026-11-21,System,iris,2026-10-08T14:05:00,evidence_16
+recorded,2026-11-21,System,archive,2026-10-07T13:25:00,evidence_17
+recorded,2026-11-21,System,container_runtimes,2026-09-16T20:10:41,evidence_18
+recorded,2026-11-21,System,regent,2026-09-30T08:47:00,evidence_19
+recorded,2026-11-21,Planned outage,container_runtimes@2026-10-21T06:00:00,2026-10-21T06:00:00,evidence_20
+recorded,2026-11-21,Planned outage,perlmutter@2026-10-21T06:00:00,2026-10-21T06:00:00,evidence_21
+recorded,2026-11-21,Planned outage,archive@2026-11-01T19:00:00,2026-11-01T19:00:00,evidence_22
+recorded,2026-11-21,Planned outage,container_runtimes@2026-11-11T06:00:00,2026-11-11T06:00:00,evidence_23
+recorded,2026-11-21,Planned outage,perlmutter@2026-11-11T06:00:00,2026-11-11T06:00:00,evidence_24
+recorded,2026-11-21,Planned outage,container_runtimes@2026-12-16T06:00:00,2026-12-16T06:00:00,evidence_25
+recorded,2026-11-21,Planned outage,perlmutter@2026-12-16T06:00:00,2026-12-16T06:00:00,evidence_26

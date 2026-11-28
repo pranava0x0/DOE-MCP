@@ -1,5 +1,14 @@
 # Development backlog
 
+**Multi-point weather follow-up, 2026-11-28.** Point plans, separate file
+packages, request-budget stops, a capability skill and recorded demos are
+implemented locally. Imports of human evaluation reviews are next.
+
+**2026-11-28 follow-up.** Bounded complete ATB exports, publisher-relationship
+and facility-status skills, and recorded walkthroughs are implemented
+locally. Multiple-point weather plans and human review imports are next.
+The dated November 22 completion record below is retained.
+
 Updated 2026-11-22 after PRs 19–30 and the BPA observation import addition. This is the public development backlog.
 Items below are plans, not claims that a proposed integration works.
 
@@ -22,6 +31,8 @@ when its dependency, credential or operating boundary requires one.
 | Done | Multi-region forecast comparisons on common periods, with a labelled simulation and file imports. | [PR 25](https://github.com/pranava0x0/DOE-MCP/pull/25) |
 | Done | Pinned ATB 2024/2025 tools, server and application. PVWatts remains proposed. | [PR 26](https://github.com/pranava0x0/DOE-MCP/pull/26) |
 | Done | Direct homepage copy, desktop/mobile section navigation and automated accessibility checks. Manual screen-reader testing remains future work. | [PR 27](https://github.com/pranava0x0/DOE-MCP/pull/27) |
+| Implemented locally, 2026-11-28 | Multi-point Daymet plans, separate CSV/Croissant files and point manifests, request budgets, calendar checks and recorded skill benches. The original single-point format remains available. | [Application](applications.html#multi-point-weather-packages) · [Complete demo](demos.html#weather-points) · [Budget stop](demos.html#weather-points-budget) |
+| Implemented locally, 2026-11-28 | Complete ATB selections under row, page and HTTP attempt limits; three skills with recorded benches; complete/stopped export demos, DOI assertion tracing and a facility evidence-clock worksheet. | [Complete export](demos.html#atb-export) · [Budget stop](demos.html#atb-export-budget) · [Publisher relationship](demos.html#research-relationships) · [Local commands](apps.html#export-all-matching-atb-rows) |
 | Done | ATB assumptions skill, five recorded checks and a two-edition demo covering exact qualifiers, ambiguity, nulls, empty selections and currency bases. Evaluation tasks are prepared; no model-quality result is claimed. | [PR 28](https://github.com/pranava0x0/DOE-MCP/pull/28) · [Demo](demos.html#atb-assumptions) |
 | Done | Offline profile preflight with versioned JSON, installation and source-gate diagnostics, and guarded base/extra wheel checks. Credentials and network remain explicitly unchecked. | [PR 29](https://github.com/pranava0x0/DOE-MCP/pull/29) · [Profile preflight](profile-preflight.html) |
 | Done | Bounded, one-hop DOI resolution across four OSTI catalogs, retaining publisher assertions, source evidence, ambiguity and request limits. The recorded EAGLE-I example has two source-scoped candidates for one DOI. | [PR 30](https://github.com/pranava0x0/DOE-MCP/pull/30) · [Resolution rules](research-relationships.html) · [Application](applications.html#research-artifact-linkage-explorer) |
@@ -44,13 +55,6 @@ reviews for substantive risks rather than routine copy or formatting.
 
 ## Next work without keys
 
-- **Medium — Tool and application:** bounded complete ATB exports. Keep all
-  qualifiers and per-page evidence; stop with explicit incomplete status
-  when a declared row or request budget is exhausted. Never relabel a
-  ten-row page as the complete result.
-- **Medium — Weather application:** multiple-point package plans with a
-  per-point manifest, units, calendar checks and total request budget.
-  Keep the existing single-point package format usable.
 - **Medium — Skill evaluation:** import human reviews of existing answers
   into the matrix. Bind reviews to exact task, rubric and answer hashes.
   Missing grades stay unknown; no provider account is needed to review

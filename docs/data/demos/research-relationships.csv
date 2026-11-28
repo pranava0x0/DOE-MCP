@@ -1,0 +1,5 @@
+step,tool,source,record_id,locator,effective_at,mode
+1,research.search_datasets,osti-data-explorer,1975203,https://www.osti.gov/dataexplorer/biblio/1975203,2023-05-26T18:14:12Z,recorded
+1,research.search_datasets,osti-data-explorer,2297398,https://www.osti.gov/dataexplorer/biblio/2297398,2026-11-04T06:57:43Z,recorded
+2,research.resolve_doi,osti-gov-records,1975203,https://www.osti.gov/biblio/1975203,2023-05-26T22:14:12Z,recorded
+2,research.resolve_doi,osti-data-explorer,1975203,https://www.osti.gov/dataexplorer/biblio/1975203,2023-05-26T18:14:12Z,recorded

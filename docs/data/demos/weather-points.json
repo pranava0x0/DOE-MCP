@@ -1,0 +1,561 @@
+{
+  "format_version": "1",
+  "case": "weather-points",
+  "title": "Package weather for two points",
+  "question": "Can two Daymet extracts retain separate calendars, units and file evidence?",
+  "mode": "recorded",
+  "simulation": false,
+  "registry_revision": "2026-11-21",
+  "generated_at": null,
+  "replay_clock": "2026-11-21T00:00:00Z",
+  "timestamp_note": "Envelope retrieval timestamps use a fixed replay clock, not publisher retrieval times. Actual fixture capture times appear in the manifest; null means unrecorded.",
+  "fixtures": [
+    {
+      "file": "daymet-points.json",
+      "sha256": "dc7e5b982053416a4e17975a2b63615acfacd656d7a6626b511ce710afa982b9",
+      "captured_at": "2026-11-28T22:09:38.123003+00:00",
+      "request_signatures": [
+        "a74a254fbfb403faa8edfa168e4d77b2a16d5019b60938d4784976d1fa8cca5d"
+      ]
+    },
+    {
+      "file": "ornl-daac.json",
+      "sha256": "9fea63aa5e38eaa7fdf8d095bec8d6a70b291f4cc6a9751facf53548d565574a",
+      "captured_at": null,
+      "request_signatures": [
+        "c655544e688e7a2146c5adc0566bc127bf0652981fd2cb11f7939311a215bc6a",
+        "64f15e40f722bbe3bfe6f3e49142b7af13618ae22e5d5bf666000a15434b7639"
+      ]
+    }
+  ],
+  "weather_package": {
+    "label": "Multi-point weather packages",
+    "parameters": {
+      "format_version": "1",
+      "start": "2024-12-26",
+      "end": "2024-12-31",
+      "variables": [
+        "tmax"
+      ],
+      "request_limit": 4,
+      "points": [
+        {
+          "id": "oak-ridge",
+          "label": "Oak Ridge",
+          "latitude": 35.9313,
+          "longitude": -84.3104
+        },
+        {
+          "id": "asheville",
+          "label": "Asheville",
+          "latitude": 35.5951,
+          "longitude": -82.5515
+        }
+      ]
+    },
+    "format_version": "1",
+    "status": "complete",
+    "stop_reason": "all_points_packaged",
+    "request_limit": 4,
+    "requests_used": 2,
+    "request_accounting": "HTTP attempts including retries and redirects; cache hits use zero; replay counts recorded fetches",
+    "requested_points": 2,
+    "completed_points": 2,
+    "expected_rows_per_point": 5,
+    "calendar_dates_absent": [
+      "2024-12-31"
+    ],
+    "selection": {
+      "start": "2024-12-26",
+      "end": "2024-12-31",
+      "variables": [
+        "tmax"
+      ]
+    },
+    "evidence_document": "weather-points.json",
+    "points": [
+      {
+        "id": "oak-ridge",
+        "label": "Oak Ridge",
+        "latitude": 35.9313,
+        "longitude": -84.3104,
+        "status": "complete",
+        "row_count": 5,
+        "step": 0,
+        "evidence": [
+          {
+            "evidence_ref": "evidence_01",
+            "pointer": "/steps/0/envelope/evidence/0"
+          }
+        ],
+        "files": [
+          {
+            "file": "oak-ridge-weather.csv",
+            "bytes": 133,
+            "sha256": "dd077ebf7adc63676330ed01151dcad69adf15a29fc3024ab6a358b3d36f001f"
+          },
+          {
+            "file": "oak-ridge-croissant.json",
+            "bytes": 4515,
+            "sha256": "54a42e2a734d29e541aa3ccf0dfdc2fc71ca8be7172488a70d7bbed8bc3aafaf"
+          }
+        ],
+        "columns": [
+          {
+            "name": "tmax",
+            "units": "deg c",
+            "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+          }
+        ],
+        "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+        "dates_absent": [
+          "2024-12-31"
+        ],
+        "returned_coordinates": {
+          "latitude": 35.9313,
+          "longitude": -84.3104
+        },
+        "requested_range": {
+          "from": "2024-12-26",
+          "to": "2024-12-31"
+        },
+        "returned_range": {
+          "from": "2024-12-26",
+          "to": "2024-12-30"
+        },
+        "calendar_check": "complete",
+        "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129"
+      },
+      {
+        "id": "asheville",
+        "label": "Asheville",
+        "latitude": 35.5951,
+        "longitude": -82.5515,
+        "status": "complete",
+        "row_count": 5,
+        "step": 1,
+        "evidence": [
+          {
+            "evidence_ref": "evidence_01",
+            "pointer": "/steps/1/envelope/evidence/0"
+          }
+        ],
+        "files": [
+          {
+            "file": "asheville-weather.csv",
+            "bytes": 133,
+            "sha256": "45f54058265b1de54aea0eab91e5d49ca9bdb818327720308781d4b969882c72"
+          },
+          {
+            "file": "asheville-croissant.json",
+            "bytes": 4515,
+            "sha256": "09f0979fd85821566849aac827004fc33e0bc8f5b334ea41a922fcf788e2468a"
+          }
+        ],
+        "columns": [
+          {
+            "name": "tmax",
+            "units": "deg c",
+            "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+          }
+        ],
+        "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+        "dates_absent": [
+          "2024-12-31"
+        ],
+        "returned_coordinates": {
+          "latitude": 35.5951,
+          "longitude": -82.5515
+        },
+        "requested_range": {
+          "from": "2024-12-26",
+          "to": "2024-12-31"
+        },
+        "returned_range": {
+          "from": "2024-12-26",
+          "to": "2024-12-30"
+        },
+        "calendar_check": "complete",
+        "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129"
+      }
+    ]
+  },
+  "answer": "Package complete: 2 of 2 points completed, using 2 of 4 HTTP attempts. Each complete point has five daily maxima; December 31 is absent in Daymet's leap-year calendar.",
+  "limitations": [
+    "Each point remains a separate modelled 1 km grid-cell extract, not a station observation. Distinct query coordinates do not prove distinct grid cells; the service gives no cell centre.",
+    "Every completed point has a complete Daymet calendar and its own response-derived units, citation, CSV hash and Croissant field mapping. Leap day is retained and December 31 is omitted in leap years.",
+    "No missing dates or measurements are imputed, and values are not averaged or joined across points. Coordinate echoes retain the publisher's four-decimal precision.",
+    "A request-budget stop retains completed points and explicitly lists unread points with unknown row counts. A publisher failure or malformed extract refuses the bundle before publication.",
+    "The top-level manifest hashes exported bytes; report envelopes preserve original fetch and cache metadata. Replay clocks describe execution, with fixture capture dates separate.",
+    "This walkthrough exports receipts and evidence. The multi-point application on the Applications page supplies the per-point CSV/Croissant files, plan, point manifest and full bundle."
+  ],
+  "steps": [
+    {
+      "tool": "earth.get_daymet_point",
+      "args": {
+        "latitude": 35.9313,
+        "longitude": -84.3104,
+        "start": "2024-12-26",
+        "end": "2024-12-31",
+        "variables": "tmax"
+      },
+      "envelope": {
+        "data": {
+          "latitude": 35.9313,
+          "longitude": -84.3104,
+          "elevation_meters": 261.0,
+          "tile": "11208",
+          "projected_coordinates": "1352953.24 -569846.6",
+          "software_version": "All years; all variables; Daymet Software Version 4.0",
+          "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129",
+          "columns": [
+            {
+              "name": "tmax",
+              "units": "deg c",
+              "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+            }
+          ],
+          "days": [
+            {
+              "date": "2024-12-26",
+              "yday": 361,
+              "values": {
+                "tmax": 14.51
+              }
+            },
+            {
+              "date": "2024-12-27",
+              "yday": 362,
+              "values": {
+                "tmax": 12.72
+              }
+            },
+            {
+              "date": "2024-12-28",
+              "yday": 363,
+              "values": {
+                "tmax": 14.22
+              }
+            },
+            {
+              "date": "2024-12-29",
+              "yday": 364,
+              "values": {
+                "tmax": 15.9
+              }
+            },
+            {
+              "date": "2024-12-30",
+              "yday": 365,
+              "values": {
+                "tmax": 16.43
+              }
+            }
+          ],
+          "record_count": 5,
+          "requested_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-31"
+          },
+          "returned_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          },
+          "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+          "note": "Daily modelled surface weather for the 1 km cell holding this point. Precipitation is a daily total; tmax and tmin are daily extremes, so a daily mean has to be computed and is not published. For observations at a station rather than a modelled grid cell, this is the wrong source.",
+          "dates_absent": [
+            "2024-12-31"
+          ],
+          "dates_absent_note": "Daymet's year is 365 days long: 29 February is present and 31 December is dropped. The date(s) above are inside the range requested and are absent from the dataset rather than missing from this answer. An annual total for such a year is a 365-day total."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "ornl-daac",
+            "steward": "Oak Ridge National Laboratory",
+            "funder": "National Aeronautics and Space Administration",
+            "system": "ORNL DAAC (Daymet, MODIS/VIIRS subsets)",
+            "dataset": "Daymet single-pixel extraction",
+            "dataset_version": "Daymet V4 R1",
+            "authority_level": "official_secondary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "tile:11208@35.9313,-84.3104",
+            "locator": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2024-12-26",
+            "transformations": [
+              "day-of-year converted to calendar date"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "complete",
+          "source_claim": "complete",
+          "result": "hit",
+          "sources_searched": [
+            "ornl-daac"
+          ],
+          "time_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          }
+        },
+        "warnings": [
+          {
+            "code": "derived_layer",
+            "message": "Values are modelled estimates for the 1 km cell containing the point, interpolated from ground stations. They are not a station observation and the service reports no cell centre, so a value here is the model's account of that kilometre rather than a measurement at the coordinates given.",
+            "source_id": "ornl-daac"
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "earth.get_daymet_point",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    },
+    {
+      "tool": "earth.get_daymet_point",
+      "args": {
+        "latitude": 35.5951,
+        "longitude": -82.5515,
+        "start": "2024-12-26",
+        "end": "2024-12-31",
+        "variables": "tmax"
+      },
+      "envelope": {
+        "data": {
+          "latitude": 35.5951,
+          "longitude": -82.5515,
+          "elevation_meters": 666.0,
+          "tile": "11209",
+          "projected_coordinates": "1509971.38 -574827.63",
+          "software_version": "All years; all variables; Daymet Software Version 4.0",
+          "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129",
+          "columns": [
+            {
+              "name": "tmax",
+              "units": "deg c",
+              "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+            }
+          ],
+          "days": [
+            {
+              "date": "2024-12-26",
+              "yday": 361,
+              "values": {
+                "tmax": 11.67
+              }
+            },
+            {
+              "date": "2024-12-27",
+              "yday": 362,
+              "values": {
+                "tmax": 7.86
+              }
+            },
+            {
+              "date": "2024-12-28",
+              "yday": 363,
+              "values": {
+                "tmax": 13.78
+              }
+            },
+            {
+              "date": "2024-12-29",
+              "yday": 364,
+              "values": {
+                "tmax": 15.01
+              }
+            },
+            {
+              "date": "2024-12-30",
+              "yday": 365,
+              "values": {
+                "tmax": 15.26
+              }
+            }
+          ],
+          "record_count": 5,
+          "requested_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-31"
+          },
+          "returned_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          },
+          "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+          "note": "Daily modelled surface weather for the 1 km cell holding this point. Precipitation is a daily total; tmax and tmin are daily extremes, so a daily mean has to be computed and is not published. For observations at a station rather than a modelled grid cell, this is the wrong source.",
+          "dates_absent": [
+            "2024-12-31"
+          ],
+          "dates_absent_note": "Daymet's year is 365 days long: 29 February is present and 31 December is dropped. The date(s) above are inside the range requested and are absent from the dataset rather than missing from this answer. An annual total for such a year is a 365-day total."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "ornl-daac",
+            "steward": "Oak Ridge National Laboratory",
+            "funder": "National Aeronautics and Space Administration",
+            "system": "ORNL DAAC (Daymet, MODIS/VIIRS subsets)",
+            "dataset": "Daymet single-pixel extraction",
+            "dataset_version": "Daymet V4 R1",
+            "authority_level": "official_secondary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "tile:11209@35.5951,-82.5515",
+            "locator": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2024-12-26",
+            "transformations": [
+              "day-of-year converted to calendar date"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "complete",
+          "source_claim": "complete",
+          "result": "hit",
+          "sources_searched": [
+            "ornl-daac"
+          ],
+          "time_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          }
+        },
+        "warnings": [
+          {
+            "code": "derived_layer",
+            "message": "Values are modelled estimates for the 1 km cell containing the point, interpolated from ground stations. They are not a station observation and the service reports no cell centre, so a value here is the model's account of that kilometre rather than a measurement at the coordinates given.",
+            "source_id": "ornl-daac"
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "earth.get_daymet_point",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    }
+  ],
+  "worksheet": {
+    "caption": "Weather point package receipts",
+    "columns": [
+      "Point",
+      "Requested latitude",
+      "Requested longitude",
+      "Status",
+      "Daily rows",
+      "Units",
+      "Evidence step"
+    ],
+    "rows": [
+      [
+        "Oak Ridge",
+        35.9313,
+        -84.3104,
+        "complete",
+        5,
+        "deg c",
+        1
+      ],
+      [
+        "Asheville",
+        35.5951,
+        -82.5515,
+        "complete",
+        5,
+        "deg c",
+        2
+      ]
+    ],
+    "evidence_note": "Step numbers identify the original point envelopes in the JSON. Unknown means the request budget left the point unread."
+  }
+}

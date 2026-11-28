@@ -2,7 +2,9 @@
   "edition": 2024,
   "release": "v4.0.0",
   "asset_sha256": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+  "export": null,
   "currency_basis": "2022 USD unless noted otherwise by the publisher; nonmonetary metrics keep their own units",
+  "currency_basis_source": "https://atb.nlr.gov/electricity/2024/changes_in_2024",
   "evidence_document": "report.json",
   "records": [
     {

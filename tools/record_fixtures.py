@@ -785,12 +785,39 @@ def _trim_keyed_object(source_id: str,
     return trimmed
 
 
+async def record_weather_points() -> None:
+    """Keep the existing Daymet cases and add one bounded, independently recorded point."""
+    from doe_mcp.adapters.base import RequestBudget, request_budget, close_shared_client
+    output = FIXTURES / "daymet-points.json"
+    if output.exists():
+        raise ValueError("weather-point recording exists; preserve it and review before replacing")
+    ctx = load_context(credentials=Credentials({}, Path("/nonexistent"), False))
+    manifest = ctx.sources.require_active("ornl-daac")
+    params = ctx.daymet.params_for(manifest)
+    recorder = record_through(ctx, HttpFetcher(egress_policy_for(manifest, params.base_url)))
+    token = request_budget.set(RequestBudget(2))
+    try:
+        await ctx.daymet.point_series(manifest, latitude=35.5951, longitude=-82.5515,
+            variables=["tmax"], start="2024-12-26", end="2024-12-31")
+        # Any failed interaction raises before write; the empty guard remains in write.
+        recorder.write(output, "Recorded live from the ORNL Daymet single-pixel API by tools/record_fixtures.py --weather-points. Asheville point; original CSV preamble, citation, units and calendar retained. Existing Daymet recordings are unchanged.")
+    finally:
+        request_budget.reset(token)
+        await close_shared_client()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", choices=sorted(PLANS), action="append")
+    parser.add_argument("--weather-points", action="store_true", help="record the fixed additional Daymet point without replacing historical cases")
     parser.add_argument("--explore-regulations", action="store_true",
                         help="one guarded three-request public-key exploration capture; no configuration")
     args = parser.parse_args()
+    if args.weather_points:
+        if args.source or args.explore_regulations:
+            parser.error("--weather-points is a separate fixed recording plan")
+        asyncio.run(record_weather_points())
+        return 0
     if args.explore_regulations and args.source != ["regulations-gov-doe"]:
         parser.error("--explore-regulations requires exactly --source regulations-gov-doe")
     FIXTURES.mkdir(parents=True, exist_ok=True)

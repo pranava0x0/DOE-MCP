@@ -1,6 +1,6 @@
 # UAT issues
 
-Last updated: 2026-11-21.
+Last updated: 2026-11-28.
 
 ## Review findings, 2026-11-21
 
@@ -158,3 +158,17 @@ The Install target landed at 72 pixels while the controls extended to 108.
 Fragment rules now use the measured combined offset. At 375 pixels wide,
 the focused Install target starts at 124 pixels, below the controls.
 The measured journey checks both bars when asserting target visibility.
+
+
+## Multi-point weather follow-up, 2026-11-28
+
+### UAT-010: Point files opened instead of downloading
+
+Severity: medium. Resolved 2026-11-28. Category: downloads.
+The homepage-to-application journey downloaded the bundle and plan, then
+navigated into the point manifest instead of producing a download. The
+new manifest, CSV and Croissant links lacked explicit download attributes.
+The generated-page renderer now adds them for the weather-point files.
+The final journey run downloads the point plan, manifest and both file
+pairs at phone, tablet and desktop widths, compares their bytes and checks
+the CSV hashes against Croissant metadata. All 54 journeys pass.

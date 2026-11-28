@@ -1,0 +1,11 @@
+step,tool,source,record_id,locator,effective_at,mode
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145409,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145412,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145415,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145419,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145422,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145425,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145429,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145578,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145581,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded
+1,tech.read_atb,nlr-atb,ATB 2024 v4.0.0:data row 145584,https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet,,recorded

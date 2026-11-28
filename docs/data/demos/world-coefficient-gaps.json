@@ -13,7 +13,17 @@
     {
       "file": "gcam-emissions.json",
       "sha256": "7f582259a874c533a6fe55f65d0c2e0936e84ea1c500e9f9b7b186868315bacd",
-      "captured_at": "2026-11-10T04:46:57.828491+00:00"
+      "captured_at": "2026-11-10T04:46:57.828491+00:00",
+      "request_signatures": [
+        "2e5f958ce9754dfbca9f485676e2507107480fd5b654e90bff6c296848187156",
+        "156e55efa1f68c749625bd75c27582ae23b16117b29e841d558e5ef8d8e33313",
+        "d772b4b73785ade316685cf306588cb7e1b0f07175879ecf2d3d150d0cee3bba",
+        "e1cab035b9924d75c50ceaa592a405a34245e2afe598861347f346284b485455",
+        "e20e7eda5fb9f12db219b80ddce65af41e29860543a69285227cd7c18397b417",
+        "cc9980ace25b893de166d4622c298ce8c61fcce408506141f8d9725a21838973",
+        "40f63d98561f58e05592351fd2587469fc0467e77ce692822c5a2195fc4ddff9",
+        "7a93f812415e7b7bf8e1be487cfe3fc3bfbb30e7c1db2b5ea976adea2452573a"
+      ]
     }
   ],
   "answer": "Among 39 technology rows, 18 CO coefficients are blank, 0 are explicitly zero, and 21 are nonzero.",

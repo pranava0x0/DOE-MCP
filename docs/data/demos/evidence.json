@@ -13,12 +13,26 @@
     {
       "file": "osti-doe-pages.json",
       "sha256": "d985dce1d781b9a7484437ab297f66f39c5d89febdf5acc3527d09b3316e19d8",
-      "captured_at": "2026-09-22T12:33:16.478603+00:00"
+      "captured_at": "2026-09-22T12:33:16.478603+00:00",
+      "request_signatures": [
+        "1050417a5883aa5100d6d22b1c69f4d56d72c5715309f36ecd6c20df1ceb1bb7",
+        "725d8d922fee45ae019544b103cd78febf699410eeba1237d4d09032b3893a6d",
+        "6d7dee440f41020a5995d110530d6f4c67bc947475c913c3fa8a808bb246b401"
+      ]
     },
     {
       "file": "osti-gov-records.json",
       "sha256": "c6fd5ded484f83064397a670a15639a4c3903b1add64a6ddcb849cf6da404d17",
-      "captured_at": "2026-09-22T12:33:14.364511+00:00"
+      "captured_at": "2026-09-22T12:33:14.364511+00:00",
+      "request_signatures": [
+        "110777ead16f6a2e3e408bd6fe89f1b95d554cf53ccdcc2ce41d5e01ca093a02",
+        "b9c05209b4415044cadcaaf28e56eccb103b2148707179acbe4f5d58d32cac28",
+        "12bf59572980b87c82c45f70f1e24423929e6e4a856ce74008b93a7a84b0fca0",
+        "e18c6d4101e9ab2c67c322438cdae27c6441303d155ceff3951804f81fdc549e",
+        "0acc8aa02d32e37c1f3b4e4332502c59ccee0277b3170284d902dc800ef16c25",
+        "9c22dc1d24359b4780ad734defd1dd00a8dc2fd3c3b5b9dfd698e8707a7cd999",
+        "f273dd69db82a3324dab70a992254a33eb52e9f5ee4bbce3d869337a3ec8b7dd"
+      ]
     }
   ],
   "limitations": [

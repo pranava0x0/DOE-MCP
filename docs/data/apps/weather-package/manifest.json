@@ -4,8 +4,8 @@
   "files": [
     {
       "file": "report.json",
-      "bytes": 12823,
-      "sha256": "2d22be5b5313ab81f94c78563af41ad9e43251d9a931c61c82d0fbdaa31b33d2"
+      "bytes": 23766,
+      "sha256": "e2a7943682d9d0957698071699c072c88887515e936188dd45f9e63ac814b9d7"
     },
     {
       "file": "weather-croissant.json",

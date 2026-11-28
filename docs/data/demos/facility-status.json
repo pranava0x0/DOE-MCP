@@ -13,7 +13,11 @@
     {
       "file": "nersc-status.json",
       "sha256": "1d6915f666940b312c349bfb9e9dcb32e123e89850582f3f7b2e282aeda911a7",
-      "captured_at": "2026-10-08T23:12:37.080875+00:00"
+      "captured_at": "2026-10-08T23:12:37.080875+00:00",
+      "request_signatures": [
+        "89a14acf597e4209b52c3a398eb9cc7903cf0f6740e1dda8860cd7a71d357679",
+        "ba7a7d898b3eae32ff5396aff7575c012d4b10e945f4250319bdbac66ef6cf39"
+      ]
     }
   ],
   "limitations": [
@@ -650,5 +654,173 @@
         }
       }
     }
-  ]
+  ],
+  "worksheet": {
+    "caption": "Facility status evidence clocks",
+    "columns": [
+      "Record kind",
+      "Record ID",
+      "Publisher change or start time",
+      "Step 1 evidence ID"
+    ],
+    "rows": [
+      [
+        "System",
+        "perlmutter",
+        "2026-09-22T17:00:00",
+        "evidence_01"
+      ],
+      [
+        "System",
+        "global_common",
+        "2026-08-03T17:35:00",
+        "evidence_02"
+      ],
+      [
+        "System",
+        "community_filesystem",
+        "2026-08-03T17:35:00",
+        "evidence_03"
+      ],
+      [
+        "System",
+        "global_homes",
+        "2026-08-06T15:30:30",
+        "evidence_04"
+      ],
+      [
+        "System",
+        "dtns",
+        "2026-09-24T11:00:00",
+        "evidence_05"
+      ],
+      [
+        "System",
+        "sgns",
+        "2026-08-03T17:35:00",
+        "evidence_06"
+      ],
+      [
+        "System",
+        "sciencedatabases",
+        "2026-09-16T12:15:00",
+        "evidence_07"
+      ],
+      [
+        "System",
+        "spin",
+        "2026-09-16T17:40:00",
+        "evidence_08"
+      ],
+      [
+        "System",
+        "globus",
+        "2026-08-03T17:35:00",
+        "evidence_09"
+      ],
+      [
+        "System",
+        "jupyter",
+        "2026-08-16T08:55:00",
+        "evidence_10"
+      ],
+      [
+        "System",
+        "website",
+        "2026-06-09T15:25:00",
+        "evidence_11"
+      ],
+      [
+        "System",
+        "network",
+        "2026-09-16T10:21:00",
+        "evidence_12"
+      ],
+      [
+        "System",
+        "authentication_servi",
+        "2026-09-01T11:00:00",
+        "evidence_13"
+      ],
+      [
+        "System",
+        "thinlinc",
+        "2026-09-21T09:25:00",
+        "evidence_14"
+      ],
+      [
+        "System",
+        "helpportal",
+        "2026-08-03T17:35:00",
+        "evidence_15"
+      ],
+      [
+        "System",
+        "iris",
+        "2026-10-08T14:05:00",
+        "evidence_16"
+      ],
+      [
+        "System",
+        "archive",
+        "2026-10-07T13:25:00",
+        "evidence_17"
+      ],
+      [
+        "System",
+        "container_runtimes",
+        "2026-09-16T20:10:41",
+        "evidence_18"
+      ],
+      [
+        "System",
+        "regent",
+        "2026-09-30T08:47:00",
+        "evidence_19"
+      ],
+      [
+        "Planned outage",
+        "container_runtimes@2026-10-21T06:00:00",
+        "2026-10-21T06:00:00",
+        "evidence_20"
+      ],
+      [
+        "Planned outage",
+        "perlmutter@2026-10-21T06:00:00",
+        "2026-10-21T06:00:00",
+        "evidence_21"
+      ],
+      [
+        "Planned outage",
+        "archive@2026-11-01T19:00:00",
+        "2026-11-01T19:00:00",
+        "evidence_22"
+      ],
+      [
+        "Planned outage",
+        "container_runtimes@2026-11-11T06:00:00",
+        "2026-11-11T06:00:00",
+        "evidence_23"
+      ],
+      [
+        "Planned outage",
+        "perlmutter@2026-11-11T06:00:00",
+        "2026-11-11T06:00:00",
+        "evidence_24"
+      ],
+      [
+        "Planned outage",
+        "container_runtimes@2026-12-16T06:00:00",
+        "2026-12-16T06:00:00",
+        "evidence_25"
+      ],
+      [
+        "Planned outage",
+        "perlmutter@2026-12-16T06:00:00",
+        "2026-12-16T06:00:00",
+        "evidence_26"
+      ]
+    ],
+    "evidence_note": "Each evidence ID refers to step 1. The source reference selects the separate board or planned-outage fetch metadata. Publisher times have no stated zone."
+  }
 }

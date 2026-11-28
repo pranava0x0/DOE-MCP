@@ -1,0 +1,41 @@
+{
+  "application": "weather-points",
+  "mode": "recorded",
+  "files": [
+    {
+      "file": "asheville-croissant.json",
+      "bytes": 4515,
+      "sha256": "09f0979fd85821566849aac827004fc33e0bc8f5b334ea41a922fcf788e2468a"
+    },
+    {
+      "file": "asheville-weather.csv",
+      "bytes": 133,
+      "sha256": "45f54058265b1de54aea0eab91e5d49ca9bdb818327720308781d4b969882c72"
+    },
+    {
+      "file": "oak-ridge-croissant.json",
+      "bytes": 4515,
+      "sha256": "54a42e2a734d29e541aa3ccf0dfdc2fc71ca8be7172488a70d7bbed8bc3aafaf"
+    },
+    {
+      "file": "oak-ridge-weather.csv",
+      "bytes": 133,
+      "sha256": "dd077ebf7adc63676330ed01151dcad69adf15a29fc3024ab6a358b3d36f001f"
+    },
+    {
+      "file": "plan.json",
+      "bytes": 391,
+      "sha256": "d3e9de5684d1718c254ee7e8d99a8ad890a2cce8b6fa5ed7f1ba451739ef7979"
+    },
+    {
+      "file": "points.json",
+      "bytes": 4133,
+      "sha256": "8427e78400b638a0fbacf92bccc923e0f76d46a5c34b3dff6b49d433f676afce"
+    },
+    {
+      "file": "report.json",
+      "bytes": 34665,
+      "sha256": "29de2a6ca7dbdb18c12d91fa056a1b586e09a39b0f431ab2dc7fad72d0c5edd7"
+    }
+  ]
+}

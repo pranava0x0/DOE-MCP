@@ -1,0 +1,23 @@
+{
+  "format_version": "1",
+  "start": "2024-12-26",
+  "end": "2024-12-31",
+  "variables": [
+    "tmax"
+  ],
+  "request_limit": 4,
+  "points": [
+    {
+      "id": "oak-ridge",
+      "label": "Oak Ridge",
+      "latitude": 35.9313,
+      "longitude": -84.3104
+    },
+    {
+      "id": "asheville",
+      "label": "Asheville",
+      "latitude": 35.5951,
+      "longitude": -82.5515
+    }
+  ]
+}
