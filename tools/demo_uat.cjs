@@ -40,7 +40,7 @@ await page.locator('#step-nav button').first().click();
 const dl=page.waitForEvent('download');await page.locator('#microbiome a[download]').first().click();const download=await dl;JSON.parse(fs.readFileSync(await download.path()));
 report.download=true;
 report.worksheets=[];
-for(const id of ['bibliography','soil-metadata','load-baseline','latin-america-regions','china-cooling-balance','world-bioenergy-columns','world-geothermal-grades','world-crop-rates','world-capture-residual','world-industry-response','world-desalination-electricity','world-coefficient-gaps','world-retirement-parameters']){
+for(const id of ['weather-points','weather-points-budget','atb-export','atb-export-budget','research-relationships','facility-status','bibliography','soil-metadata','load-baseline','latin-america-regions','china-cooling-balance','world-bioenergy-columns','world-geothermal-grades','world-crop-rates','world-capture-residual','world-industry-response','world-desalination-electricity','world-coefficient-gaps','world-retirement-parameters']){
  await page.goto(base+'/index.html');
  await page.locator('a.demo-link[href="demos.html#'+id+'"]').click();
  if(await page.locator('#workflow').inputValue()!==id)throw Error('landing link '+id);
@@ -70,6 +70,10 @@ report.keyboard=await page.evaluate(()=>document.activeElement.id==='microbiome-
 if(!report.keyboard)throw Error('keyboard jump');
 await page.goto(base+'/demos.html#not-a-demo');if(await page.locator('#workflow').inputValue()!=='evidence')throw Error('hash fallback');
 await page.goto(base+'/demos.html#facility-status');await page.screenshot({path:path.join(output,date+'-mobile-status.png')});
+for(const id of ['weather-points','weather-points-budget','atb-export','atb-export-budget','research-relationships']){
+ await page.goto(base+'/demos.html#'+id);
+ await page.screenshot({path:path.join(output,date+'-mobile-'+id+'.png')});
+}
 const cdp=await page.context().newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
 await page.goto(base+'/demos.html#microbiome');
 report.cpu4xLocal=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return{loadMs:n.loadEventEnd,domMs:n.domContentLoadedEventEnd,bytes:n.decodedBodySize,resources:performance.getEntriesByType('resource').map(r=>r.name)}});

@@ -252,6 +252,17 @@ async function journey(browser, viewport, task) {
       const file = await download(page, panel.getByText('Download worksheet CSV', {exact: true}), counters, 'worksheet CSV');
       assert.equal(file.name, task.id + '-worksheet.csv');
       assert(file.bytes.equals(fs.readFileSync(path.join(docs, 'data/demos', file.name))), 'download differs from published CSV');
+    } else if (task.id.startsWith('weather-points')) {
+      await jump(page, 'Worksheet', task.id + '-worksheet', counters);
+      assert.equal(await panel.locator('.worksheet tbody tr').count(), 2);
+      const receipt = await download(page, panel.getByText('Download JSON evidence', {exact: true}), counters, 'weather JSON evidence');
+      const reportData = JSON.parse(receipt.bytes);
+      const limited = task.id.endsWith('-budget');
+      assert.equal(reportData.weather_package.status, limited ? 'incomplete' : 'complete');
+      assert.equal(reportData.weather_package.completed_points, limited ? 1 : 2);
+      assert.equal(reportData.weather_package.points[1].row_count, limited ? null : 5);
+      const sheet = await download(page, panel.getByText('Download worksheet CSV', {exact: true}), counters, 'weather receipt CSV');
+      assert(sheet.bytes.equals(fs.readFileSync(path.join(docs, 'data/demos', sheet.name))), 'weather receipt CSV differs');
     } else {
       const temperatures = await download(page, panel.getByText('Download temperatures CSV', {exact: true}), counters, 'temperature CSV');
       const metadata = await download(page, panel.getByText('Download Croissant metadata', {exact: true}), counters, 'Croissant metadata');
@@ -367,6 +378,25 @@ async function applicationJourney(browser, viewport, task) {
     const link = page.locator('a[href="data/apps/' + task.id + '/bundle.zip"]');
     const file = await download(page, link, counters, 'complete application bundle');
     assert(file.bytes.equals(fs.readFileSync(path.join(docs, 'data/apps', task.id, 'bundle.zip'))), 'application bundle download differs');
+    if (task.id === 'weather-points') {
+      const receipt = {};
+      for (const filename of ['plan.json', 'points.json', 'oak-ridge-weather.csv', 'oak-ridge-croissant.json', 'asheville-weather.csv', 'asheville-croissant.json']) {
+        const result = await download(page, page.locator('a[href="data/apps/weather-points/' + filename + '"]'), counters, filename);
+        assert(result.bytes.equals(fs.readFileSync(path.join(docs, 'data/apps/weather-points', filename))), 'weather file differs: ' + filename);
+        receipt[filename] = result.bytes;
+      }
+      const points = JSON.parse(receipt['points.json']);
+      assert.equal(points.status, 'complete');
+      assert.equal(points.completed_points, 2);
+      for (const point of points.points) {
+        const csv = receipt[point.id + '-weather.csv'];
+        const metadata = JSON.parse(receipt[point.id + '-croissant.json']);
+        assert.equal(point.row_count, 5);
+        assert.deepEqual(point.dates_absent, ['2024-12-31']);
+        assert.equal(metadata.distribution[0].contentUrl, point.id + '-weather.csv');
+        assert.equal(metadata.distribution[0].sha256, require('crypto').createHash('sha256').update(csv).digest('hex'));
+      }
+    }
     if (task.id === 'gcam-comparison') {
       assert.match(await page.locator('main').innerText(), /Southeast Asia/);
       assert.match(await page.locator('main').innerText(), /No arithmetic or unit conversion is performed/);
@@ -510,12 +540,13 @@ async function hrefTargets(browser) {
   report.playwright = require('playwright/package.json').version;
   try {
     for (const viewport of [{width: 375, height: 812}, {width: 768, height: 1024}, {width: 1280, height: 800}]) {
-      for (const task of [{id: 'microbiome', query: 'microbiome'}, {id: 'bibliography', query: 'bibliography'}, {id: 'daymet-calendar', query: 'Daymet'}])
+      for (const task of [{id: 'microbiome', query: 'microbiome'}, {id: 'bibliography', query: 'bibliography'}, {id: 'daymet-calendar', query: 'Daymet'}, {id: 'weather-points', query: 'Package weather for two points'}, {id: 'weather-points-budget', query: 'See where a weather plan stops'}])
         await journey(browser, viewport, task);
       for (const task of ['install', 'coverage', 'guide']) await shortcutJourney(browser, viewport, task);
       for (const task of [
         {id: 'forecast-benchmark', anchor: 'grid-forecast-benchmark-lab'},
         {id: 'weather-package', anchor: 'weather-package-builder'},
+        {id: 'weather-points', anchor: 'multi-point-weather-packages'},
         {id: 'docket-tracker', anchor: 'doe-docket-notice-tracker'},
         {id: 'gcam-comparison', anchor: 'gcam-comparison-receipts'},
         {id: 'research-linkage', anchor: 'research-artifact-linkage-explorer'},

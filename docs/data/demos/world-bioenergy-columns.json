@@ -13,7 +13,17 @@
     {
       "file": "gcam-land.json",
       "sha256": "d77c9781b292feb3265cabc2ffa484c7ef27dd7fe27f93f95a29115e2c693e65",
-      "captured_at": "2026-11-10T04:46:57.498065+00:00"
+      "captured_at": "2026-11-10T04:46:57.498065+00:00",
+      "request_signatures": [
+        "16d8de3bf9da715a1077f957068d8cb9a1a017a239221950c4adf569d8254fbb",
+        "2b87a479e4b498cf3bb726d3cccaa702dd3ebd7be5b332db766ca4b3f7f4b927",
+        "574ced22137e0344a421f3b7e7751e35755820690d7773d5e1ae156e0c1e188d",
+        "fedff9643917791d6986fcebedd57da13cd09b716571511a5bb889a469891721",
+        "b0138dca167643363c3f9fb787e4c4b91ac7971cc6f4599a37669c306752efdd",
+        "d15eaee669292eaaea16c184f1db0a97460a55d57aeac91cd8d0ab9655c5dc51",
+        "90d0061f55dde08159d43c8fd101db1b527ca77f46c8fa54150a8b790968d0fc",
+        "3d5b58a7112933b4d6028e8be84836d1f704e896ae2c6f16bc8fe8bb638fee50"
+      ]
     }
   ],
   "answer": "The two columns differ in 4 of 32 regional rows. Only preference is used.",

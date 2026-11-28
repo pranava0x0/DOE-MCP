@@ -62,6 +62,43 @@ This preset contains **5 days**. Daymet keeps February 29 and omits December 31 
 - Leap day is retained; December 31 is omitted in leap years. No absent or missing values are imputed.
 - Croissant metadata describes this exported CSV; its checksum does not identify the publisher&#x27;s full archive.
 
+## Multi-point weather packages
+
+**Recorded example. Runs locally.**
+
+```bash
+doe-mcp app weather-points --output ./weather-points-run
+```
+
+[Download complete bundle](data/apps/weather-points/bundle.zip) · [View report and source evidence](data/apps/weather-points/report.json) · [File checksums](data/apps/weather-points/manifest.json)
+
+Package separate Daymet extracts for Oak Ridge and Asheville from one bounded plan. Each point keeps its own CSV, Croissant metadata, response units, calendar and original envelope evidence.
+
+Plan status: **complete**. Completed **2 of 2 points** using 2 of 4 allowed HTTP attempts.
+
+[Complete walkthrough](demos.html#weather-points) · [One-request budget stop](demos.html#weather-points-budget) · [Custom plan options](apps.html#multi-point-weather-packages)
+
+[Point plan JSON](data/apps/weather-points/plan.json) · [Per-point manifest](data/apps/weather-points/points.json)
+
+| Point | Coordinates | Daily rows | Calendar dates absent | Units |
+|---|---|---:|---|---|
+| Oak Ridge | 35.9313, -84.3104 | 5 | 2024-12-31 | deg c |
+| Asheville | 35.5951, -82.5515 | 5 | 2024-12-31 | deg c |
+
+Daymet values are modelled grid-cell estimates. Each point's calendar omits December 31, 2024; no missing values are filled.
+
+Oak Ridge: [Weather CSV](data/apps/weather-points/oak-ridge-weather.csv) · [Croissant metadata](data/apps/weather-points/oak-ridge-croissant.json)
+
+Asheville: [Weather CSV](data/apps/weather-points/asheville-weather.csv) · [Croissant metadata](data/apps/weather-points/asheville-croissant.json)
+
+### Scope and limits
+
+- Each point remains a separate modelled 1 km grid-cell extract, not a station observation. Distinct query coordinates do not prove distinct grid cells; the service gives no cell centre.
+- Every completed point has a complete Daymet calendar and its own response-derived units, citation, CSV hash and Croissant field mapping. Leap day is retained and December 31 is omitted in leap years.
+- No missing dates or measurements are imputed, and values are not averaged or joined across points. Coordinate echoes retain the publisher&#x27;s four-decimal precision.
+- A request-budget stop retains completed points and explicitly lists unread points with unknown row counts. A publisher failure or malformed extract refuses the bundle before publication.
+- The top-level manifest hashes exported bytes; report envelopes preserve original fetch and cache metadata. Replay clocks describe execution, with fixture capture dates separate.
+
 ## DOE docket notice tracker
 
 **Recorded example. Runs locally.**
