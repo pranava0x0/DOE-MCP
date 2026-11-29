@@ -21,7 +21,7 @@ function siteRelative(value, base) {
 async function launchBrowser(env = process.env) {
   const executablePath = env.UAT_BROWSER_EXECUTABLE_PATH || undefined;
   // Never fall back to an unsandboxed process if this host refuses the sandbox.
-  const browser = await chromium.launch({headless: true, chromiumSandbox: true, executablePath});
+  const browser = await chromium.launch({headless: true, chromiumSandbox: true, channel: 'chromium', executablePath});
   try {
     const cdp = await browser.newBrowserCDPSession();
     const {arguments: args} = await cdp.send('Browser.getBrowserCommandLine');
