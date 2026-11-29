@@ -105,7 +105,6 @@ main{{overflow-wrap:anywhere}}.skip{{position:absolute;top:-100px}}.skip:focus{{
 .application-page td::before{{content:attr(data-label);display:block;font-size:.8em;font-weight:600;color:#174ea6}}
 }}
 {LOCATION_CSS}</style></head><body class="{body_class}" data-location-layout><a class="skip" href="#content">Skip to content</a>
-<header><nav aria-label="Site"><a href="index.html">DOE-MCP</a><a href="guide.html">Local guide</a><a href="reference.html">Tool reference</a><a href="demos.html">Demos</a><a href="backlog.html">Project backlog</a></nav></header>
 {navigation(toc, context=title)}<main id="content" tabindex="-1">{content}</main><script>{LOCATION_SCRIPT}</script></body></html>'''
 
 
