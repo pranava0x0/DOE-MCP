@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:browser": "node --test tools/uat_browser.test.cjs",
     "uat": "node tools/demo_uat.cjs",
     "uat:journeys": "node tools/site_journey_audit.cjs",
     "uat:evaluation": "node tools/evaluation_uat.cjs",
-    "uat:accessibility": "node tools/accessibility_uat.cjs"
+    "uat:accessibility": "node tools/accessibility_uat.cjs && node tools/contrast_review.cjs",
+    "uat:contrast": "node tools/contrast_review.cjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

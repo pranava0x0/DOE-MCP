@@ -15,4 +15,11 @@ checked:
   expect_report:
     steps.0.envelope.data.days.0.date: '2024-12-26'
     steps.0.envelope.data.days.0.values.tmax: 14.51
+- task: 4
+  case: weather-points
+  expect_report:
+    weather_package.points.0.columns.0.units: deg c
+    weather_package.points.1.columns.0.units: deg c
+    weather_package.points.0.step: 0
+    weather_package.points.1.step: 1
 reader: []

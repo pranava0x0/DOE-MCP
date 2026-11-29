@@ -1,0 +1,856 @@
+{
+  "application": "weather-points",
+  "mode": "recorded",
+  "fixtures": [
+    {
+      "file": "anl-sage-waggle.json",
+      "sha256": "f8fa9daef59952bd10fc45ebddaadf9670628e6598ad87088160ce8eef40734f",
+      "captured_at": null,
+      "request_signatures": [
+        "5d36f7416cb1d05acca6d9581481da9d3f4ba1ac6463bdd092af6a906780a6c5"
+      ]
+    },
+    {
+      "file": "basis-set-exchange.json",
+      "sha256": "0dfd2e7d23d4802bc7325a7334ccd4e306ad519c222ca0436964c901e17e8043",
+      "captured_at": null,
+      "request_signatures": [
+        "55b9e282bd7140c680818193daa4aa538eadbb2aa0845aa11b095975726b970b",
+        "48d3670bd999fa905fbcd83695879ac4a861a2b95c54716f74f6286a24749d5e",
+        "41984bc2f3190f712edd6c930039a06081dde204255f6499331e0dcc965ad5a0",
+        "07ec14a467dad9b82c0d68857dba07ec7e0d46da3f5d3aaf3dcb87a2ecee0f04"
+      ]
+    },
+    {
+      "file": "bpa-operations.json",
+      "sha256": "4d69703d9b889d9a1c13fb09ec2476a79e4c0977f5f2a2b79a1fc4fd0139e394",
+      "captured_at": null,
+      "request_signatures": [
+        "21c397fa85b5ef42f8281b06cb72f057e767c2b5f187c8e76bb4a07306d4e9e3",
+        "059cd6e76b9d6100d6b18b3f3a72ce60995beca037f57635ec17d94aa0153e85"
+      ]
+    },
+    {
+      "file": "ceser-eagle-i-outages.json",
+      "sha256": "d3928d3e55187b8b5a951a6bbfffeb78d9faa00f645759c1845a98194e7a7685",
+      "captured_at": "2026-10-08T23:09:56.476179+00:00",
+      "request_signatures": [
+        "3325aa66950b2b274e062d3148b743d08a6254507a45b5f97d6bcf1faba48b3c",
+        "8bf2b13ff2df037016595047b817a1757fbaeb03bd7ed678e8c3fc4bd5a73f86"
+      ]
+    },
+    {
+      "file": "daymet-points.json",
+      "sha256": "dc7e5b982053416a4e17975a2b63615acfacd656d7a6626b511ce710afa982b9",
+      "captured_at": "2026-11-28T22:09:38.123003+00:00",
+      "request_signatures": [
+        "a74a254fbfb403faa8edfa168e4d77b2a16d5019b60938d4784976d1fa8cca5d"
+      ]
+    },
+    {
+      "file": "doe-code-json.json",
+      "sha256": "09a02ccb524f4c2f7757929d119742484fa7e44a720395a4d95eba9caa418047",
+      "captured_at": null,
+      "request_signatures": [
+        "85948f597845bbc91b3e458cb7fbdbed1f2b0d052a20861b04e4343dbdedccfd"
+      ]
+    },
+    {
+      "file": "doe-open-data-catalog.json",
+      "sha256": "e4153a473c6afd89401ea09a16617ba16736056f6b9bf524c4276d94c40728a6",
+      "captured_at": null,
+      "request_signatures": [
+        "69f271b8a6f2769945992dcfeebe2a13a93262cf07aff8327c6428c1b7fe625d"
+      ]
+    },
+    {
+      "file": "eia-api-v2.json",
+      "sha256": "bb5e6ce41e8eef8057741409499a787b93c965ee44a12688806cd8cfe3aa6c9c",
+      "captured_at": null,
+      "request_signatures": [
+        "56774d00bbf4c124b22b87ce1a0eb0bc18bf1b160802be72a3e7bf9ea34cdd88",
+        "a4492d5ab89fa4cc016ac83e129a131ade8844a0e251e942e6fdf61f3d399be8",
+        "1958ece58506db928e4b2457cc5979e0ee118cb14eab0330a154177799ac4ba9",
+        "27357177716e115188aa304b9cc5babf75d0cbf4e11034bf42d2469c9fdba995"
+      ]
+    },
+    {
+      "file": "esgf-search.json",
+      "sha256": "b48a40f84f831197b5621eeb120b6e8dac79c724b53ac5c3d6cebdfc6b2b8ce4",
+      "captured_at": null,
+      "request_signatures": [
+        "7a4b0047da6beb3b14c8d27ef42f2ce027b186086af9a5223adfa1222bc73fd2",
+        "7551135c5dc89bd7322eef3eda5f122c4bfbe6a0dbcbd5e1e14c170d82fa0623",
+        "03375e0881aac3615dbee9d95f6f06bf29ef78a9f9f024a49b66c4022757d0a0",
+        "3861ee168f7b818894800d886903a49f2cd3e4bc073826f9d5f17ddcee4c5877",
+        "92471474bbc7c45818e966e12b77b2ece1793c11d417e250080aab0c1191a676"
+      ]
+    },
+    {
+      "file": "ess-dive.json",
+      "sha256": "28399526c4bbec1055c0740219c1bee5468f0ebf5b5662182f77fb88f28d827a",
+      "captured_at": null,
+      "request_signatures": [
+        "6c77e71275662d4e616a6db9bbe56ff71707776c2ecba7927443a8016f4bea69",
+        "bde7242410ecdfdae3d850ed95bc984a1bd590e465f9f50f8f6023a26f5284a0",
+        "a7aebb92e2c738a7fc06c677fe2a31ab59a0a0b85d91c42150119a39559d8772",
+        "e7b786c5aae20eca7ebf3c9704eb59a6da37b8be54632367da5483ffdd877463",
+        "7f7ff28204e2d3577c0b995c4b26d2792ba36dbb1f5dbaeac2b61c461caa1cfb"
+      ]
+    },
+    {
+      "file": "federal-register-doe.json",
+      "sha256": "f1b81fd332bdb47df868b0d419aef22e387c2d3fb8ffb2649375d459a1a56a3b",
+      "captured_at": null,
+      "request_signatures": [
+        "b404b785f28f040c077801daa62747be2ca9c4945448f2262cd5f895c6b82324",
+        "84f55519dd6e51e79465641865e5246fe1d3c1e2ed6691e3d731835b487db50e",
+        "369f3998a9f2ed5a0422caa8462c628b964d50681407bcc33eaa89d03a2260bb",
+        "f8d97042929225c27a2decf375aee0a89041db136d500f97fc493c73cc1bdb0c",
+        "22641ab24af0851efaac0d3229fcf70435eff43251db94aad4404eb5839514b0",
+        "ac0ac6ca5bc9ee5462950b3102169d1c28f6d4930277e3aa46d7d13f496cbecd"
+      ]
+    },
+    {
+      "file": "fueleconomy-ws.json",
+      "sha256": "9a193408aeb51db8b4e5d2413b6e01b8569e964babd0a3276609fc4b178d0323",
+      "captured_at": null,
+      "request_signatures": [
+        "ebb49b46eb3b3c4e2c2961694731cb0b874e8144bcc18dfbe750ff004d109cf0",
+        "6185cd711c552b9d98f50225919b3d3a53c3a834e60dc4b3eaae5511aaa6c6cf"
+      ]
+    },
+    {
+      "file": "gcam-economy.json",
+      "sha256": "e51120caad276d93a52d9dbf50ea2faa5c298c9ac88f17c3e5f1869be685bb78",
+      "captured_at": "2026-11-10T04:46:58.414403+00:00",
+      "request_signatures": [
+        "ef17072b056471ff1a96c392400ebd097ee97fc246c9a50ac9851ba825b4f513",
+        "b19db48e90a4825c8366a16c32ddb662a18f35535121434c6832599c3d67d975",
+        "c34cc611c5fc2afc2123fa7c4607093884693804881c640ec8edf105a9b48df0",
+        "69de288b0233be35c686d37359dcaceeafe4e5e087535a8465dd6a09a77e4886",
+        "0706e11d4f9bcac240788e77a973c3d892ed0d1a10bf989f96e0c38f1ecfc781",
+        "48ac584993ea8f46d23426b645cf3403e94f6695ce64e45ea3b3d2136e00b59f",
+        "aa1a603d468ac204efdf3f7a22bd61f162be906d29e8af242b579c7cb6cecaf6"
+      ]
+    },
+    {
+      "file": "gcam-emissions.json",
+      "sha256": "7f582259a874c533a6fe55f65d0c2e0936e84ea1c500e9f9b7b186868315bacd",
+      "captured_at": "2026-11-10T04:46:57.828491+00:00",
+      "request_signatures": [
+        "2e5f958ce9754dfbca9f485676e2507107480fd5b654e90bff6c296848187156",
+        "156e55efa1f68c749625bd75c27582ae23b16117b29e841d558e5ef8d8e33313",
+        "d772b4b73785ade316685cf306588cb7e1b0f07175879ecf2d3d150d0cee3bba",
+        "e1cab035b9924d75c50ceaa592a405a34245e2afe598861347f346284b485455",
+        "e20e7eda5fb9f12db219b80ddce65af41e29860543a69285227cd7c18397b417",
+        "cc9980ace25b893de166d4622c298ce8c61fcce408506141f8d9725a21838973",
+        "40f63d98561f58e05592351fd2587469fc0467e77ce692822c5a2195fc4ddff9",
+        "7a93f812415e7b7bf8e1be487cfe3fc3bfbb30e7c1db2b5ea976adea2452573a"
+      ]
+    },
+    {
+      "file": "gcam-land.json",
+      "sha256": "d77c9781b292feb3265cabc2ffa484c7ef27dd7fe27f93f95a29115e2c693e65",
+      "captured_at": "2026-11-10T04:46:57.498065+00:00",
+      "request_signatures": [
+        "16d8de3bf9da715a1077f957068d8cb9a1a017a239221950c4adf569d8254fbb",
+        "2b87a479e4b498cf3bb726d3cccaa702dd3ebd7be5b332db766ca4b3f7f4b927",
+        "574ced22137e0344a421f3b7e7751e35755820690d7773d5e1ae156e0c1e188d",
+        "fedff9643917791d6986fcebedd57da13cd09b716571511a5bb889a469891721",
+        "b0138dca167643363c3f9fb787e4c4b91ac7971cc6f4599a37669c306752efdd",
+        "d15eaee669292eaaea16c184f1db0a97460a55d57aeac91cd8d0ab9655c5dc51",
+        "90d0061f55dde08159d43c8fd101db1b527ca77f46c8fa54150a8b790968d0fc",
+        "3d5b58a7112933b4d6028e8be84836d1f704e896ae2c6f16bc8fe8bb638fee50"
+      ]
+    },
+    {
+      "file": "gcam-power.json",
+      "sha256": "7485cdd26030b7c15f0812c534223aca205cba855c96bd61c767668207b9cbc8",
+      "captured_at": "2026-11-10T04:46:58.079479+00:00",
+      "request_signatures": [
+        "3c4a47300085ae54697299617546c89baf1fd1e2a0d9a161745443e35fb4c236",
+        "e8c4b1a621a49ff4476bb3a1471ccb45626c5ad2f8849666fc06ec5e829b1b09",
+        "c810c73620e9e3bf012e02985eac93a71d0d5998a61e026e7a71cc18781d6070",
+        "22020282794d19cb84a0791b805c2b13faf4b84d5481645805c269833701d9be",
+        "a204cc5a722a07f69277c2439325021eea327559dac67ac38d14bca5d8a08c9a",
+        "0d76376954709d750a83b4f99497a17a0a7d3ed251fd5a35ec5fbd010ecdbb32",
+        "d2f4a0589bd8db44c7050ea8de4d1e2e5213d4965f2ddf5ad3af1de289cfa9e1"
+      ]
+    },
+    {
+      "file": "gcam-water.json",
+      "sha256": "ecd273d3b6eeea1cd569b2b70ef51ca0ef203bb2233d4c32f4eebab9c2947869",
+      "captured_at": "2026-11-10T04:46:57.016956+00:00",
+      "request_signatures": [
+        "e610d63d393a05136140ad8766f6df8552d5a4f892b8b07a29f198143ed73e19",
+        "6d7f62a1be92017b8590a347005d91645da61dd34d3a270d751485e6c528ac4e",
+        "06abc41b713a4e60f76a46e632a6119fe983a3671121db61a9f7c8c48a58c371",
+        "25ca9ffb6a04693731128b6cb12844f4f12acda168f21d77218bea493af98c9f",
+        "6f644b5842b222c0d49d87eb5f6b8dba8eaabaa5859650d157c5fcc05652417d",
+        "f8850c23fb812f70f49b383c260756e9cf137a29e1dcfd690b5eb3a8d5f52c33",
+        "3b099adab4bbff37f029f50e7d4b275e68c14cad8afad66aa71ec5be561542dc",
+        "ae57e69107a90d10d82b2d11668216209ef35a988248644705052e20a4aaa5eb"
+      ]
+    },
+    {
+      "file": "lbnl-mp-optimade.json",
+      "sha256": "8a5d15ebe6a47c4103d3611661903b8f41de8b5d101ba203df541e2a7b35e280",
+      "captured_at": null,
+      "request_signatures": [
+        "4688f4ae0551cc1d13b9255ea84689ae0163db4dfdbc01aee782deb67538a204",
+        "8a1a72f36052ee065173a0c8be6f6b34e3954b93fdc19656ac80dfe0e54250d9",
+        "1b7d21b3aede6a488ec5d2c68df1e11a4ce3b5198d92fb95b955f452107cfb43",
+        "63c63eb98b7d1a95e76692c0f993ffe4af37699171fe41f59d6238b3b1dfc96f",
+        "5829ca2e41b6d6c6738d2ec20f7cd1d497c53282357fd997b290cc12ae0e0b9a"
+      ]
+    },
+    {
+      "file": "nersc-status.json",
+      "sha256": "1d6915f666940b312c349bfb9e9dcb32e123e89850582f3f7b2e282aeda911a7",
+      "captured_at": "2026-10-08T23:12:37.080875+00:00",
+      "request_signatures": [
+        "89a14acf597e4209b52c3a398eb9cc7903cf0f6740e1dda8860cd7a71d357679",
+        "ba7a7d898b3eae32ff5396aff7575c012d4b10e945f4250319bdbac66ef6cf39"
+      ]
+    },
+    {
+      "file": "nlr-atb.json",
+      "sha256": "4c664d08b044c901695c0018a4a1a70e2576394b4bd78c782d772fadfe8f2ed1",
+      "captured_at": "2026-11-21T20:34:37.552205+00:00",
+      "request_signatures": [
+        "c8df17e6c8e7437fee415b187ebc1a4aabb5ebbbe2d843706cab467616d1cd97",
+        "90b69a16259795274aea0dd6aa82be4effab553aa39cd496f2fe1537e532ac74"
+      ],
+      "binary_assets": [
+        {
+          "file": "blobs/13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e.bin",
+          "bytes": 5131651,
+          "sha256": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e"
+        },
+        {
+          "file": "blobs/c380220b472b7832d864afe9dd15d6c748aee0a7f58a6ffc26d89261413502b4.bin",
+          "bytes": 9193709,
+          "sha256": "c380220b472b7832d864afe9dd15d6c748aee0a7f58a6ffc26d89261413502b4"
+        }
+      ]
+    },
+    {
+      "file": "nmdc-runtime.json",
+      "sha256": "a47cb8d2a0a93dcec1b30c3de2eca0769c8e5fb4fe9eca8edda61eb580432b78",
+      "captured_at": "2026-10-08T23:37:56.653277+00:00",
+      "request_signatures": [
+        "83ee4aacb5bfac8cc7b31cccaa1ecd345deb0c3aefda27ea7b707c94b52e81d3",
+        "81215329800802ef34c83e5990150cae9624ca9573aa0e6ca51a1755cb7ab4ca",
+        "ca73c7d05004990e05343131eecc33a77ea4e1264d7e1997d76fd742fea9005b",
+        "2d3b152f5640d8c41fdfc6b6802214f2b6a09607a9a7019fe49e52433f03432a",
+        "e0adfb2af80592c54752866dab9c6904921b706675019e86814f42f1e61ac8c3",
+        "febf50a2b51b0cf140af3a8f2ffd2d4c73f9ac6d8468cb41f9c19bec25c9399a",
+        "bf3012426f93ffe9970de86eea86c98594e8b4724fc6bca78252d605d85f33f1",
+        "616e77ebf0d35b8c2c3cd5bfafd0731c9e64d3c95c436c1650d39cf49b4a13a1"
+      ]
+    },
+    {
+      "file": "ornl-daac.json",
+      "sha256": "9fea63aa5e38eaa7fdf8d095bec8d6a70b291f4cc6a9751facf53548d565574a",
+      "captured_at": null,
+      "request_signatures": [
+        "c655544e688e7a2146c5adc0566bc127bf0652981fd2cb11f7939311a215bc6a",
+        "64f15e40f722bbe3bfe6f3e49142b7af13618ae22e5d5bf666000a15434b7639"
+      ]
+    },
+    {
+      "file": "ornl-openenergyhub.json",
+      "sha256": "b475b04ed1b8c1a58a08b110c277e087c0b3f9dcf0dbbe8a9ec41bed289cd6aa",
+      "captured_at": null,
+      "request_signatures": [
+        "d40d25156324d16220468a4a6b9f275c8ac3dd729abc27011299c35fb7ae7be7",
+        "acd3dc01a54273306dba1b5e69461daf9c0f2669ab56065b1a24ce82cbb608f5"
+      ]
+    },
+    {
+      "file": "osti-data-explorer.json",
+      "sha256": "71a7e71e7056856c76fcebc8d0234e049c0109bd35e2b1777768e408072ad398",
+      "captured_at": null,
+      "request_signatures": [
+        "373cf514d3b18db00b681da006d3311b8f75c8aa44d8d47f0ef42d25cb63dd1d",
+        "d5f269a685da985b3c00f8c754a266b4f290fe4750a2eb00a73e98452cc1e8af"
+      ]
+    },
+    {
+      "file": "osti-doe-code.json",
+      "sha256": "b3a6506adab49139d00e4aa99c31a432fd7d6529e80204f923b5476b85411d5f",
+      "captured_at": null,
+      "request_signatures": [
+        "16ca3f6a9660f9e432b8566af774ed4dda1184ee3632cf7d8dc378ba1daec181"
+      ]
+    },
+    {
+      "file": "osti-doe-pages.json",
+      "sha256": "d985dce1d781b9a7484437ab297f66f39c5d89febdf5acc3527d09b3316e19d8",
+      "captured_at": "2026-09-22T12:33:16.478603+00:00",
+      "request_signatures": [
+        "1050417a5883aa5100d6d22b1c69f4d56d72c5715309f36ecd6c20df1ceb1bb7",
+        "725d8d922fee45ae019544b103cd78febf699410eeba1237d4d09032b3893a6d",
+        "6d7dee440f41020a5995d110530d6f4c67bc947475c913c3fa8a808bb246b401"
+      ]
+    },
+    {
+      "file": "osti-gov-records.json",
+      "sha256": "c6fd5ded484f83064397a670a15639a4c3903b1add64a6ddcb849cf6da404d17",
+      "captured_at": "2026-09-22T12:33:14.364511+00:00",
+      "request_signatures": [
+        "110777ead16f6a2e3e408bd6fe89f1b95d554cf53ccdcc2ce41d5e01ca093a02",
+        "b9c05209b4415044cadcaaf28e56eccb103b2148707179acbe4f5d58d32cac28",
+        "12bf59572980b87c82c45f70f1e24423929e6e4a856ce74008b93a7a84b0fca0",
+        "e18c6d4101e9ab2c67c322438cdae27c6441303d155ceff3951804f81fdc549e",
+        "0acc8aa02d32e37c1f3b4e4332502c59ccee0277b3170284d902dc800ef16c25",
+        "9c22dc1d24359b4780ad734defd1dd00a8dc2fd3c3b5b9dfd698e8707a7cd999",
+        "f273dd69db82a3324dab70a992254a33eb52e9f5ee4bbce3d869337a3ec8b7dd"
+      ]
+    },
+    {
+      "file": "pnnl-vips.json",
+      "sha256": "f83c54a2e33f84cca881a0d7581f92b782501733b2746c9b17f0201e1da6d89d",
+      "captured_at": null,
+      "request_signatures": [
+        "f0077f1c9b4313cd6b0b901bd3c03684a5cef270f1eb4293616d4d1552298563",
+        "dcb148b8106673f80951eb03f66f81696038a6c7835b90d510face6484c73c24",
+        "aa89bbe4b3ef203b2833bd007e86c23d5c9469b3bd03cf6f49142e507be0f8fc",
+        "c1d49128ab2836293a9a240f37bae346d658abdc8f8fc8add02a55d4010119e4",
+        "0aefb23024e9a68be8ce2c91a55485d7004908af4f07afc6758c01f1e93a9364"
+      ]
+    },
+    {
+      "file": "research-relationships.json",
+      "sha256": "9996e9d9f8a64cfc0e393f93bf45e059175ff66bc009febba7194bb647dee503",
+      "captured_at": "2026-11-22T06:42:31.231247+00:00",
+      "request_signatures": [
+        "491514678a562414ac6155d78f6730b6116fe0e8fd0b8ca614ae93d65fad24f9",
+        "0468e17279b3607073a3ea51a95d16ad39d06ef190ff86ef559c8ddf7008e4c0",
+        "5e7caa9e91778a79b0978896e21d7de598a16e61a49579a7e379d746cd717dd2",
+        "fe817515e80cdbd8bdf3d0e6159588f6ef1f1bca225ece48e6e1c66a3bed54b5",
+        "6ec878547e3afd210c7f5505a7e84ac0fbb97326020c03112a67dfffd00a3605"
+      ]
+    },
+    {
+      "file": "usgs-uspvdb.json",
+      "sha256": "4d93ec19e3b23d1de9ad1a1d618cca40070ae455764062a91d8a19a4c975c24c",
+      "captured_at": null,
+      "request_signatures": [
+        "9a21cd9d3ac088451ef9eab3e4d4507ebc3efa398a8a590f788b134cebaaf007",
+        "71ae839877b65c7aa5cdd24b612671c42f7cfe1ce9865a105e04eb789ce4f2fc",
+        "9b28acca471178b7c19a8fbd9bef0c9cae7c945bdf605b4703389503e65f4ace",
+        "6034efc4589ca416525447b61e3224559183acc4acbbacb5a587f7b2258c33e0",
+        "8826e4cdf85f42b4a83777801f583033bb3d13a7a227e16426c306a061f484af"
+      ]
+    },
+    {
+      "file": "usgs-uswtdb.json",
+      "sha256": "717c92092351ab13cd9ad61bd10f8988c06748fe63201b872ef22d12fd23b70a",
+      "captured_at": null,
+      "request_signatures": [
+        "9f4c621ebf9bb9ca134be9e59535690d53dba41ad576f0dee6271dd5589be055",
+        "c288c5746fd5c9d50df11fe77ddd2b5df9715b8ce5314dab7cfd37d160bffc46",
+        "725e5cd7f59c456220af0d5de81f771371c27fc59e4054a532a74e3fdac84b08",
+        "2fa0d7103dc1c9ab7a9cda37c19a03e5f7b697afb7d238439fe9d489f28cfbec",
+        "0411bbeda50a2413e75fb4258717f53c6fe34f4313d4361d0c94fd5c3b0c6386"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "tool": "earth.get_daymet_point",
+      "args": {
+        "latitude": 35.9313,
+        "longitude": -84.3104,
+        "start": "2024-12-26",
+        "end": "2024-12-31",
+        "variables": "tmax"
+      },
+      "envelope": {
+        "data": {
+          "latitude": 35.9313,
+          "longitude": -84.3104,
+          "elevation_meters": 261.0,
+          "tile": "11208",
+          "projected_coordinates": "1352953.24 -569846.6",
+          "software_version": "All years; all variables; Daymet Software Version 4.0",
+          "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129",
+          "columns": [
+            {
+              "name": "tmax",
+              "units": "deg c",
+              "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+            }
+          ],
+          "days": [
+            {
+              "date": "2024-12-26",
+              "yday": 361,
+              "values": {
+                "tmax": 14.51
+              }
+            },
+            {
+              "date": "2024-12-27",
+              "yday": 362,
+              "values": {
+                "tmax": 12.72
+              }
+            },
+            {
+              "date": "2024-12-28",
+              "yday": 363,
+              "values": {
+                "tmax": 14.22
+              }
+            },
+            {
+              "date": "2024-12-29",
+              "yday": 364,
+              "values": {
+                "tmax": 15.9
+              }
+            },
+            {
+              "date": "2024-12-30",
+              "yday": 365,
+              "values": {
+                "tmax": 16.43
+              }
+            }
+          ],
+          "record_count": 5,
+          "requested_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-31"
+          },
+          "returned_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          },
+          "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+          "note": "Daily modelled surface weather for the 1 km cell holding this point. Precipitation is a daily total; tmax and tmin are daily extremes, so a daily mean has to be computed and is not published. For observations at a station rather than a modelled grid cell, this is the wrong source.",
+          "dates_absent": [
+            "2024-12-31"
+          ],
+          "dates_absent_note": "Daymet's year is 365 days long: 29 February is present and 31 December is dropped. The date(s) above are inside the range requested and are absent from the dataset rather than missing from this answer. An annual total for such a year is a 365-day total."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "ornl-daac",
+            "steward": "Oak Ridge National Laboratory",
+            "funder": "National Aeronautics and Space Administration",
+            "system": "ORNL DAAC (Daymet, MODIS/VIIRS subsets)",
+            "dataset": "Daymet single-pixel extraction",
+            "dataset_version": "Daymet V4 R1",
+            "authority_level": "official_secondary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "tile:11208@35.9313,-84.3104",
+            "locator": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2024-12-26",
+            "transformations": [
+              "day-of-year converted to calendar date"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "complete",
+          "source_claim": "complete",
+          "result": "hit",
+          "sources_searched": [
+            "ornl-daac"
+          ],
+          "time_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          }
+        },
+        "warnings": [
+          {
+            "code": "derived_layer",
+            "message": "Values are modelled estimates for the 1 km cell containing the point, interpolated from ground stations. They are not a station observation and the service reports no cell centre, so a value here is the model's account of that kilometre rather than a measurement at the coordinates given.",
+            "source_id": "ornl-daac"
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "earth.get_daymet_point",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    },
+    {
+      "tool": "earth.get_daymet_point",
+      "args": {
+        "latitude": 35.5951,
+        "longitude": -82.5515,
+        "start": "2024-12-26",
+        "end": "2024-12-31",
+        "variables": "tmax"
+      },
+      "envelope": {
+        "data": {
+          "latitude": 35.5951,
+          "longitude": -82.5515,
+          "elevation_meters": 666.0,
+          "tile": "11209",
+          "projected_coordinates": "1509971.38 -574827.63",
+          "software_version": "All years; all variables; Daymet Software Version 4.0",
+          "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129",
+          "columns": [
+            {
+              "name": "tmax",
+              "units": "deg c",
+              "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+            }
+          ],
+          "days": [
+            {
+              "date": "2024-12-26",
+              "yday": 361,
+              "values": {
+                "tmax": 11.67
+              }
+            },
+            {
+              "date": "2024-12-27",
+              "yday": 362,
+              "values": {
+                "tmax": 7.86
+              }
+            },
+            {
+              "date": "2024-12-28",
+              "yday": 363,
+              "values": {
+                "tmax": 13.78
+              }
+            },
+            {
+              "date": "2024-12-29",
+              "yday": 364,
+              "values": {
+                "tmax": 15.01
+              }
+            },
+            {
+              "date": "2024-12-30",
+              "yday": 365,
+              "values": {
+                "tmax": 15.26
+              }
+            }
+          ],
+          "record_count": 5,
+          "requested_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-31"
+          },
+          "returned_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          },
+          "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+          "note": "Daily modelled surface weather for the 1 km cell holding this point. Precipitation is a daily total; tmax and tmin are daily extremes, so a daily mean has to be computed and is not published. For observations at a station rather than a modelled grid cell, this is the wrong source.",
+          "dates_absent": [
+            "2024-12-31"
+          ],
+          "dates_absent_note": "Daymet's year is 365 days long: 29 February is present and 31 December is dropped. The date(s) above are inside the range requested and are absent from the dataset rather than missing from this answer. An annual total for such a year is a 365-day total."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "ornl-daac",
+            "steward": "Oak Ridge National Laboratory",
+            "funder": "National Aeronautics and Space Administration",
+            "system": "ORNL DAAC (Daymet, MODIS/VIIRS subsets)",
+            "dataset": "Daymet single-pixel extraction",
+            "dataset_version": "Daymet V4 R1",
+            "authority_level": "official_secondary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "tile:11209@35.5951,-82.5515",
+            "locator": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": "2024-12-26",
+            "transformations": [
+              "day-of-year converted to calendar date"
+            ],
+            "payload_hash": null,
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "complete",
+          "source_claim": "complete",
+          "result": "hit",
+          "sources_searched": [
+            "ornl-daac"
+          ],
+          "time_range": {
+            "from": "2024-12-26",
+            "to": "2024-12-30"
+          }
+        },
+        "warnings": [
+          {
+            "code": "derived_layer",
+            "message": "Values are modelled estimates for the 1 km cell containing the point, interpolated from ground stations. They are not a station observation and the service reports no cell centre, so a value here is the model's account of that kilometre rather than a measurement at the coordinates given.",
+            "source_id": "ornl-daac"
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "earth.get_daymet_point",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    }
+  ],
+  "retrieval_note": "Site-only recorded example: retrieval clocks and request IDs are normalized; source data and fixture capture metadata remain separate. CLI exports retain original invocation envelopes.",
+  "limitations": [
+    "Each point remains a separate modelled 1 km grid-cell extract, not a station observation. Distinct query coordinates do not prove distinct grid cells; the service gives no cell centre.",
+    "Every completed point has a complete Daymet calendar and its own response-derived units, citation, CSV hash and Croissant field mapping. Leap day is retained and December 31 is omitted in leap years.",
+    "No missing dates or measurements are imputed, and values are not averaged or joined across points. Coordinate echoes retain the publisher's four-decimal precision.",
+    "A request-budget stop retains completed points and explicitly lists unread points with unknown row counts. A publisher failure or malformed extract refuses the bundle before publication.",
+    "The top-level manifest hashes exported bytes; report envelopes preserve original fetch and cache metadata. Replay clocks describe execution, with fixture capture dates separate."
+  ],
+  "label": "Multi-point weather packages",
+  "parameters": {
+    "format_version": "1",
+    "start": "2024-12-26",
+    "end": "2024-12-31",
+    "variables": [
+      "tmax"
+    ],
+    "request_limit": 4,
+    "points": [
+      {
+        "id": "oak-ridge",
+        "label": "Oak Ridge",
+        "latitude": 35.9313,
+        "longitude": -84.3104
+      },
+      {
+        "id": "asheville",
+        "label": "Asheville",
+        "latitude": 35.5951,
+        "longitude": -82.5515
+      }
+    ]
+  },
+  "format_version": "1",
+  "status": "complete",
+  "stop_reason": "all_points_packaged",
+  "request_limit": 4,
+  "requests_used": 2,
+  "request_accounting": "HTTP attempts including retries and redirects; cache hits use zero; replay counts recorded fetches",
+  "requested_points": 2,
+  "completed_points": 2,
+  "expected_rows_per_point": 5,
+  "calendar_dates_absent": [
+    "2024-12-31"
+  ],
+  "selection": {
+    "start": "2024-12-26",
+    "end": "2024-12-31",
+    "variables": [
+      "tmax"
+    ]
+  },
+  "evidence_document": "report.json",
+  "points": [
+    {
+      "id": "oak-ridge",
+      "label": "Oak Ridge",
+      "latitude": 35.9313,
+      "longitude": -84.3104,
+      "status": "complete",
+      "row_count": 5,
+      "step": 0,
+      "evidence": [
+        {
+          "evidence_ref": "evidence_01",
+          "pointer": "/steps/0/envelope/evidence/0"
+        }
+      ],
+      "files": [
+        {
+          "file": "oak-ridge-weather.csv",
+          "bytes": 133,
+          "sha256": "dd077ebf7adc63676330ed01151dcad69adf15a29fc3024ab6a358b3d36f001f"
+        },
+        {
+          "file": "oak-ridge-croissant.json",
+          "bytes": 4515,
+          "sha256": "54a42e2a734d29e541aa3ccf0dfdc2fc71ca8be7172488a70d7bbed8bc3aafaf"
+        }
+      ],
+      "columns": [
+        {
+          "name": "tmax",
+          "units": "deg c",
+          "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+        }
+      ],
+      "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+      "dates_absent": [
+        "2024-12-31"
+      ],
+      "returned_coordinates": {
+        "latitude": 35.9313,
+        "longitude": -84.3104
+      },
+      "requested_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-31"
+      },
+      "returned_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-30"
+      },
+      "calendar_check": "complete",
+      "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129"
+    },
+    {
+      "id": "asheville",
+      "label": "Asheville",
+      "latitude": 35.5951,
+      "longitude": -82.5515,
+      "status": "complete",
+      "row_count": 5,
+      "step": 1,
+      "evidence": [
+        {
+          "evidence_ref": "evidence_01",
+          "pointer": "/steps/1/envelope/evidence/0"
+        }
+      ],
+      "files": [
+        {
+          "file": "asheville-weather.csv",
+          "bytes": 133,
+          "sha256": "45f54058265b1de54aea0eab91e5d49ca9bdb818327720308781d4b969882c72"
+        },
+        {
+          "file": "asheville-croissant.json",
+          "bytes": 4515,
+          "sha256": "09f0979fd85821566849aac827004fc33e0bc8f5b334ea41a922fcf788e2468a"
+        }
+      ],
+      "columns": [
+        {
+          "name": "tmax",
+          "units": "deg c",
+          "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+        }
+      ],
+      "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+      "dates_absent": [
+        "2024-12-31"
+      ],
+      "returned_coordinates": {
+        "latitude": 35.5951,
+        "longitude": -82.5515
+      },
+      "requested_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-31"
+      },
+      "returned_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-30"
+      },
+      "calendar_check": "complete",
+      "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129"
+    }
+  ],
+  "site_reference_clock": "2026-11-21T00:00:00Z"
+}

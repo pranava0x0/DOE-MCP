@@ -13,12 +13,25 @@
     {
       "file": "basis-set-exchange.json",
       "sha256": "0dfd2e7d23d4802bc7325a7334ccd4e306ad519c222ca0436964c901e17e8043",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "55b9e282bd7140c680818193daa4aa538eadbb2aa0845aa11b095975726b970b",
+        "48d3670bd999fa905fbcd83695879ac4a861a2b95c54716f74f6286a24749d5e",
+        "41984bc2f3190f712edd6c930039a06081dde204255f6499331e0dcc965ad5a0",
+        "07ec14a467dad9b82c0d68857dba07ec7e0d46da3f5d3aaf3dcb87a2ecee0f04"
+      ]
     },
     {
       "file": "lbnl-mp-optimade.json",
       "sha256": "8a5d15ebe6a47c4103d3611661903b8f41de8b5d101ba203df541e2a7b35e280",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "4688f4ae0551cc1d13b9255ea84689ae0163db4dfdbc01aee782deb67538a204",
+        "8a1a72f36052ee065173a0c8be6f6b34e3954b93fdc19656ac80dfe0e54250d9",
+        "1b7d21b3aede6a488ec5d2c68df1e11a4ce3b5198d92fb95b955f452107cfb43",
+        "63c63eb98b7d1a95e76692c0f993ffe4af37699171fe41f59d6238b3b1dfc96f",
+        "5829ca2e41b6d6c6738d2ec20f7cd1d497c53282357fd997b290cc12ae0e0b9a"
+      ]
     }
   ],
   "limitations": [

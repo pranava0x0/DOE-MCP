@@ -194,6 +194,9 @@ def scope_line(report) -> str:
             parts.append(f"{data['returned']} of {data['total_matches']:,} qualifying rows from ATB {data['edition']}")
         if parts and report['case'] != 'atb-assumptions':
             break
+    if 'export' in report:
+        export = report['export']
+        parts = [f"{export['returned']} of {export['total_matches']} qualifying rows; export {export['status']}"]
     read = ("Read " + "; ".join(parts) + ". ") if parts else ""
     if report['mode'] == 'recorded':
         return f"{read}A recorded replay at registry revision {report['registry_revision']}, not current data."
@@ -316,27 +319,27 @@ def step_view(step, number, case="demo") -> str:
 
 
 STYLE='''
-:root{color-scheme:light;font-family:system-ui,sans-serif;color:#1c302b;background:#f5f5ef}
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#202630;background:#fff}
 *{box-sizing:border-box}body{margin:0}main,header,footer{max-width:1120px;margin:auto;padding:24px}
-a{color:#145b4e;text-underline-offset:3px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08}h1{margin:12px 0}h2{font-size:1.8rem}.answer{font-size:1.1rem;font-weight:600;border-bottom:1px solid #c5cec6;padding-bottom:16px}p,li{line-height:1.6}h1,h2,h3,p,li,td{overflow-wrap:break-word}.draft{border-top:2px solid #176559;margin-top:24px}.downloads a{padding:10px 0}.scope{color:#46564f;font-size:.95rem;margin-top:-4px}.skill{margin:0 0 8px;color:#46564f;font-size:.9rem}
-#picker{position:sticky;top:0;background:#f5f5ef;z-index:2;padding:8px 0;border-bottom:1px solid #c5cec6}
+a{color:#174ea6;text-underline-offset:3px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08}h1{margin:12px 0}h2{font-size:1.8rem}.answer{font-size:1.1rem;font-weight:600;border-bottom:1px solid #cbd2dc;padding-bottom:16px}p,li{line-height:1.6}h1,h2,h3,p,li,td{overflow-wrap:break-word}.draft{border-top:2px solid #176559;margin-top:24px}.downloads a{padding:10px 0}.scope{color:#4b5563;font-size:.95rem;margin-top:-4px}.skill{margin:0 0 8px;color:#4b5563;font-size:.9rem}
+#picker{position:sticky;top:0;background:#fff;z-index:2;padding:8px 0;border-bottom:1px solid #cbd2dc}
 #picker label{display:inline;margin-right:10px}#step-nav{display:flex;flex-wrap:wrap;gap:6px;padding:6px 3px}
 #step-nav button{white-space:nowrap;font-size:.85rem;min-height:44px;padding:8px 10px;flex-shrink:0}
 article,.step{scroll-margin-top:var(--toolbar-height,160px)}.step:focus,article:focus{outline:2px solid #176559;outline-offset:3px}
-header{border-bottom:2px solid #bbc6bd}
-select,button{font:inherit;padding:12px;background:white;border:1px solid #687e72;border-radius:4px;max-width:100%}
-label{display:block;font-weight:650;margin:10px 0}article{background:white;border:1px solid #c5cec6;border-radius:12px;padding:clamp(16px,4vw,36px);margin:20px 0}
-.notice{background:#edf3eb;padding:16px;border-left:4px solid #176559}.limits{background:#fff5df;padding:16px 24px;border-left:4px solid #99600e}.step{border-top:1px solid #c5cec6;margin-top:28px;padding-top:16px}
-.evidence{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.evidence li{border:1px solid #c5cec6;border-radius:8px;padding:16px;overflow-wrap:anywhere}
-.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:12px 0}caption{text-align:left;font-weight:650;padding:8px 0}td,th{text-align:left;padding:10px;border-bottom:1px solid #d7ded7;vertical-align:top}th{background:#f2f5ef}
-pre{overflow:auto;max-height:420px;background:#f2f5ef;padding:14px;font-size:.8rem}svg{display:block;width:100%;max-width:800px;background:#fbfcf8}svg text{font-size:12px;fill:#31443b}
-summary{cursor:pointer;padding:12px 0;font-weight:650}.mono{font-family:monospace;overflow-wrap:anywhere;font-size:.85rem}.downloads{display:flex;gap:20px;flex-wrap:wrap}.scroll:focus-visible,pre:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b05c0e;outline-offset:4px}
+header{border-bottom:2px solid #cbd2dc}
+select,button{font:inherit;padding:12px;background:white;border:1px solid #687586;border-radius:4px;max-width:100%}
+label{display:block;font-weight:650;margin:10px 0}article{background:white;border:1px solid #cbd2dc;border-radius:12px;padding:clamp(16px,4vw,36px);margin:20px 0}
+.notice{background:#eaf1fc;padding:16px;border-left:4px solid #176559}.limits{background:#fff5df;padding:16px 24px;border-left:4px solid #99600e}.step{border-top:1px solid #cbd2dc;margin-top:28px;padding-top:16px}
+.evidence{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.evidence li{border:1px solid #cbd2dc;border-radius:8px;padding:16px;overflow-wrap:anywhere}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:12px 0}caption{text-align:left;font-weight:650;padding:8px 0}td,th{text-align:left;padding:10px;border-bottom:1px solid #cbd2dc;vertical-align:top}th{background:#f3f5f7}
+pre{overflow:auto;max-height:420px;background:#f3f5f7;padding:14px;font-size:.8rem}svg{display:block;width:100%;max-width:800px;background:#fff}svg text{font-size:12px;fill:#374151}
+summary{cursor:pointer;padding:12px 0;font-weight:650}.mono{font-family:monospace;overflow-wrap:anywhere;font-size:.85rem}.downloads{display:flex;gap:20px;flex-wrap:wrap}.scroll:focus-visible,pre:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #174ea6;outline-offset:4px}
 @media(max-width:600px){
 header{padding:12px 16px}header h1{font-size:1.6rem}header p{margin:8px 0}
 #picker label{display:block;font-size:.85rem;line-height:1.4;margin:0 0 5px}#picker select{width:100%;min-height:44px}h2{font-size:1.35rem;margin:8px 0}
 .stackable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .stackable,.stackable tbody,.stackable tr{display:block;width:100%}
-.stackable tr{border:1px solid #c5cec6;border-radius:6px;margin-bottom:10px;padding:6px}
+.stackable tr{border:1px solid #cbd2dc;border-radius:6px;margin-bottom:10px;padding:6px}
 .stackable td{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;border:0;overflow-wrap:anywhere;padding:5px}
 .stackable td::before{content:attr(data-label);font-weight:650;overflow-wrap:normal}
 .stackable caption{display:block}.downloads{gap:12px}.downloads a{min-height:44px}
@@ -417,13 +420,17 @@ def render(reports: list[dict]) -> str:
             sheet_download = (f'<a download href="data/demos/{daymet_package.CSV_NAME}">Download temperatures CSV</a>'
                               f'<a download href="data/demos/{daymet_package.METADATA_NAME}">Download Croissant metadata</a>')
         if sheet := r.get('worksheet'):
-            skill, path = GENESIS_SKILLS[r['case']]
-            upstream = link(GENESIS_TREE + path + '/SKILL.md', skill)
+            intro = ''
+            if r['case'] in GENESIS_SKILLS:
+                skill, path = GENESIS_SKILLS[r['case']]
+                upstream = link(GENESIS_TREE + path + '/SKILL.md', skill)
+                intro = f'<p>Based on the Genesis {upstream} skill. DOE-MCP builds this worksheet locally.</p>'
             sheet_view = (f'<section class="step worksheet" id="{esc(r["case"])}-worksheet" tabindex="-1"><h3>'+esc(sheet['caption'])+'</h3>'
-                          +f'<p>Based on the Genesis {upstream} skill. DOE-MCP builds this worksheet locally.</p>'
-                          +table(sheet['columns'], sheet['rows'], 'Each evidence ID refers to step 1 in the JSON download.')
+                          +intro+table(sheet['columns'], sheet['rows'], sheet.get('evidence_note', 'Each evidence ID refers to step 1 in the JSON download.'))
                           +'</section>')
             sheet_download = f'<a download href="data/demos/{esc(r["case"])}-worksheet.csv">Download worksheet CSV</a>'
+        if r.get('weather_package'):
+            sheet_view += '<p><a href="applications.html#multi-point-weather-packages">Open the multi-point weather bundle and its per-point downloads</a></p>'
         captures=(table(['Fixture','Capture time (UTC)','SHA-256'],[(f['file'],f.get('captured_at') or 'Unknown; old recording',f['sha256']) for f in r['fixtures']])
                   if r['fixtures'] else '<p>No fixture captures are associated with this example.</p>')
         articles.append(f'<article id="{esc(r["case"])}" tabindex="-1">'

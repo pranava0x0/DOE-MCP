@@ -7,6 +7,39 @@ rows from pinned public 2024 and 2025 releases. Install the optional
 output. See the [activation checklist](pvwatts-activation.html).
 
 
+## Export all matching ATB rows
+
+The default energy-assumptions command reads one bounded page. To collect
+matching rows from offset zero, supply exact filters and explicit budgets:
+
+```bash
+doe-mcp app energy-assumptions --edition 2024 --complete \
+  --filters '{"technology":"OffShoreWind","core_metric_parameter":"Fixed O&M","scenario":"Moderate","core_metric_variable":"2035"}' \
+  --rows 50 --row-budget 100 --page-budget 2 --request-limit 4 \
+  --output ./complete-atb
+```
+
+The recorded selection contains 56 rows. Each CSV and JSON record keeps a
+pointer into its original report envelope, because evidence IDs are local
+to a step. All qualifiers, nulls and units remain present. The release hash
+and currency basis stay beside the exported values.
+
+The export reports complete only after collecting every distinct match
+against a known, consistent total. Row, page and HTTP attempt limits are
+separate. Attempts include retries and redirects; cached pages use none.
+A budget stop reports incomplete and preserves the original total. Limits
+are 1–5,000 exported rows, 1–100 pages, 1–24 HTTP attempts and 1–50 rows per
+page. Complete mode requires offset zero; the existing page mode accepts
+other offsets. Publisher failures remain errors. No output directory is
+published after such a failure.
+
+[Inspect the complete example](demos.html#atb-export) or
+[the ten-row budget stop](demos.html#atb-export-budget). The
+[relationship demo](demos.html#research-relationships) follows a publisher
+DOI assertion, and the [facility demo](demos.html#facility-status) separates
+board-change times from fetch clocks and planned starts.
+
+
 These applications compose source tools or declared input files. Publisher
 applications replay recorded responses by default; the forecast panel runs
 a labelled simulation or imports CSVs. Where supported, `--live` queries
@@ -18,6 +51,57 @@ The report preserves original tool envelopes, including evidence and
 coverage. Replay retrieval clocks describe the replay execution. They are
 not publisher capture times; available fixture capture times are listed
 separately. Existing output directories are refused.
+
+## Multi-point weather packages
+
+```bash
+doe-mcp app weather-points --output ./weather-points-run
+doe-mcp app weather-points --plan ./weather-points-run/plan.json --output ./weather-custom
+```
+
+[Download the recorded two-point bundle](applications.html#multi-point-weather-packages).
+The preset packages Oak Ridge and Asheville daily maximum temperatures for
+December 26–31, 2024. Each point has five rows because Daymet omits December
+31 in leap years. February 29 is retained. Values describe modelled 1 km grid
+cells; they are not station observations. Distinct query coordinates do not
+prove distinct grid cells because the service does not report cell centres.
+
+A plan has this shape:
+
+```json
+{
+  "format_version": "1",
+  "start": "2024-12-26",
+  "end": "2024-12-31",
+  "variables": ["tmax"],
+  "request_limit": 4,
+  "points": [
+    {"id": "oak-ridge", "label": "Oak Ridge", "latitude": 35.9313, "longitude": -84.3104},
+    {"id": "asheville", "label": "Asheville", "latitude": 35.5951, "longitude": -82.5515}
+  ]
+}
+```
+
+The complete plan is checked before any point read. Limits are 1–8 points,
+1–24 HTTP attempts, 3,660 days per point and 10,000 requested point-days.
+Dates and variables are common to the plan. Point ids must be unique safe
+filenames; duplicate coordinates at the publisher's four-decimal precision
+are refused. Other coordinates can still share a model grid cell.
+
+Each completed point gets an id-prefixed CSV and Croissant JSON. The
+per-point manifest, points.json, preserves units, calendar, absent dates,
+citation, echoed coordinates, file hashes and pointers into report.json.
+The top-level manifest hashes every exported file. A budget stop retains
+completed points and marks unread points with unknown row counts. Cache hits
+use no new HTTP attempts; retries and redirects count against the limit.
+Publisher failures and malformed extracts refuse the bundle before writing.
+No weather values are imputed, joined or averaged across points.
+
+Use --live only for an explicit publisher read. The default replays exact
+recorded requests; custom selections need matching recordings. The existing
+weather-package command and its single-point filenames remain available.
+[Inspect the complete walkthrough](demos.html#weather-points) and
+[the one-request stop](demos.html#weather-points-budget).
 
 ## GCAM comparison receipts
 

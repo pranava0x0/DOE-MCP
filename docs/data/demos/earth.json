@@ -13,12 +13,23 @@
     {
       "file": "ess-dive.json",
       "sha256": "28399526c4bbec1055c0740219c1bee5468f0ebf5b5662182f77fb88f28d827a",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "6c77e71275662d4e616a6db9bbe56ff71707776c2ecba7927443a8016f4bea69",
+        "bde7242410ecdfdae3d850ed95bc984a1bd590e465f9f50f8f6023a26f5284a0",
+        "a7aebb92e2c738a7fc06c677fe2a31ab59a0a0b85d91c42150119a39559d8772",
+        "e7b786c5aae20eca7ebf3c9704eb59a6da37b8be54632367da5483ffdd877463",
+        "7f7ff28204e2d3577c0b995c4b26d2792ba36dbb1f5dbaeac2b61c461caa1cfb"
+      ]
     },
     {
       "file": "ornl-daac.json",
       "sha256": "9fea63aa5e38eaa7fdf8d095bec8d6a70b291f4cc6a9751facf53548d565574a",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "c655544e688e7a2146c5adc0566bc127bf0652981fd2cb11f7939311a215bc6a",
+        "64f15e40f722bbe3bfe6f3e49142b7af13618ae22e5d5bf666000a15434b7639"
+      ]
     }
   ],
   "limitations": [

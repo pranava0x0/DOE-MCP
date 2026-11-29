@@ -13,7 +13,17 @@
     {
       "file": "gcam-water.json",
       "sha256": "ecd273d3b6eeea1cd569b2b70ef51ca0ef203bb2233d4c32f4eebab9c2947869",
-      "captured_at": "2026-11-10T04:46:57.016956+00:00"
+      "captured_at": "2026-11-10T04:46:57.016956+00:00",
+      "request_signatures": [
+        "e610d63d393a05136140ad8766f6df8552d5a4f892b8b07a29f198143ed73e19",
+        "6d7f62a1be92017b8590a347005d91645da61dd34d3a270d751485e6c528ac4e",
+        "06abc41b713a4e60f76a46e632a6119fe983a3671121db61a9f7c8c48a58c371",
+        "25ca9ffb6a04693731128b6cb12844f4f12acda168f21d77218bea493af98c9f",
+        "6f644b5842b222c0d49d87eb5f6b8dba8eaabaa5859650d157c5fcc05652417d",
+        "f8850c23fb812f70f49b383c260756e9cf137a29e1dcfd690b5eb3a8d5f52c33",
+        "3b099adab4bbff37f029f50e7d4b275e68c14cad8afad66aa71ec5be561542dc",
+        "ae57e69107a90d10d82b2d11668216209ef35a988248644705052e20a4aaa5eb"
+      ]
     }
   ],
   "answer": "Across 5 cooling and water categories the shares sum to 1.000 in 2010 and 1.000 in 2020.",

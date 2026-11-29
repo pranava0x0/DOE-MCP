@@ -1,0 +1,2664 @@
+{
+  "format_version": "1",
+  "case": "atb-export",
+  "title": "Export all matching ATB assumptions",
+  "question": "Can a bounded export retain every qualified row and its page evidence?",
+  "mode": "recorded",
+  "simulation": false,
+  "registry_revision": "2026-11-21",
+  "generated_at": null,
+  "replay_clock": "2026-11-21T00:00:00Z",
+  "timestamp_note": "Envelope retrieval timestamps use a fixed replay clock, not publisher retrieval times. Actual fixture capture times appear in the manifest; null means unrecorded.",
+  "fixtures": [
+    {
+      "file": "nlr-atb.json",
+      "sha256": "4c664d08b044c901695c0018a4a1a70e2576394b4bd78c782d772fadfe8f2ed1",
+      "captured_at": "2026-11-21T20:34:37.552205+00:00",
+      "request_signatures": [
+        "c8df17e6c8e7437fee415b187ebc1a4aabb5ebbbe2d843706cab467616d1cd97",
+        "90b69a16259795274aea0dd6aa82be4effab553aa39cd496f2fe1537e532ac74"
+      ],
+      "binary_assets": [
+        {
+          "file": "blobs/13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e.bin",
+          "bytes": 5131651,
+          "sha256": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e"
+        },
+        {
+          "file": "blobs/c380220b472b7832d864afe9dd15d6c748aee0a7f58a6ffc26d89261413502b4.bin",
+          "bytes": 9193709,
+          "sha256": "c380220b472b7832d864afe9dd15d6c748aee0a7f58a6ffc26d89261413502b4"
+        }
+      ]
+    }
+  ],
+  "export": {
+    "status": "complete",
+    "stop_reason": "all_matching_rows",
+    "total_matches": 56,
+    "returned": 56,
+    "rows_per_page": 50,
+    "row_budget": 100,
+    "page_budget": 2,
+    "request_limit": 4,
+    "requests_used": 1,
+    "request_accounting": "HTTP attempts including retries and redirects; cache hits use zero; replay counts recorded fetches",
+    "pages": [
+      {
+        "page": 1,
+        "offset": 0,
+        "returned": 50,
+        "pagination": "truncated"
+      },
+      {
+        "page": 2,
+        "offset": 50,
+        "returned": 6,
+        "pagination": "complete"
+      }
+    ]
+  },
+  "answer": "Export complete: 56 of 56 matching rows. Stop reason: all matching rows. All financial and resource cases remain distinct.",
+  "limitations": [
+    "Completeness applies only to the exact filters in ATB 2024, not the whole release or other editions.",
+    "Multiple matches are separate assumptions. Exporting them does not select a financial case or a resource class.",
+    "Row, page and HTTP attempt budgets are independent. Cached pages use no HTTP attempts; an exhausted budget leaves an incomplete export.",
+    "All rows retain their original qualifiers, units, nulls and source evidence. Monetary values retain the edition's currency basis."
+  ],
+  "steps": [
+    {
+      "tool": "tech.read_atb",
+      "args": {
+        "edition": 2024,
+        "filters": {
+          "technology": "OffShoreWind",
+          "core_metric_parameter": "Fixed O&M",
+          "scenario": "Moderate",
+          "core_metric_variable": "2035"
+        },
+        "rows": 50,
+        "offset": 0
+      },
+      "envelope": {
+        "data": {
+          "edition": 2024,
+          "release": "v4.0.0",
+          "file_url": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+          "asset_sha256": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+          "asset_bytes": 5131651,
+          "table_rows": 585630,
+          "currency_basis": "2022 USD unless noted otherwise by the publisher; nonmonetary metrics keep their own units",
+          "currency_basis_source": "https://atb.nlr.gov/electricity/2024/changes_in_2024",
+          "filters": {
+            "technology": "OffShoreWind",
+            "core_metric_parameter": "Fixed O&M",
+            "scenario": "Moderate",
+            "core_metric_variable": "2035"
+          },
+          "offset": 0,
+          "total_matches": 56,
+          "columns": [
+            "atb_year",
+            "core_metric_key",
+            "core_metric_parameter",
+            "core_metric_case",
+            "tax_credit_case",
+            "crpyears",
+            "technology",
+            "technology_alias",
+            "techdetail",
+            "techdetail2",
+            "resourcedetail",
+            "display_name",
+            "default",
+            "scale",
+            "maturity",
+            "scenario",
+            "core_metric_variable",
+            "units",
+            "value"
+          ],
+          "filter_columns": [
+            "atb_year",
+            "core_metric_case",
+            "core_metric_parameter",
+            "core_metric_variable",
+            "crpyears",
+            "default",
+            "display_name",
+            "maturity",
+            "resourcedetail",
+            "scale",
+            "scenario",
+            "tax_credit_case",
+            "techdetail",
+            "techdetail2",
+            "technology",
+            "technology_alias",
+            "units"
+          ],
+          "interpretation": "Published scenario assumptions and projections, not observations, bids or a project-specific cost estimate.",
+          "records": [
+            {
+              "row_number": 145409,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282532",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class1",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class1",
+                "display_name": "Offshore Wind - Class 1",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.2982
+              },
+              "evidence_ref": "evidence_01"
+            },
+            {
+              "row_number": 145412,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282535",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class2",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class2",
+                "display_name": "Offshore Wind - Class 2",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1163
+              },
+              "evidence_ref": "evidence_02"
+            },
+            {
+              "row_number": 145415,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282538",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class3",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class3",
+                "display_name": "Offshore Wind - Class 3",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1812
+              },
+              "evidence_ref": "evidence_03"
+            },
+            {
+              "row_number": 145419,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282541",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class4",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class4",
+                "display_name": "Offshore Wind - Class 4",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.0693
+              },
+              "evidence_ref": "evidence_04"
+            },
+            {
+              "row_number": 145422,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282544",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class5",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class5",
+                "display_name": "Offshore Wind - Class 5",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 75.024
+              },
+              "evidence_ref": "evidence_05"
+            },
+            {
+              "row_number": 145425,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282547",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class6",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class6",
+                "display_name": "Offshore Wind - Class 6",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.4229
+              },
+              "evidence_ref": "evidence_06"
+            },
+            {
+              "row_number": 145429,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282550",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class7",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class7",
+                "display_name": "Offshore Wind - Class 7",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.5836
+              },
+              "evidence_ref": "evidence_07"
+            },
+            {
+              "row_number": 145578,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282730",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class1",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class1",
+                "display_name": "Offshore Wind - Class 1",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.2982
+              },
+              "evidence_ref": "evidence_08"
+            },
+            {
+              "row_number": 145581,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282733",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class2",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class2",
+                "display_name": "Offshore Wind - Class 2",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1163
+              },
+              "evidence_ref": "evidence_09"
+            },
+            {
+              "row_number": 145584,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282736",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class3",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class3",
+                "display_name": "Offshore Wind - Class 3",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1812
+              },
+              "evidence_ref": "evidence_10"
+            },
+            {
+              "row_number": 145587,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282739",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class4",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class4",
+                "display_name": "Offshore Wind - Class 4",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.0693
+              },
+              "evidence_ref": "evidence_11"
+            },
+            {
+              "row_number": 145591,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282742",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class5",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class5",
+                "display_name": "Offshore Wind - Class 5",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 75.024
+              },
+              "evidence_ref": "evidence_12"
+            },
+            {
+              "row_number": 145594,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282745",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class6",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class6",
+                "display_name": "Offshore Wind - Class 6",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.4229
+              },
+              "evidence_ref": "evidence_13"
+            },
+            {
+              "row_number": 145597,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282748",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class7",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class7",
+                "display_name": "Offshore Wind - Class 7",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.5836
+              },
+              "evidence_ref": "evidence_14"
+            },
+            {
+              "row_number": 145746,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282928",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class1",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class1",
+                "display_name": "Offshore Wind - Class 1",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.2982
+              },
+              "evidence_ref": "evidence_15"
+            },
+            {
+              "row_number": 145750,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282931",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class2",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class2",
+                "display_name": "Offshore Wind - Class 2",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1163
+              },
+              "evidence_ref": "evidence_16"
+            },
+            {
+              "row_number": 145753,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282934",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class3",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class3",
+                "display_name": "Offshore Wind - Class 3",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1812
+              },
+              "evidence_ref": "evidence_17"
+            },
+            {
+              "row_number": 145756,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282937",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class4",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class4",
+                "display_name": "Offshore Wind - Class 4",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.0693
+              },
+              "evidence_ref": "evidence_18"
+            },
+            {
+              "row_number": 145760,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282940",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class5",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class5",
+                "display_name": "Offshore Wind - Class 5",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 75.024
+              },
+              "evidence_ref": "evidence_19"
+            },
+            {
+              "row_number": 145763,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282943",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class6",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class6",
+                "display_name": "Offshore Wind - Class 6",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.4229
+              },
+              "evidence_ref": "evidence_20"
+            },
+            {
+              "row_number": 145766,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "282946",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class7",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class7",
+                "display_name": "Offshore Wind - Class 7",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.5836
+              },
+              "evidence_ref": "evidence_21"
+            },
+            {
+              "row_number": 145916,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283126",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class1",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class1",
+                "display_name": "Offshore Wind - Class 1",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.2982
+              },
+              "evidence_ref": "evidence_22"
+            },
+            {
+              "row_number": 145919,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283129",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class2",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class2",
+                "display_name": "Offshore Wind - Class 2",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1163
+              },
+              "evidence_ref": "evidence_23"
+            },
+            {
+              "row_number": 145923,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283132",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class3",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class3",
+                "display_name": "Offshore Wind - Class 3",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.1812
+              },
+              "evidence_ref": "evidence_24"
+            },
+            {
+              "row_number": 145926,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283135",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class4",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class4",
+                "display_name": "Offshore Wind - Class 4",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.0693
+              },
+              "evidence_ref": "evidence_25"
+            },
+            {
+              "row_number": 145929,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283138",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class5",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class5",
+                "display_name": "Offshore Wind - Class 5",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 75.024
+              },
+              "evidence_ref": "evidence_26"
+            },
+            {
+              "row_number": 145933,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283141",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class6",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class6",
+                "display_name": "Offshore Wind - Class 6",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.4229
+              },
+              "evidence_ref": "evidence_27"
+            },
+            {
+              "row_number": 145936,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283144",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class7",
+                "techdetail2": "Fixed-Bottom",
+                "resourcedetail": "Class7",
+                "display_name": "Offshore Wind - Class 7",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "Y",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 74.5836
+              },
+              "evidence_ref": "evidence_28"
+            },
+            {
+              "row_number": 146085,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283324",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class8",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class8",
+                "display_name": "Offshore Wind - Class 8",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 61.5098
+              },
+              "evidence_ref": "evidence_29"
+            },
+            {
+              "row_number": 146088,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283327",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class9",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class9",
+                "display_name": "Offshore Wind - Class 9",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.3022
+              },
+              "evidence_ref": "evidence_30"
+            },
+            {
+              "row_number": 146092,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283330",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class10",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class10",
+                "display_name": "Offshore Wind - Class 10",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.0273
+              },
+              "evidence_ref": "evidence_31"
+            },
+            {
+              "row_number": 146095,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283333",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class11",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class11",
+                "display_name": "Offshore Wind - Class 11",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.9832
+              },
+              "evidence_ref": "evidence_32"
+            },
+            {
+              "row_number": 146098,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283336",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class12",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class12",
+                "display_name": "Offshore Wind - Class 12",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 67.0208
+              },
+              "evidence_ref": "evidence_33"
+            },
+            {
+              "row_number": 146101,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283339",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class13",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class13",
+                "display_name": "Offshore Wind - Class 13",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 64.0269
+              },
+              "evidence_ref": "evidence_34"
+            },
+            {
+              "row_number": 146105,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283342",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class14",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class14",
+                "display_name": "Offshore Wind - Class 14",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 65.2518
+              },
+              "evidence_ref": "evidence_35"
+            },
+            {
+              "row_number": 146251,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283522",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class8",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class8",
+                "display_name": "Offshore Wind - Class 8",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 61.5098
+              },
+              "evidence_ref": "evidence_36"
+            },
+            {
+              "row_number": 146254,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283525",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class9",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class9",
+                "display_name": "Offshore Wind - Class 9",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.3022
+              },
+              "evidence_ref": "evidence_37"
+            },
+            {
+              "row_number": 146257,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283528",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class10",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class10",
+                "display_name": "Offshore Wind - Class 10",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.0273
+              },
+              "evidence_ref": "evidence_38"
+            },
+            {
+              "row_number": 146260,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283531",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class11",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class11",
+                "display_name": "Offshore Wind - Class 11",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.9832
+              },
+              "evidence_ref": "evidence_39"
+            },
+            {
+              "row_number": 146263,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283534",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class12",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class12",
+                "display_name": "Offshore Wind - Class 12",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 67.0208
+              },
+              "evidence_ref": "evidence_40"
+            },
+            {
+              "row_number": 146266,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283537",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class13",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class13",
+                "display_name": "Offshore Wind - Class 13",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 64.0269
+              },
+              "evidence_ref": "evidence_41"
+            },
+            {
+              "row_number": 146269,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283540",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 20,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class14",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class14",
+                "display_name": "Offshore Wind - Class 14",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 65.2518
+              },
+              "evidence_ref": "evidence_42"
+            },
+            {
+              "row_number": 146400,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283720",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class8",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class8",
+                "display_name": "Offshore Wind - Class 8",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 61.5098
+              },
+              "evidence_ref": "evidence_43"
+            },
+            {
+              "row_number": 146403,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283723",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class9",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class9",
+                "display_name": "Offshore Wind - Class 9",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.3022
+              },
+              "evidence_ref": "evidence_44"
+            },
+            {
+              "row_number": 146406,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283726",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class10",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class10",
+                "display_name": "Offshore Wind - Class 10",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.0273
+              },
+              "evidence_ref": "evidence_45"
+            },
+            {
+              "row_number": 146409,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283729",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class11",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class11",
+                "display_name": "Offshore Wind - Class 11",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.9832
+              },
+              "evidence_ref": "evidence_46"
+            },
+            {
+              "row_number": 146412,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283732",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class12",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class12",
+                "display_name": "Offshore Wind - Class 12",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 67.0208
+              },
+              "evidence_ref": "evidence_47"
+            },
+            {
+              "row_number": 146415,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283735",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class13",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class13",
+                "display_name": "Offshore Wind - Class 13",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 64.0269
+              },
+              "evidence_ref": "evidence_48"
+            },
+            {
+              "row_number": 146418,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283738",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "Market",
+                "tax_credit_case": "ITC",
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class14",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class14",
+                "display_name": "Offshore Wind - Class 14",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 65.2518
+              },
+              "evidence_ref": "evidence_49"
+            },
+            {
+              "row_number": 146561,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283918",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class8",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class8",
+                "display_name": "Offshore Wind - Class 8",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 61.5098
+              },
+              "evidence_ref": "evidence_50"
+            }
+          ],
+          "returned": 50,
+          "selection_status": "multiple_matching_rows",
+          "selection_note": "All qualifying rows remain distinct; no ambiguous first row is chosen. Refine technology detail, scenario, year, financial case, tax credit and CRP qualifiers as needed."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "nlr-atb",
+            "steward": "National Laboratory of the Rockies",
+            "system": "Annual Technology Baseline (ATB)",
+            "dataset": "ATB electricity",
+            "dataset_version": "ATB 2024 v4.0.0",
+            "authority_level": "primary",
+            "access_path": "live",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0,
+            "citation": {
+              "doi": null,
+              "recommended": "National Laboratory of the Rockies, Annual Technology Baseline electricity, edition and release as reported with the asset URL and SHA256.",
+              "required": true
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145409",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_02",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145412",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_03",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145415",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_04",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145419",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_05",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145422",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_06",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145425",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_07",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145429",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_08",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145578",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_09",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145581",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_10",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145584",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_11",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145587",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_12",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145591",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_13",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145594",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_14",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145597",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_15",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145746",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_16",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145750",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_17",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145753",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_18",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145756",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_19",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145760",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_20",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145763",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_21",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145766",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_22",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145916",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_23",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145919",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_24",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145923",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_25",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145926",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_26",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145929",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_27",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145933",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_28",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 145936",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_29",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146085",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_30",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146088",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_31",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146092",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_32",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146095",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_33",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146098",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_34",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146101",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_35",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146105",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_36",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146251",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_37",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146254",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_38",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146257",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_39",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146260",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_40",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146263",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_41",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146266",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_42",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146269",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_43",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146400",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_44",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146403",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_45",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146406",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_46",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146409",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_47",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146412",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_48",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146415",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_49",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146418",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_50",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146561",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "truncated",
+          "source_claim": "complete",
+          "result": "hit",
+          "sources_searched": [
+            "nlr-atb"
+          ],
+          "known_limitations": [
+            "Edition and release are explicit. No latest alias or verified ATB 2026 asset is supported.",
+            "Each Parquet asset is checked against its recorded byte size and SHA256 before parsing.",
+            "Values are scenario assumptions and projections, not observations or project bids.",
+            "Technology detail, resource class, scenario, projection year, metric, financial case, tax credit, CRP and units remain separate publisher columns.",
+            "ATB 2024 generally uses 2022 USD and ATB 2025 generally uses 2023 USD unless noted by the publisher. No currency conversion or cross-edition blending is performed.",
+            "Missing metric values remain null; multiple matching rows remain explicit."
+          ]
+        },
+        "warnings": [
+          {
+            "code": "citation_required",
+            "message": "This publisher requires citation as a condition of use. Cite: National Laboratory of the Rockies, Annual Technology Baseline electricity, edition and release as reported with the asset URL and SHA256.",
+            "source_id": "nlr-atb"
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "tech.read_atb",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    },
+    {
+      "tool": "tech.read_atb",
+      "args": {
+        "edition": 2024,
+        "filters": {
+          "technology": "OffShoreWind",
+          "core_metric_parameter": "Fixed O&M",
+          "scenario": "Moderate",
+          "core_metric_variable": "2035"
+        },
+        "rows": 50,
+        "offset": 50
+      },
+      "envelope": {
+        "data": {
+          "edition": 2024,
+          "release": "v4.0.0",
+          "file_url": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+          "asset_sha256": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+          "asset_bytes": 5131651,
+          "table_rows": 585630,
+          "currency_basis": "2022 USD unless noted otherwise by the publisher; nonmonetary metrics keep their own units",
+          "currency_basis_source": "https://atb.nlr.gov/electricity/2024/changes_in_2024",
+          "filters": {
+            "technology": "OffShoreWind",
+            "core_metric_parameter": "Fixed O&M",
+            "scenario": "Moderate",
+            "core_metric_variable": "2035"
+          },
+          "offset": 50,
+          "total_matches": 56,
+          "columns": [
+            "atb_year",
+            "core_metric_key",
+            "core_metric_parameter",
+            "core_metric_case",
+            "tax_credit_case",
+            "crpyears",
+            "technology",
+            "technology_alias",
+            "techdetail",
+            "techdetail2",
+            "resourcedetail",
+            "display_name",
+            "default",
+            "scale",
+            "maturity",
+            "scenario",
+            "core_metric_variable",
+            "units",
+            "value"
+          ],
+          "filter_columns": [
+            "atb_year",
+            "core_metric_case",
+            "core_metric_parameter",
+            "core_metric_variable",
+            "crpyears",
+            "default",
+            "display_name",
+            "maturity",
+            "resourcedetail",
+            "scale",
+            "scenario",
+            "tax_credit_case",
+            "techdetail",
+            "techdetail2",
+            "technology",
+            "technology_alias",
+            "units"
+          ],
+          "interpretation": "Published scenario assumptions and projections, not observations, bids or a project-specific cost estimate.",
+          "records": [
+            {
+              "row_number": 146565,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283921",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class9",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class9",
+                "display_name": "Offshore Wind - Class 9",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.3022
+              },
+              "evidence_ref": "evidence_01"
+            },
+            {
+              "row_number": 146568,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283924",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class10",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class10",
+                "display_name": "Offshore Wind - Class 10",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.0273
+              },
+              "evidence_ref": "evidence_02"
+            },
+            {
+              "row_number": 146571,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283927",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class11",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class11",
+                "display_name": "Offshore Wind - Class 11",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 63.9832
+              },
+              "evidence_ref": "evidence_03"
+            },
+            {
+              "row_number": 146575,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283930",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class12",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class12",
+                "display_name": "Offshore Wind - Class 12",
+                "default": 1,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 67.0208
+              },
+              "evidence_ref": "evidence_04"
+            },
+            {
+              "row_number": 146578,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283933",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class13",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class13",
+                "display_name": "Offshore Wind - Class 13",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 64.0269
+              },
+              "evidence_ref": "evidence_05"
+            },
+            {
+              "row_number": 146581,
+              "values": {
+                "atb_year": 2024,
+                "core_metric_key": "283936",
+                "core_metric_parameter": "Fixed O&M",
+                "core_metric_case": "R&D",
+                "tax_credit_case": null,
+                "crpyears": 30,
+                "technology": "OffShoreWind",
+                "technology_alias": "Offshore Wind",
+                "techdetail": "Class14",
+                "techdetail2": "Floating",
+                "resourcedetail": "Class14",
+                "display_name": "Offshore Wind - Class 14",
+                "default": 0,
+                "scale": "Utility",
+                "maturity": "N",
+                "scenario": "Moderate",
+                "core_metric_variable": 2035,
+                "units": "$/kW-yr",
+                "value": 65.2518
+              },
+              "evidence_ref": "evidence_06"
+            }
+          ],
+          "returned": 6,
+          "selection_status": "multiple_matching_rows",
+          "selection_note": "All qualifying rows remain distinct; no ambiguous first row is chosen. Refine technology detail, scenario, year, financial case, tax credit and CRP qualifiers as needed."
+        },
+        "provenance": [
+          {
+            "id": "source_01",
+            "source_id": "nlr-atb",
+            "steward": "National Laboratory of the Rockies",
+            "system": "Annual Technology Baseline (ATB)",
+            "dataset": "ATB electricity",
+            "dataset_version": "ATB 2024 v4.0.0",
+            "authority_level": "primary",
+            "access_path": "cache",
+            "source_updated_at": null,
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "cache_age_seconds": 0,
+            "citation": {
+              "doi": null,
+              "recommended": "National Laboratory of the Rockies, Annual Technology Baseline electricity, edition and release as reported with the asset URL and SHA256.",
+              "required": true
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "id": "evidence_01",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146565",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_02",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146568",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_03",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146571",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_04",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146575",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_05",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146578",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          },
+          {
+            "id": "evidence_06",
+            "source_ref": "source_01",
+            "record_id": "ATB 2024 v4.0.0:data row 146581",
+            "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+            "retrieved_at": "2026-11-21T00:00:00Z",
+            "effective_at": null,
+            "transformations": [
+              "verify_sha256",
+              "parse_parquet",
+              "exact_filter"
+            ],
+            "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+            "raw_recovery": "available"
+          }
+        ],
+        "coverage": {
+          "registry": "covered",
+          "execution": "complete",
+          "pagination": "complete",
+          "source_claim": "complete",
+          "result": "hit",
+          "sources_searched": [
+            "nlr-atb"
+          ],
+          "known_limitations": [
+            "Edition and release are explicit. No latest alias or verified ATB 2026 asset is supported.",
+            "Each Parquet asset is checked against its recorded byte size and SHA256 before parsing.",
+            "Values are scenario assumptions and projections, not observations or project bids.",
+            "Technology detail, resource class, scenario, projection year, metric, financial case, tax credit, CRP and units remain separate publisher columns.",
+            "ATB 2024 generally uses 2022 USD and ATB 2025 generally uses 2023 USD unless noted by the publisher. No currency conversion or cross-edition blending is performed.",
+            "Missing metric values remain null; multiple matching rows remain explicit."
+          ]
+        },
+        "warnings": [
+          {
+            "code": "citation_required",
+            "message": "This publisher requires citation as a condition of use. Cite: National Laboratory of the Rockies, Annual Technology Baseline electricity, edition and release as reported with the asset URL and SHA256.",
+            "source_id": "nlr-atb"
+          }
+        ],
+        "_execution": {
+          "server": "doe-mcp",
+          "server_version": "0.1.0.dev0",
+          "tool": "tech.read_atb",
+          "tool_contract_version": "1",
+          "envelope_version": "1",
+          "adapters": {
+            "atb_parquet": "1",
+            "pvwatts_v8": "1",
+            "osti_family": "1",
+            "opendatasoft": "1",
+            "json_document": "1",
+            "curated": "1",
+            "eia_v2": "1",
+            "fueleconomy": "1",
+            "text_feed": "1",
+            "postgrest": "1",
+            "federal_register": "1",
+            "regulations_gov": "1",
+            "vips": "1",
+            "daymet": "1",
+            "essdive": "1",
+            "esgf": "1",
+            "sage": "1",
+            "optimade": "1",
+            "basis_sets": "1",
+            "facility_status": "1",
+            "gcam_csv": "1",
+            "nmdc": "1",
+            "none": "1",
+            "self_registry": "1"
+          },
+          "registry_revision": "2026-11-21",
+          "request_id": "recorded-workflow"
+        }
+      }
+    }
+  ],
+  "worksheet": {
+    "caption": "ATB export page receipts",
+    "columns": [
+      "Step",
+      "Offset",
+      "Returned",
+      "Total matches",
+      "Page coverage",
+      "Asset SHA-256"
+    ],
+    "rows": [
+      [
+        1,
+        0,
+        50,
+        56,
+        "truncated",
+        "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e"
+      ],
+      [
+        2,
+        50,
+        6,
+        56,
+        "complete",
+        "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e"
+      ]
+    ],
+    "evidence_note": "Step numbers identify the original envelopes in the JSON. Each exported record retains its row number and that step's evidence ID."
+  }
+}

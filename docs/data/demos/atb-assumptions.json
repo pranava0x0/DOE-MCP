@@ -14,6 +14,10 @@
       "file": "nlr-atb.json",
       "sha256": "4c664d08b044c901695c0018a4a1a70e2576394b4bd78c782d772fadfe8f2ed1",
       "captured_at": "2026-11-21T20:34:37.552205+00:00",
+      "request_signatures": [
+        "c8df17e6c8e7437fee415b187ebc1a4aabb5ebbbe2d843706cab467616d1cd97",
+        "90b69a16259795274aea0dd6aa82be4effab553aa39cd496f2fe1537e532ac74"
+      ],
       "binary_assets": [
         {
           "file": "blobs/13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e.bin",

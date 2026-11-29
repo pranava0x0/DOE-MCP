@@ -13,7 +13,14 @@
     {
       "file": "esgf-search.json",
       "sha256": "b48a40f84f831197b5621eeb120b6e8dac79c724b53ac5c3d6cebdfc6b2b8ce4",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "7a4b0047da6beb3b14c8d27ef42f2ce027b186086af9a5223adfa1222bc73fd2",
+        "7551135c5dc89bd7322eef3eda5f122c4bfbe6a0dbcbd5e1e14c170d82fa0623",
+        "03375e0881aac3615dbee9d95f6f06bf29ef78a9f9f024a49b66c4022757d0a0",
+        "3861ee168f7b818894800d886903a49f2cd3e4bc073826f9d5f17ddcee4c5877",
+        "92471474bbc7c45818e966e12b77b2ece1793c11d417e250080aab0c1191a676"
+      ]
     }
   ],
   "answer": "The first returned CanESM5 dataset lists variant r12i1p2f1 and file version 20190429.",

@@ -13,7 +13,11 @@
     {
       "file": "ceser-eagle-i-outages.json",
       "sha256": "d3928d3e55187b8b5a951a6bbfffeb78d9faa00f645759c1845a98194e7a7685",
-      "captured_at": "2026-10-08T23:09:56.476179+00:00"
+      "captured_at": "2026-10-08T23:09:56.476179+00:00",
+      "request_signatures": [
+        "3325aa66950b2b274e062d3148b743d08a6254507a45b5f97d6bcf1faba48b3c",
+        "8bf2b13ff2df037016595047b817a1757fbaeb03bd7ed678e8c3fc4bd5a73f86"
+      ]
     }
   ],
   "limitations": [

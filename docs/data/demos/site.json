@@ -13,12 +13,26 @@
     {
       "file": "usgs-uspvdb.json",
       "sha256": "4d93ec19e3b23d1de9ad1a1d618cca40070ae455764062a91d8a19a4c975c24c",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "9a21cd9d3ac088451ef9eab3e4d4507ebc3efa398a8a590f788b134cebaaf007",
+        "71ae839877b65c7aa5cdd24b612671c42f7cfe1ce9865a105e04eb789ce4f2fc",
+        "9b28acca471178b7c19a8fbd9bef0c9cae7c945bdf605b4703389503e65f4ace",
+        "6034efc4589ca416525447b61e3224559183acc4acbbacb5a587f7b2258c33e0",
+        "8826e4cdf85f42b4a83777801f583033bb3d13a7a227e16426c306a061f484af"
+      ]
     },
     {
       "file": "usgs-uswtdb.json",
       "sha256": "717c92092351ab13cd9ad61bd10f8988c06748fe63201b872ef22d12fd23b70a",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "9f4c621ebf9bb9ca134be9e59535690d53dba41ad576f0dee6271dd5589be055",
+        "c288c5746fd5c9d50df11fe77ddd2b5df9715b8ce5314dab7cfd37d160bffc46",
+        "725e5cd7f59c456220af0d5de81f771371c27fc59e4054a532a74e3fdac84b08",
+        "2fa0d7103dc1c9ab7a9cda37c19a03e5f7b697afb7d238439fe9d489f28cfbec",
+        "0411bbeda50a2413e75fb4258717f53c6fe34f4313d4361d0c94fd5c3b0c6386"
+      ]
     }
   ],
   "limitations": [

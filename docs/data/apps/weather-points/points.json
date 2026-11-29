@@ -1,0 +1,128 @@
+{
+  "format_version": "1",
+  "status": "complete",
+  "stop_reason": "all_points_packaged",
+  "request_limit": 4,
+  "requests_used": 2,
+  "request_accounting": "HTTP attempts including retries and redirects; cache hits use zero; replay counts recorded fetches",
+  "requested_points": 2,
+  "completed_points": 2,
+  "expected_rows_per_point": 5,
+  "calendar_dates_absent": [
+    "2024-12-31"
+  ],
+  "selection": {
+    "start": "2024-12-26",
+    "end": "2024-12-31",
+    "variables": [
+      "tmax"
+    ]
+  },
+  "evidence_document": "report.json",
+  "points": [
+    {
+      "id": "oak-ridge",
+      "label": "Oak Ridge",
+      "latitude": 35.9313,
+      "longitude": -84.3104,
+      "status": "complete",
+      "row_count": 5,
+      "step": 0,
+      "evidence": [
+        {
+          "evidence_ref": "evidence_01",
+          "pointer": "/steps/0/envelope/evidence/0"
+        }
+      ],
+      "files": [
+        {
+          "file": "oak-ridge-weather.csv",
+          "bytes": 133,
+          "sha256": "dd077ebf7adc63676330ed01151dcad69adf15a29fc3024ab6a358b3d36f001f"
+        },
+        {
+          "file": "oak-ridge-croissant.json",
+          "bytes": 4515,
+          "sha256": "54a42e2a734d29e541aa3ccf0dfdc2fc71ca8be7172488a70d7bbed8bc3aafaf"
+        }
+      ],
+      "columns": [
+        {
+          "name": "tmax",
+          "units": "deg c",
+          "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+        }
+      ],
+      "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+      "dates_absent": [
+        "2024-12-31"
+      ],
+      "returned_coordinates": {
+        "latitude": 35.9313,
+        "longitude": -84.3104
+      },
+      "requested_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-31"
+      },
+      "returned_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-30"
+      },
+      "calendar_check": "complete",
+      "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129"
+    },
+    {
+      "id": "asheville",
+      "label": "Asheville",
+      "latitude": 35.5951,
+      "longitude": -82.5515,
+      "status": "complete",
+      "row_count": 5,
+      "step": 1,
+      "evidence": [
+        {
+          "evidence_ref": "evidence_01",
+          "pointer": "/steps/1/envelope/evidence/0"
+        }
+      ],
+      "files": [
+        {
+          "file": "asheville-weather.csv",
+          "bytes": 133,
+          "sha256": "45f54058265b1de54aea0eab91e5d49ca9bdb818327720308781d4b969882c72"
+        },
+        {
+          "file": "asheville-croissant.json",
+          "bytes": 4515,
+          "sha256": "09f0979fd85821566849aac827004fc33e0bc8f5b334ea41a922fcf788e2468a"
+        }
+      ],
+      "columns": [
+        {
+          "name": "tmax",
+          "units": "deg c",
+          "description": "Daily maximum 2-metre air temperature, degrees Celsius"
+        }
+      ],
+      "calendar": "Daymet's year is always 365 days. 29 February is present and 31 December is dropped in leap years, so an annual total from a leap year is a 365-day total and the missing date is named on any answer whose range covers it.",
+      "dates_absent": [
+        "2024-12-31"
+      ],
+      "returned_coordinates": {
+        "latitude": 35.5951,
+        "longitude": -82.5515
+      },
+      "requested_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-31"
+      },
+      "returned_range": {
+        "from": "2024-12-26",
+        "to": "2024-12-30"
+      },
+      "calendar_check": "complete",
+      "publisher_citation": "Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129"
+    }
+  ]
+}

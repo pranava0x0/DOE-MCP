@@ -1,0 +1,31 @@
+checked:
+- task: 1
+  case: atb-export
+  expect_report:
+    export.status: complete
+    export.returned: 56
+    export.total_matches: 56
+    export.stop_reason: all_matching_rows
+- task: 2
+  case: atb-export-budget
+  expect_report:
+    export.status: incomplete
+    export.returned: 10
+    export.total_matches: 56
+    export.stop_reason: row_budget_exhausted
+- task: 3
+  case: atb-export
+  expect_report:
+    steps.1.args.offset: 50
+    steps.1.envelope.data.returned: 6
+    steps.1.envelope.data.release: v4.0.0
+    steps.1.envelope.data.currency_basis: 2022 USD unless noted otherwise by the publisher;
+      nonmonetary metrics keep their own units
+reader: []
+workflows:
+- task: 1
+  case: atb-export
+- task: 2
+  case: atb-export-budget
+- task: 3
+  case: atb-export
