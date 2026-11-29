@@ -1,4 +1,4 @@
-const {siteBase, siteRelative, launchBrowser}=require('./uat_browser.cjs');
+const {siteBase, siteRelative, launchBrowser, waitForDemo}=require('./uat_browser.cjs');
 const fs=require('fs');
 const path=require('path');
 const base=siteBase();
@@ -42,6 +42,7 @@ report.worksheets=[];
 for(const id of ['weather-points','weather-points-budget','atb-export','atb-export-budget','research-relationships','facility-status','bibliography','soil-metadata','load-baseline','latin-america-regions','china-cooling-balance','world-bioenergy-columns','world-geothermal-grades','world-crop-rates','world-capture-residual','world-industry-response','world-desalination-electricity','world-coefficient-gaps','world-retirement-parameters']){
  await page.goto(base+'/index.html');
  await page.locator('a.demo-link[href="demos.html#'+id+'"]').click();
+ await waitForDemo(page,id);
  if(await page.locator('#workflow').inputValue()!==id)throw Error('landing link '+id);
  await page.getByRole('button',{name:'Worksheet',exact:true}).click();
  if(await page.evaluate(()=>document.activeElement.id)!==id+'-worksheet')throw Error('worksheet focus '+id);
@@ -53,6 +54,7 @@ for(const id of ['weather-points','weather-points-budget','atb-export','atb-expo
 await page.goto(base+'/index.html');
 await page.locator('a.demo-link[href="demos.html#daymet-calendar"]').click();
 const daymet=page.locator('#daymet-calendar');
+await waitForDemo(page,'daymet-calendar');
 if(!await daymet.isVisible())throw Error('Daymet landing link');
 const files={};
 for(const label of ['Download temperatures CSV','Download Croissant metadata']){
