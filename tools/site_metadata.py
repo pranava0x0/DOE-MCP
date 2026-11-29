@@ -69,6 +69,9 @@ def markdown_page(source: str, name: str, title: str) -> str:
                 elif href.startswith("data/apps/") and href.rsplit("/", 1)[-1] in {"plan.json", "receipts.json", "receipts.csv", "comparisons.json"}:
                     child.attrSet("download", "-".join(href.split("/")[-2:]))
 
+                elif href.startswith("data/apps/weather-points/") and (
+                        href.rsplit("/", 1)[-1] == "points.json" or href.endswith(("-weather.csv", "-croissant.json"))):
+                    child.attrSet("download", href.rsplit("/", 1)[-1])
                 elif href.startswith("data/apps/forecast-panel/") and href.rsplit("/", 1)[-1] in {"plan.json", "actuals.csv", "forecasts.csv", "included-targets.csv", "row-exclusions.csv", "metrics.csv", "cohorts.json"}:
                     child.attrSet("download", "forecast-panel-" + href.rsplit("/", 1)[-1])
                 elif href.startswith("data/apps/bpa-observations/") and href.rsplit("/", 1)[-1] in {"actuals.csv", "observation-receipts.json", "bpa-envelope-01.json"}:
@@ -84,22 +87,22 @@ def markdown_page(source: str, name: str, title: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} — DOE-MCP</title><link rel="icon" href="data:,">
 {metadata(name, title)}<style>
-:root{{color-scheme:light;--ink:#20342b;--paper:#f5f2e8;--accent:#38654c}}
+:root{{color-scheme:light;--ink:#202630;--paper:#fff;--accent:#174ea6}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}}
-a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible{{outline:3px solid #9e572b;outline-offset:4px}}
-header,main{{max-width:1040px;margin:auto;padding:24px}}header{{border-bottom:1px solid #a8b3a7}}
-nav{{display:flex;gap:20px;flex-wrap:wrap}}h1,h2,h3{{font-family:Georgia,serif;line-height:1.2;scroll-margin-top:1rem}}
-pre{{overflow:auto;background:#e8e7dd;padding:16px;border-radius:6px}}code{{font-size:.9em}}
-table{{display:block;overflow:auto;border-collapse:collapse;max-width:100%}}td,th{{padding:9px;border:1px solid #b4beb4;text-align:left}}
+a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible{{outline:3px solid #174ea6;outline-offset:4px}}
+header,main{{max-width:1040px;margin:auto;padding:24px}}header{{border-bottom:1px solid #cbd2dc}}
+nav{{display:flex;gap:20px;flex-wrap:wrap}}h1,h2,h3{{font-family:system-ui,sans-serif;line-height:1.2;scroll-margin-top:1rem}}
+pre{{overflow:auto;background:#f3f5f7;padding:16px;border-radius:6px}}code{{font-size:.9em}}
+table{{display:block;overflow:auto;border-collapse:collapse;max-width:100%}}td,th{{padding:9px;border:1px solid #cbd2dc;text-align:left}}
 main{{overflow-wrap:anywhere}}.skip{{position:absolute;top:-100px}}.skip:focus{{top:0;background:white;padding:10px}}
 .application-page pre{{white-space:pre-wrap;overflow-wrap:anywhere}}
 @media(max-width:600px){{
 .application-page table,.application-page tbody,.application-page tr,.application-page td{{display:block;width:100%}}
 .application-page table{{overflow:visible}}
 .application-page thead{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-.application-page tr{{border:1px solid #b4beb4;margin:12px 0;padding:8px}}
+.application-page tr{{border:1px solid #cbd2dc;margin:12px 0;padding:8px}}
 .application-page td{{border:0;padding:6px 8px;text-align:left!important}}
-.application-page td::before{{content:attr(data-label);display:block;font-size:.8em;font-weight:600;color:#38654c}}
+.application-page td::before{{content:attr(data-label);display:block;font-size:.8em;font-weight:600;color:#174ea6}}
 }}
 {LOCATION_CSS}</style></head><body class="{body_class}" data-location-layout><a class="skip" href="#content">Skip to content</a>
 <header><nav aria-label="Site"><a href="index.html">DOE-MCP</a><a href="guide.html">Local guide</a><a href="reference.html">Tool reference</a><a href="demos.html">Demos</a><a href="backlog.html">Project backlog</a></nav></header>

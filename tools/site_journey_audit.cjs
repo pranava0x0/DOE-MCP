@@ -1,12 +1,12 @@
 'use strict';
-const {chromium} = require('playwright');
+const {siteBase, siteRelative, launchBrowser} = require('./uat_browser.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root, 'docs');
-const base = (process.env.UAT_URL || 'http://127.0.0.1:4192').replace(/\/$/, '');
+const base = siteBase();
 const output = path.resolve(process.env.UAT_OUTPUT_DIR || path.join(root, 'uat-screenshots'));
 const rounds = Number(process.env.UAT_STABILITY_ROUNDS || 3);
 assert(Number.isInteger(rounds) && rounds >= 2 && rounds <= 10, 'UAT_STABILITY_ROUNDS must be 2–10');
@@ -20,7 +20,7 @@ const report = {
     'Document navigations include the initial load; history-only events are separate. Native select changes are scripted stability transitions.',
     'Keyboard actions count explicit scripted text-entry operations, not individual keystrokes.',
     'Useful-ready timings are local, cold-context diagnostics with 4x CPU slowdown, without network shaping.',
-    'External resources are blocked and listed. Gzip sizes are calculated from local artifacts, not measured transfer sizes.',
+    'Other-site resources are blocked and listed. Gzip sizes are calculated from checkout artifacts, not measured transfer sizes.',
     'DOM checkpoints compare the same selected panel. Chromium heap measurements are approximate and do not establish a leak.'
   ], journeys: [], stability: [], performance: [], errors: [], blockedExternal: [], payloads: [], hrefs: null
 };
@@ -28,7 +28,8 @@ const requested = new Set();
 function artifact(url) {
   const parsed = new URL(url);
   if (parsed.origin !== new URL(base).origin) return null;
-  const relative = decodeURIComponent(parsed.pathname).replace(/^\/+/, '') || 'index.html';
+  const relative = siteRelative(url, base);
+  if (relative === null) return null;
   const file = path.resolve(docs, relative);
   assert(file.startsWith(docs + path.sep), 'internal path escapes docs');
   return file;
@@ -83,7 +84,7 @@ async function pageFor(browser, viewport, counters) {
   await instrument(context, counters);
   await context.route('**/*', route => {
     const url = new URL(route.request().url());
-    if (url.origin !== new URL(base).origin) {
+    if (siteRelative(url.href, base) === null) {
       report.blockedExternal.push(url.href);
       return route.abort('blockedbyclient');
     }
@@ -252,6 +253,17 @@ async function journey(browser, viewport, task) {
       const file = await download(page, panel.getByText('Download worksheet CSV', {exact: true}), counters, 'worksheet CSV');
       assert.equal(file.name, task.id + '-worksheet.csv');
       assert(file.bytes.equals(fs.readFileSync(path.join(docs, 'data/demos', file.name))), 'download differs from published CSV');
+    } else if (task.id.startsWith('weather-points')) {
+      await jump(page, 'Worksheet', task.id + '-worksheet', counters);
+      assert.equal(await panel.locator('.worksheet tbody tr').count(), 2);
+      const receipt = await download(page, panel.getByText('Download JSON evidence', {exact: true}), counters, 'weather JSON evidence');
+      const reportData = JSON.parse(receipt.bytes);
+      const limited = task.id.endsWith('-budget');
+      assert.equal(reportData.weather_package.status, limited ? 'incomplete' : 'complete');
+      assert.equal(reportData.weather_package.completed_points, limited ? 1 : 2);
+      assert.equal(reportData.weather_package.points[1].row_count, limited ? null : 5);
+      const sheet = await download(page, panel.getByText('Download worksheet CSV', {exact: true}), counters, 'weather receipt CSV');
+      assert(sheet.bytes.equals(fs.readFileSync(path.join(docs, 'data/demos', sheet.name))), 'weather receipt CSV differs');
     } else {
       const temperatures = await download(page, panel.getByText('Download temperatures CSV', {exact: true}), counters, 'temperature CSV');
       const metadata = await download(page, panel.getByText('Download Croissant metadata', {exact: true}), counters, 'Croissant metadata');
@@ -367,6 +379,25 @@ async function applicationJourney(browser, viewport, task) {
     const link = page.locator('a[href="data/apps/' + task.id + '/bundle.zip"]');
     const file = await download(page, link, counters, 'complete application bundle');
     assert(file.bytes.equals(fs.readFileSync(path.join(docs, 'data/apps', task.id, 'bundle.zip'))), 'application bundle download differs');
+    if (task.id === 'weather-points') {
+      const receipt = {};
+      for (const filename of ['plan.json', 'points.json', 'oak-ridge-weather.csv', 'oak-ridge-croissant.json', 'asheville-weather.csv', 'asheville-croissant.json']) {
+        const result = await download(page, page.locator('a[href="data/apps/weather-points/' + filename + '"]'), counters, filename);
+        assert(result.bytes.equals(fs.readFileSync(path.join(docs, 'data/apps/weather-points', filename))), 'weather file differs: ' + filename);
+        receipt[filename] = result.bytes;
+      }
+      const points = JSON.parse(receipt['points.json']);
+      assert.equal(points.status, 'complete');
+      assert.equal(points.completed_points, 2);
+      for (const point of points.points) {
+        const csv = receipt[point.id + '-weather.csv'];
+        const metadata = JSON.parse(receipt[point.id + '-croissant.json']);
+        assert.equal(point.row_count, 5);
+        assert.deepEqual(point.dates_absent, ['2024-12-31']);
+        assert.equal(metadata.distribution[0].contentUrl, point.id + '-weather.csv');
+        assert.equal(metadata.distribution[0].sha256, require('crypto').createHash('sha256').update(csv).digest('hex'));
+      }
+    }
     if (task.id === 'gcam-comparison') {
       assert.match(await page.locator('main').innerText(), /Southeast Asia/);
       assert.match(await page.locator('main').innerText(), /No arithmetic or unit conversion is performed/);
@@ -481,7 +512,7 @@ async function hrefTargets(browser) {
       const links = await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
       for (const href of links) {
         const url = new URL(href);
-        if (url.origin !== new URL(base).origin) { external++; continue; }
+        if (siteRelative(href, base) === null) { external++; continue; }
         checked++;
         const file = artifact(href);
         assert(fs.existsSync(file) && fs.statSync(file).isFile(), 'missing href target: ' + url.pathname);
@@ -503,19 +534,19 @@ async function hrefTargets(browser) {
   } finally { await context.close(); }
 }
 (async () => {
-  const launch = {headless: true};
-  if (process.env.UAT_BROWSER_EXECUTABLE_PATH) launch.executablePath = process.env.UAT_BROWSER_EXECUTABLE_PATH;
-  const browser = await chromium.launch(launch);
+  const {browser, launchEvidence} = await launchBrowser();
+  report.browserLaunch = launchEvidence;
   report.browser = browser.version();
   report.playwright = require('playwright/package.json').version;
   try {
     for (const viewport of [{width: 375, height: 812}, {width: 768, height: 1024}, {width: 1280, height: 800}]) {
-      for (const task of [{id: 'microbiome', query: 'microbiome'}, {id: 'bibliography', query: 'bibliography'}, {id: 'daymet-calendar', query: 'Daymet'}])
+      for (const task of [{id: 'microbiome', query: 'microbiome'}, {id: 'bibliography', query: 'bibliography'}, {id: 'daymet-calendar', query: 'Daymet'}, {id: 'weather-points', query: 'Package weather for two points'}, {id: 'weather-points-budget', query: 'See where a weather plan stops'}])
         await journey(browser, viewport, task);
       for (const task of ['install', 'coverage', 'guide']) await shortcutJourney(browser, viewport, task);
       for (const task of [
         {id: 'forecast-benchmark', anchor: 'grid-forecast-benchmark-lab'},
         {id: 'weather-package', anchor: 'weather-package-builder'},
+        {id: 'weather-points', anchor: 'multi-point-weather-packages'},
         {id: 'docket-tracker', anchor: 'doe-docket-notice-tracker'},
         {id: 'gcam-comparison', anchor: 'gcam-comparison-receipts'},
         {id: 'research-linkage', anchor: 'research-artifact-linkage-explorer'},

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .adapters import ADAPTER_CLASSES
 from .adapters.base import TTLCache
-from .adapters.replay import ReplayFetcher
+from .adapters.replay import ReplayFetcher, _key
 from .core.credentials import Credentials
 from .runtime import RuntimeContext, load_context
 
@@ -18,12 +18,24 @@ def fixture_manifest(directory: Path) -> list[dict]:
         content = path.read_bytes()
         document = json.loads(content)
         item = {"file": path.name, "sha256": hashlib.sha256(content).hexdigest(),
-                "captured_at": document.get("recorded_at")}
+                "captured_at": document.get("recorded_at"),
+                "request_signatures": [hashlib.sha256(_key(i["url"], i.get("params", {})).encode()).hexdigest()
+                                       for i in document["interactions"]]}
         sidecars = [entry["body_ref"] for entry in document["interactions"] if "body_ref" in entry]
         if sidecars:
             item["binary_assets"] = sidecars
         manifests.append(item)
     return manifests
+
+
+def used_fixtures(ctx: RuntimeContext, fixtures: list[dict]) -> list[dict]:
+    """Associate captures by actual replayed requests, including supplemental files."""
+    used = set()
+    for field_name, _ in ADAPTER_CLASSES.values():
+        fetcher = getattr(getattr(ctx, field_name, None), "_fetcher", None)
+        for url, params in getattr(fetcher, "calls", []):
+            used.add(hashlib.sha256(_key(url, params).encode()).hexdigest())
+    return [item for item in fixtures if used.intersection(item.get("request_signatures", []))]
 
 
 def load_replay_context(directory: Path, sources: Path | None = None, *,

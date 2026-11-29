@@ -13,7 +13,11 @@
     {
       "file": "ornl-daac.json",
       "sha256": "9fea63aa5e38eaa7fdf8d095bec8d6a70b291f4cc6a9751facf53548d565574a",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "c655544e688e7a2146c5adc0566bc127bf0652981fd2cb11f7939311a215bc6a",
+        "64f15e40f722bbe3bfe6f3e49142b7af13618ae22e5d5bf666000a15434b7639"
+      ]
     }
   ],
   "limitations": [

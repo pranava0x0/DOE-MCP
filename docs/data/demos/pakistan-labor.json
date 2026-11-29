@@ -13,7 +13,16 @@
     {
       "file": "gcam-economy.json",
       "sha256": "e51120caad276d93a52d9dbf50ea2faa5c298c9ac88f17c3e5f1869be685bb78",
-      "captured_at": "2026-11-10T04:46:58.414403+00:00"
+      "captured_at": "2026-11-10T04:46:58.414403+00:00",
+      "request_signatures": [
+        "ef17072b056471ff1a96c392400ebd097ee97fc246c9a50ac9851ba825b4f513",
+        "b19db48e90a4825c8366a16c32ddb662a18f35535121434c6832599c3d67d975",
+        "c34cc611c5fc2afc2123fa7c4607093884693804881c640ec8edf105a9b48df0",
+        "69de288b0233be35c686d37359dcaceeafe4e5e087535a8465dd6a09a77e4886",
+        "0706e11d4f9bcac240788e77a973c3d892ed0d1a10bf989f96e0c38f1ecfc781",
+        "48ac584993ea8f46d23426b645cf3403e94f6695ce64e45ea3b3d2136e00b59f",
+        "aa1a603d468ac204efdf3f7a22bd61f162be906d29e8af242b579c7cb6cecaf6"
+      ]
     }
   ],
   "answer": "Pakistan's labor supply row sets the sector mobility exponent to 2.",

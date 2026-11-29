@@ -1,0 +1,37 @@
+checked:
+- task: 1
+  case: research-relationships
+  expect_report:
+    steps.1.envelope.data.status: ambiguous
+    worksheet.rows.0.1: IsPartOf
+    steps.1.envelope.data.search_complete: true
+- task: 2
+  steps:
+  - tool: research.resolve_doi
+    args:
+      doi: 10.13139/ornlnccs/1975203
+      request_limit: 1
+    expect:
+      data.status: budget_limited
+      data.search_complete: false
+      data.requests_used: 1
+      data.candidates:
+        nonempty: true
+      coverage.pagination: unknown
+- task: 3
+  steps:
+  - tool: research.resolve_doi
+    args:
+      doi: 10.13139/ornlnccs/1975203
+      request_limit: 4
+    expect:
+      data.status: ambiguous
+      data.search_complete: true
+      data.candidates.0.source_id: osti-data-explorer
+      data.candidates.1.source_id: osti-gov-records
+      evidence:
+        locators: some
+reader: []
+workflows:
+- task: 1
+  case: research-relationships

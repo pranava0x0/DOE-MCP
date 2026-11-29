@@ -1,0 +1,32 @@
+checked:
+- task: 1
+  steps:
+  - tool: compute.facility_status
+    args:
+      include_planned: true
+    expect:
+      data.facility: NERSC
+      data.systems:
+        nonempty: true
+      data.planned_outages:
+        nonempty: true
+      data.other_facilities:
+        nonempty: true
+- task: 2
+  steps:
+  - tool: compute.facility_status
+    args:
+      include_planned: false
+    expect:
+      data.systems:
+        nonempty: true
+      coverage.execution: complete
+- task: 3
+  case: facility-status
+  expect_report:
+    worksheet.rows.0.0: System
+    steps.0.envelope.data.facility: NERSC
+reader: []
+workflows:
+- task: 3
+  case: facility-status

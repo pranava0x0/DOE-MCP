@@ -13,7 +13,17 @@
     {
       "file": "nmdc-runtime.json",
       "sha256": "a47cb8d2a0a93dcec1b30c3de2eca0769c8e5fb4fe9eca8edda61eb580432b78",
-      "captured_at": "2026-10-08T23:37:56.653277+00:00"
+      "captured_at": "2026-10-08T23:37:56.653277+00:00",
+      "request_signatures": [
+        "83ee4aacb5bfac8cc7b31cccaa1ecd345deb0c3aefda27ea7b707c94b52e81d3",
+        "81215329800802ef34c83e5990150cae9624ca9573aa0e6ca51a1755cb7ab4ca",
+        "ca73c7d05004990e05343131eecc33a77ea4e1264d7e1997d76fd742fea9005b",
+        "2d3b152f5640d8c41fdfc6b6802214f2b6a09607a9a7019fe49e52433f03432a",
+        "e0adfb2af80592c54752866dab9c6904921b706675019e86814f42f1e61ac8c3",
+        "febf50a2b51b0cf140af3a8f2ffd2d4c73f9ac6d8468cb41f9c19bec25c9399a",
+        "bf3012426f93ffe9970de86eea86c98594e8b4724fc6bca78252d605d85f33f1",
+        "616e77ebf0d35b8c2c3cd5bfafd0731c9e64d3c95c436c1650d39cf49b4a13a1"
+      ]
     }
   ],
   "limitations": [

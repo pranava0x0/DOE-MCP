@@ -18,24 +18,24 @@ def navigation(entries: list[tuple[str, str, int]], *, context: str = "", topbar
 
 
 CSS = """
-.page-location{color:#203c31;background:#faf8f0;border-bottom:1px solid #b8c6ba;z-index:8}
+.page-location{color:#202630;background:#f6f7f9;border-bottom:1px solid #cbd2dc;z-index:8}
 .page-location *{box-sizing:border-box}
 .page-location .location-menu{margin:0;border:0;border-radius:0;background:inherit}
 .page-location .location-toggle{min-height:44px;padding:10px 16px;cursor:pointer;line-height:1.45;font:600 .9rem/1.45 system-ui,sans-serif}
 .page-location .location-toggle [data-current-location]{font-weight:400}
-.page-location .location-toggle:focus-visible,.page-location a:focus-visible{outline:3px solid #a65b14;outline-offset:-3px}
+.page-location .location-toggle:focus-visible,.page-location a:focus-visible{outline:3px solid #174ea6;outline-offset:-3px}
 .page-location nav{display:block;padding:8px 12px;background:inherit}
 .page-location .location-context{font:650 .9rem/1.45 system-ui,sans-serif;margin:4px 8px 10px;overflow-wrap:anywhere}
 .page-location ul{display:block;list-style:none;padding:0;margin:0}
 .page-location li{margin:0;padding:0;line-height:1.35}
-.page-location a{display:block;min-height:36px;padding:8px 10px;border-left:3px solid transparent;color:#305547;text-decoration:none;font:400 .87rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+.page-location a{display:block;min-height:36px;padding:8px 10px;border-left:3px solid transparent;color:#3f4b5c;text-decoration:none;font:400 .87rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
 .page-location .location-depth-1 a{padding-left:22px;font-size:.81rem}
-.page-location a:hover{background:#e8eee3}
-.page-location a[aria-current="location"]{border-left-color:#1e5d47;background:#dfeadd;color:#183b2e;font-weight:700}
+.page-location a:hover{background:#eaf1fc}
+.page-location a[aria-current="location"]{border-left-color:#174ea6;background:#eaf1fc;color:#153f83;font-weight:700}
 [data-location-target]{scroll-margin-top:var(--location-offset,70px)}
 @media(min-width:1200px){
 body[data-location-layout]{padding-left:15rem}
-.page-location{position:fixed;left:0;top:0;bottom:0;width:15rem;border:0;border-right:1px solid #b8c6ba;overflow:auto;padding:16px 8px}
+.page-location{position:fixed;left:0;top:0;bottom:0;width:15rem;border:0;border-right:1px solid #cbd2dc;overflow:auto;padding:16px 8px}
 /* Preserve focus until layout() transfers it to a desktop section link. */
 .page-location .location-menu[open]>.location-toggle:not(:focus){display:none}
 }
