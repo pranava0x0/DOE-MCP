@@ -1,12 +1,11 @@
 'use strict';
 // Resolve retained axe contrast questions against rendered, solid-color text.
 // Raw axe output stays intact. Unsupported paint effects remain unresolved.
-const {chromium} = require('playwright');
+const {siteBase, siteRelative, launchBrowser} = require('./uat_browser.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const base = process.env.UAT_URL || 'http://127.0.0.1:4192';
-assert(['localhost', '127.0.0.1', '[::1]'].includes(new URL(base).hostname));
+const base = siteBase();
 const input = path.resolve(process.argv[2] || process.env.UAT_OUTPUT_DIR || 'uat-screenshots/accessibility');
 const output = path.resolve(process.env.UAT_OUTPUT_DIR || input);
 fs.mkdirSync(output, {recursive: true});
@@ -68,7 +67,7 @@ function measure(el) {
   const x = Math.max(run.left, clip.left) + Math.min(4, (Math.min(run.right, clip.right) - Math.max(run.left, clip.left)) / 2);
   const y = (Math.max(run.top, clip.top) + Math.min(run.bottom, clip.bottom)) / 2;
   const hit = document.elementFromPoint(x, y);
-  if (!hit || !(el.contains(hit) || svg?.contains(hit))) return fail('Text remains occluded after scrolling');
+  if (!hit || !(el.contains(hit))) return fail('Text remains occluded after scrolling');
   const luminance = rgb => rgb.slice(0, 3).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0);
   const l1 = luminance(color), l2 = luminance(background);
   const ratio = (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05);
@@ -79,7 +78,8 @@ function measure(el) {
     text: el.textContent.trim().slice(0, 120), exposed: true, svg: Boolean(svg)};
 }
 (async () => {
-  const browser = await chromium.launch();
+  const {browser, launchEvidence} = await launchBrowser();
+  report.browserLaunch = launchEvidence;
   try {
     const methodPage = await browser.newPage();
     await methodPage.setContent(`<style>body{margin:0}p{font:16px sans-serif;background:white;color:black}#low{color:#aaa}#alpha{opacity:.5}#gradient{background:linear-gradient(white,black)}#cover{position:absolute;inset:0;background:white}</style><p id="good">Black on white</p><p id="low">Low contrast</p><p id="alpha">Transparent</p><p id="gradient">Gradient</p><svg width="200" height="50" style="background:white"><text id="svg-label" x="5" y="25" style="fill:#374151;font-size:12px">SVG label</text></svg>`);
@@ -90,6 +90,10 @@ function measure(el) {
       if (ratio) assert.equal(actual.ratio, ratio);
       report.methodChecks.push({selector, expected: verdict, actual});
     }
+    await methodPage.locator('svg').evaluate(el => el.insertAdjacentHTML('beforeend', '<rect x="0" y="0" width="200" height="50" fill="white"/>'));
+    const svgCovered = await methodPage.locator('#svg-label').evaluate(measure);
+    assert.equal(svgCovered.verdict, 'unresolved');
+    report.methodChecks.push({selector: '#svg-label with covering shape', expected: 'unresolved', actual: svgCovered});
     await methodPage.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div id="cover"></div>'));
     const covered = await methodPage.locator('#good').evaluate(measure);
     assert.equal(covered.verdict, 'unresolved');
@@ -99,10 +103,11 @@ function measure(el) {
       const rules = state.incomplete.filter(rule => rule.id === 'color-contrast');
       if (!rules.length) continue;
       const context = await browser.newContext({viewport: state.viewport, reducedMotion: 'reduce'});
-      await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+      await context.route('**/*', route => siteRelative(route.request().url(), base) !== null ? route.continue() : route.abort());
       const page = await context.newPage();
       const url = new URL(state.url);
-      await page.goto(base + url.pathname);
+      const sourcePrefix = new URL(source.base).pathname.replace(/\/$/, '');
+      await page.goto(base + url.pathname.slice(sourcePrefix.length));
       const demo = state.id.match(/^demo-(.*)-(1280|320)$/)?.[1];
       if (demo) await page.locator('#workflow').selectOption(demo);
       for (const rule of rules) for (const node of rule.nodes) {

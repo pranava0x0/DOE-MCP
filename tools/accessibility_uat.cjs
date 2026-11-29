@@ -1,15 +1,14 @@
 'use strict';
 // Local automated evidence, not a declaration of complete WCAG conformance.
-const {chromium} = require('playwright');
+const {siteBase, siteRelative, launchBrowser} = require('./uat_browser.cjs');
 const axePath = require.resolve('axe-core/axe.min.js');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root, 'docs');
-const base = (process.env.UAT_URL || 'http://127.0.0.1:4192').replace(/\/$/, '');
+const base = siteBase();
 const origin = new URL(base);
-assert(['127.0.0.1', 'localhost', '[::1]'].includes(origin.hostname), 'accessibility UAT is loopback-only');
 const output = path.resolve(process.env.UAT_OUTPUT_DIR || path.join(root, 'uat-screenshots/accessibility'));
 fs.mkdirSync(path.join(output, 'axe'), {recursive: true});
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -22,7 +21,7 @@ const report = {kind: 'automated-accessibility-evidence', at: new Date().toISOSt
     'No actual VoiceOver, NVDA, screen-reader speech, physical-device or human usability test is performed.',
     '640 and 320 CSS-pixel widths are reflow equivalents of 1280 pixels at 200% and 400% zoom, not native browser magnification.',
     'Axe incomplete results are retained for manual review; they are not treated as passes or silently suppressed.',
-    'Only local generated pages and their active demo states are tested; external resources are blocked.'
+    'Only the configured generated site and active demo states are tested; other resources are blocked.'
   ]};
 const safe = value => value.replace(/[^a-zA-Z0-9_-]/g, '-');
 const frame = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -42,7 +41,7 @@ async function check(page, name, action) {
 async function contextFor(browser, viewport, javaScriptEnabled = true) {
   const context = await browser.newContext({viewport, javaScriptEnabled, reducedMotion: 'reduce', serviceWorkers: 'block'});
   await context.route('**/*', route => {
-    if (new URL(route.request().url()).origin !== origin.origin) {
+    if (siteRelative(route.request().url(), base) === null) {
       report.blockedExternal.push(route.request().url());
       return route.abort('blockedbyclient');
     }
@@ -402,8 +401,8 @@ async function noJavaScript(browser, files) {
   await context.close();
 }
 (async () => {
-  const browser = await chromium.launch({headless: true,
-    executablePath: process.env.UAT_BROWSER_EXECUTABLE_PATH || undefined});
+  const {browser, launchEvidence} = await launchBrowser();
+  report.browserLaunch = launchEvidence;
   report.browser = browser.version();
   const files = fs.readdirSync(docs).filter(file => file.endsWith('.html')).sort();
   report.generatedPages = files;

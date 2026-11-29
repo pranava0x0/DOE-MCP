@@ -96,3 +96,14 @@ Inspect screenshots from major transitions and any failure. Reproduce a
 suspected issue against its target state before logging it in `issues.md`.
 After a documentation edit, run the repository writing checker immediately.
 Keep screenshots, downloaded files and browser packages out of commits.
+
+
+## Published-site verification
+
+Every harness uses tools/uat_browser.cjs for sandboxed Chromium, executable
+overrides and the supported target boundary. Set `UAT_LIVE_SITE=1` with
+`UAT_URL=https://pranava0x0.github.io/DOE-MCP` to test the owned Pages site.
+Other remote targets remain refused. Use tools/live_site_check.cjs first
+to compare published files with the merged checkout, then run all four npm
+browser checks against that base. Keep hosted paths relative to /DOE-MCP/.
+Record actual browser launch evidence; never fall back to `--no-sandbox`.
