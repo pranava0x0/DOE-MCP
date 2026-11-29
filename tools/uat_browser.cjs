@@ -35,4 +35,11 @@ async function launchBrowser(env = process.env) {
   }
 }
 
-module.exports = {siteBase, siteRelative, launchBrowser};
+async function waitForDemo(page, id) {
+  await page.waitForFunction(id => {
+    const picker = document.querySelector('#picker'), article = document.getElementById(id);
+    return picker && !picker.hidden && document.querySelector('#workflow')?.value === id && article && !article.hidden;
+  }, id);
+}
+
+module.exports = {siteBase, siteRelative, launchBrowser, waitForDemo};
