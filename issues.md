@@ -217,3 +217,29 @@ waits for the requested selection, visible picker and active article before
 asserting the link result. A delayed-initialization regression first checks
 that the wait refuses the hidden initial state, then observes readiness.
 This test-only follow-up is linked from PR #32; no second PR is opened.
+
+
+### Homepage content and navigation, 2026-11-28 — fixed
+
+The homepage repeated its introduction, definitions and destination links
+before showing demos. Separate site navigation, section navigation and hero
+shortcuts made the same destinations look like different choices. The
+shared menu now handles navigation across all generated pages, including
+demo sections. One demo list follows the short introduction; explanatory
+material and counts are in About. Redundant licensing commentary and
+footer destination lists are removed.
+
+Removing category headings initially left the search handler updating
+missing labels. The browser journey run caught the resulting exception.
+The handler now filters the single list, preserves skill-name search in
+data attributes and restores every card when the search is cleared.
+Regression journeys cover these states and require no browser errors.
+
+
+### Shared navigation scroll measurement, 2026-11-28 — fixed
+
+Review found that the journey helper measured the mobile menu's scroll
+position but omitted the desktop sidebar. A tall sidebar could move while
+the helper reported no movement. The helper now tracks both navigation
+containers and the document when revealing targets and waiting for scroll
+to settle. The same trusted-click checks continue to verify hit targets.

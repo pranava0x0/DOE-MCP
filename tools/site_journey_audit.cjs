@@ -113,17 +113,24 @@ async function pageFor(browser, viewport, counters) {
 }
 async function settled(page) {
   await page.evaluate(() => new Promise((resolve, reject) => {
-    let previous = scrollY, stable = 0;
+    const position = () => [scrollY, document.querySelector('.page-location')?.scrollTop || 0,
+      document.querySelector('.page-location nav')?.scrollTop || 0].join(',');
+    let previous = position(), stable = 0;
     const started = performance.now();
     function frame() {
-      stable = previous === scrollY ? stable + 1 : 0;
-      previous = scrollY;
+      const current = position();
+      stable = previous === current ? stable + 1 : 0;
+      previous = current;
       if (stable >= 3) resolve();
       else if (performance.now() - started > 3000) reject(Error('scroll position did not settle'));
       else requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }));
+}
+async function scrollPositions(page) {
+  return page.evaluate(() => [scrollY, document.querySelector('.page-location')?.scrollTop || 0,
+    document.querySelector('.page-location nav')?.scrollTop || 0]);
 }
 async function click(page, locator, counters, label) {
   await locator.waitFor({state: 'visible'});
@@ -146,16 +153,18 @@ async function click(page, locator, counters, label) {
       await page.mouse.click(point.x, point.y);
       return;
     }
-    const before = await page.evaluate(() => scrollY);
+    const before = await scrollPositions(page);
     const box = await locator.boundingBox();
     assert(box, 'missing target: ' + label);
     const delta = (box.y < page.viewportSize().height / 2 ? -1 : 1) * Math.round(page.viewportSize().height * 0.7);
     counters.wheelActions++;
     counters.actions.push({type: 'wheel', label: 'reveal ' + label, deltaY: delta});
-    await page.mouse.move(page.viewportSize().width / 2, page.viewportSize().height / 2);
+    const menuBox = await locator.evaluate(node => node.closest('.page-location nav')?.getBoundingClientRect().toJSON());
+    await page.mouse.move(menuBox ? Math.max(8, menuBox.left + menuBox.width / 2) : page.viewportSize().width / 2,
+      menuBox ? Math.min(page.viewportSize().height - 8, menuBox.top + menuBox.height / 2) : page.viewportSize().height / 2);
     await page.mouse.wheel(0, delta);
     await settled(page);
-    assert.notEqual(await page.evaluate(() => scrollY), before, 'cannot reveal target by scrolling: ' + label);
+    assert.notDeepEqual(await scrollPositions(page), before, 'cannot reveal target by scrolling: ' + label);
   }
   throw Error('scroll action limit reached: ' + label);
 }
@@ -170,8 +179,13 @@ async function readyDemo(page, id) {
   const size = await page.evaluate(() => ({width: innerWidth, scroll: document.documentElement.scrollWidth}));
   assert(size.scroll <= size.width + 1, 'whole-page horizontal overflow');
 }
+async function menuClick(page, locator, counters, label) {
+  if (!await page.locator('[data-location-nav] details').evaluate(node => node.open))
+    await click(page, page.locator('[data-location-nav] summary'), counters, 'open menu');
+  await click(page, locator, counters, label);
+}
 async function jump(page, label, expected, counters) {
-  await click(page, page.getByRole('button', {name: label, exact: true}), counters, label);
+  await menuClick(page, page.locator('[data-location-links]').getByRole('link', {name: label, exact: true}), counters, label);
   await page.waitForFunction(id => document.activeElement.id === id, expected);
   await settled(page);
   const state = await page.evaluate(() => ({top: document.activeElement.getBoundingClientRect().top,
@@ -193,13 +207,12 @@ async function shortcutJourney(browser, viewport, task) {
   try {
     await page.goto(base + '/index.html', {waitUntil: 'domcontentloaded'});
     const href = {install: '#start-install', coverage: '#registry-sources', guide: 'guide.html'}[task];
-    await click(page, page.locator('.atlas-actions a[href="' + href + '"]'), counters, task + ' shortcut');
+    await menuClick(page, page.locator('[data-location-nav] a[href="' + href + '"]'), counters, task + ' shortcut');
     if (task === 'install') {
       await page.locator('#start-install pre').waitFor({state: 'visible'});
       assert.match(await page.locator('#start-install').innerText(), /pipx? install \./);
       const target = await page.evaluate(() => ({top: document.getElementById('start-install').getBoundingClientRect().top,
-        navBottom: Math.max(document.querySelector('nav.toc').getBoundingClientRect().bottom,
-          Number(document.querySelector('[data-location-nav]')?.dataset.locationOffset || 0)), height: innerHeight}));
+        navBottom: Number(document.querySelector('[data-location-nav]')?.dataset.locationOffset || 0), height: innerHeight}));
       assert(target.top >= target.navBottom - 1 && target.top < target.height,
         'Install destination is hidden by sticky navigation');
     } else if (task === 'coverage') {
@@ -367,12 +380,12 @@ async function applicationJourney(browser, viewport, task) {
   const {page, context} = await pageFor(browser, viewport, counters);
   try {
     await page.goto(base + '/index.html', {waitUntil: 'domcontentloaded'});
-    await click(page, page.locator('.atlas-actions a[href="applications.html"]'), counters, 'applications');
+    await menuClick(page, page.locator('[data-location-nav] a[href="applications.html"]'), counters, 'applications');
     const menu = page.locator('details.location-menu');
     if (!await menu.getAttribute('open').then(value => value !== null)) {
       await click(page, menu.locator('summary'), counters, 'open page sections');
     }
-    await click(page, page.locator('nav[aria-label="On this page"] a[href="#' + task.anchor + '"]'), counters, task.id);
+    await click(page, page.locator('[data-location-links] a[href="#' + task.anchor + '"]'), counters, task.id);
     const heading = page.locator('#' + task.anchor);
     await heading.waitFor({state: 'visible'});
     assert.match(await page.locator('main').innerText(), /recorded publisher responses or clearly labelled synthetic simulations/);
@@ -490,7 +503,7 @@ async function evaluationJourney(browser, viewport) {
   const {page, context} = await pageFor(browser, viewport, counters);
   try {
     await page.goto(base + '/index.html', {waitUntil: 'domcontentloaded'});
-    await click(page, page.locator('.atlas-actions a[href="evaluation-example.html"]'), counters, 'evaluation lab');
+    await menuClick(page, page.locator('[data-location-nav] a[href="evaluation-example.html"]'), counters, 'evaluation lab');
     await page.getByRole('heading', {name: 'Evaluation matrix demonstration', exact: true}).waitFor();
     assert.equal(await page.getByText('Unknown: no reviews', {exact: true}).count(), 4);
     assert.equal(await page.getByText('Unknown: no prices', {exact: true}).count(), 4);
@@ -533,12 +546,45 @@ async function hrefTargets(browser) {
     report.hrefs = {localTargetsChecked: checked, fragmentDocumentsChecked: destinations.size, externalLinksNotProbed: external};
   } finally { await context.close(); }
 }
+async function homepageLayouts(browser) {
+  report.homepageLayouts = [];
+  for (const [width, height] of [[320, 640], [375, 812], [430, 932], [768, 1024], [1024, 768], [1280, 800], [1440, 900]]) {
+    const {page, context} = await pageFor(browser, {width, height}, metrics());
+    try {
+      await page.goto(base + '/index.html', {waitUntil: 'domcontentloaded'});
+      await page.locator('#demo-search').waitFor({state: 'visible'});
+      const layout = await page.evaluate(() => ({width: innerWidth, height: innerHeight,
+        scrollWidth: document.documentElement.scrollWidth,
+        navigationCount: document.querySelectorAll('nav').length,
+        firstDemo: document.querySelector('.demo-link').getBoundingClientRect().toJSON(),
+        search: document.querySelector('#demo-query').getBoundingClientRect().toJSON()}));
+      assert.equal(layout.navigationCount, 1, 'one homepage navigation');
+      assert(layout.scrollWidth <= width + 1, 'homepage reflow at ' + width);
+      assert(layout.search.top >= 0 && layout.search.bottom < height, 'search visible on initial screen at ' + width);
+      assert(layout.firstDemo.top >= 0 && layout.firstDemo.bottom < height, 'first demo visible on initial screen at ' + width);
+      await page.screenshot({path: path.join(output, 'homepage-' + width + '.png')});
+      const search = page.locator('#demo-query');
+      const cards = page.locator('.demo-link');
+      const total = await cards.count();
+      const skill = await cards.first().getAttribute('data-skill');
+      await search.fill(skill);
+      assert(await page.locator('.demo-link:visible').count() > 0, 'skill search still finds demos');
+      await search.fill('no-such-demo-3262');
+      assert.equal(await page.locator('.demo-link:visible').count(), 0, 'empty search result hides all cards');
+      assert.match(await page.locator('#demo-count').innerText(), /No demos match/);
+      await search.fill('');
+      assert.equal(await page.locator('.demo-link:visible').count(), total, 'clearing search restores all demos');
+      report.homepageLayouts.push(layout);
+    } finally { await context.close(); }
+  }
+}
 (async () => {
   const {browser, launchEvidence} = await launchBrowser();
   report.browserLaunch = launchEvidence;
   report.browser = browser.version();
   report.playwright = require('playwright/package.json').version;
   try {
+    await homepageLayouts(browser);
     for (const viewport of [{width: 375, height: 812}, {width: 768, height: 1024}, {width: 1280, height: 800}]) {
       for (const task of [{id: 'microbiome', query: 'microbiome'}, {id: 'bibliography', query: 'bibliography'}, {id: 'daymet-calendar', query: 'Daymet'}, {id: 'weather-points', query: 'Package weather for two points'}, {id: 'weather-points-budget', query: 'See where a weather plan stops'}])
         await journey(browser, viewport, task);

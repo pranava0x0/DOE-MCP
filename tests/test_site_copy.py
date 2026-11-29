@@ -34,6 +34,8 @@ RENDERED = AUTHORED + ["docs/index.html", "docs/demos.html"]
 # (phrase, surfaces, why it is out). Matched case-insensitively as a
 # substring, so keep each one specific enough not to catch a legitimate use.
 BANNED = [
+    ("more useful unencumbered", AUTHORED, "State the registry license without a philosophical aside."),
+    ("six months from now", AUTHORED, "Describe the architecture record without speculative reader narration."),
     ("all eighteen", AUTHORED,
      "A fixed decision count became stale; refer to the decision records without a count."),
     ('class="atlas-kicker"', RENDERED, "User requested no eyebrow labels."),
@@ -116,8 +118,7 @@ def test_the_site_links_rendered_pages_not_raw_markdown():
 
 
 def test_each_headline_number_links_to_what_it_counts():
-    """The four numbers at the top are the first thing a reader wants to
-    expand; each is one tap from its list, and every target exists."""
+    """Inventory counts in About still link to their underlying lists."""
     import re
     page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     funnel = page.split('class="funnel"', 1)[1].split("</div>", 1)[0]
@@ -171,13 +172,15 @@ def test_every_walkthrough_and_every_skill_is_one_tap_from_the_landing_page():
     assert set(CASE_SKILLS) == set(CASES)
     skills = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
     assert skills <= set(CASE_SKILLS.values()), skills - set(CASE_SKILLS.values())
-    for skill in skills:
-        assert f"Skill: {skill}" in page, skill
+    card_skills = re.findall(r'class="demo-link"[^>]+data-skill="([^"]*)"', page)
+    assert skills <= set(card_skills), skills - set(card_skills)
 
 
-def test_the_top_of_the_page_says_it_is_free_and_demos_show_limits_open():
+def test_the_intro_is_short_and_demos_show_access_requirements_and_limits():
     page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    hero = page.split("<header>", 1)[1].split("</header>", 1)[0]
-    assert "Free and open source" in hero and "no account or API key" in hero
+    hero = page.split('<header id="top">', 1)[1].split("</header>", 1)[0]
+    assert "Not affiliated with the US DOE" in hero
+    assert len(hero.split()) < 60
+    assert "Recorded examples. No account or API key needed." in page
     demos = (ROOT / "docs" / "demos.html").read_text(encoding="utf-8")
     assert demos.count("<details open><summary>Limits of this example") == demos.count("<article ")

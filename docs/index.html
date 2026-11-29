@@ -48,46 +48,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--sans
      -webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--measure);margin:0 auto;padding:0 var(--pad)}
 
-/* sticky utility bar: the disclaimer is not a footnote */
-.util{background:var(--navy);color:#fff;font-size:.82rem}
-.util-inner{max-width:var(--measure);margin:0 auto;padding:.45rem var(--pad);
-  display:flex;gap:1rem;align-items:center;justify-content:space-between}
-.util a{color:#ccdbff;text-decoration:none;white-space:nowrap}
-.util a:hover{text-decoration:underline}
-.util .short{display:none}
-nav.toc{position:sticky;top:0;z-index:10;background:var(--card);
-  border-bottom:1px solid var(--line)}
-.toc-inner{max-width:var(--measure);margin:0 auto;padding:.55rem var(--pad);
-  display:flex;align-items:center;gap:.9rem;justify-content:space-between}
-.toc-brand{font-weight:700;font-size:.95rem;color:var(--ink);text-decoration:none;
-  letter-spacing:-.01em;flex-shrink:0}
-.toc-links{display:flex;gap:.4rem;flex-wrap:wrap}
-.toc-links>a{display:flex;align-items:center;min-height:44px;padding:8px;color:var(--ink);font-size:.85rem;text-decoration:none}
-.toc-links::-webkit-scrollbar{display:none}
-.toc-item{position:relative}
-.toc-item>a{display:block;color:var(--muted);text-decoration:none;
-  font-size:.83rem;white-space:nowrap;padding:.35rem .5rem;border-radius:4px}
-.toc-item>a:hover,.toc-item:focus-within>a{color:var(--accent);
-  background:var(--accent-soft)}
-/* Sub-tabs: the headings inside a section, so the menu reaches a part of a
-   collapsed section rather than only its top. Shown on hover AND on
-   focus-within, so the keyboard reaches them too. */
-.toc-sub{display:none;position:absolute;top:100%;left:0;z-index:20;
-  background:var(--card);border:1px solid var(--line);border-radius:6px;
-  padding:.3rem;min-width:11rem;box-shadow:0 6px 18px rgba(0,31,102,.08)}
-.toc-item:hover .toc-sub,.toc-item:focus-within .toc-sub{display:block}
-.toc-sub a{display:block;padding:.3rem .5rem;font-size:.8rem;
-  color:var(--muted);text-decoration:none;border-radius:4px;
-  white-space:nowrap}
-.toc-sub a:hover,.toc-sub a:focus{color:var(--accent);
-  background:var(--accent-soft)}
 
 header{padding:3rem 0 2.25rem;border-bottom:1px solid var(--line);
   background:var(--paper)}
 h1{font-family:var(--display);font-weight:600;font-size:2.3rem;
    margin:0 0 .6rem;letter-spacing:-.01em;line-height:1.2}
 .tagline{font-size:1.08rem;color:var(--muted);margin:0 0 .5rem;max-width:44rem}
-.free{font-size:.92rem;color:var(--ink);margin:0 0 1.2rem;max-width:44rem}
 .funnel{display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch;
   margin:0 0 .6rem}
 .funnel .step{display:block;color:inherit;text-decoration:none;
@@ -99,7 +65,6 @@ h1{font-family:var(--display);font-weight:600;font-size:2.3rem;
   font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--accent)}
 .funnel .step span{color:var(--faint);font-size:.76rem;display:block;
   margin-top:.1rem}
-.inventory{font-size:.85rem;color:var(--muted);margin:0 0 1.1rem}
 
 /* Collapsible groups. The page is a reference and most readers want one
    part of it, so the long card grids and the 83-row registry table are
@@ -232,14 +197,10 @@ table:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:44rem){
   .annot{grid-template-columns:1fr}
   .annot dt{margin-top:.5rem}
-  .util .long{display:none}
-  .util .short{display:inline}
   h1{font-size:1.8rem}
   /* A wide table scrolls inside its own box rather than widening the
      page; the question and tool columns do not fit 375px side by side. */
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  /* Hover submenus cannot open from a sideways-scrolling strip on touch. */
-  .toc-sub{display:none!important}
   .funnel{display:grid;grid-template-columns:1fr 1fr}
 
   /* Inline links in the header get a 24px-plus touch target. */
@@ -253,27 +214,26 @@ table:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 :root{--paper:#fff;--ink:#202630;--muted:#4b5563;--faint:#526070;--line:#cbd2dc;
  --panel:#f3f5f7;--accent:#174ea6;--accent-rgb:23,78,166;--accent-soft:#eaf1fc;--navy:#172b4d;--measure:72rem}
-.util{background:#172b4d}.util a{color:#fff}
-.toc-brand{font:700 1.05rem var(--sans)}
-header{background:#fff;color:var(--ink);padding:clamp(24px,4vw,48px) 0 20px}
-header h1{font:700 clamp(2rem,4vw,3rem)/1.15 var(--sans);letter-spacing:-.025em;max-width:24ch;margin:0 0 18px}
-header .tagline{color:var(--ink);max-width:64ch;font-size:1.05rem}
-header .free{color:var(--muted);max-width:76ch;font-size:.9rem}
-.atlas-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin:20px 0}
-.atlas-actions a{font-weight:600;text-underline-offset:4px}
-.atlas-actions .primary{display:inline-block;background:var(--accent);color:white;border-radius:4px;padding:9px 14px;text-decoration:none}
-.atlas-inventory{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-#genesis-mission{font:700 clamp(1.5rem,3vw,2rem)/1.25 var(--sans);margin:24px 0 0;scroll-margin-top:var(--location-offset,4rem)}
-.demo-link{border-radius:4px;box-shadow:none;background:#fff}
-.demo-link strong{color:var(--accent);font:650 1.05rem/1.4 var(--sans)}
-.demo-link:hover{background:var(--panel)}
-@media(max-width:650px){.atlas-actions{gap:12px 20px;font-size:.95rem}.demo-link[data-field] span{display:block}.demo-link[data-field]{gap:7px}}
+header{background:#edf4ff;color:var(--ink);padding:20px 0 12px;border:0;box-shadow:inset 0 3px #174ea6}
+header h1{font:700 clamp(1.55rem,3vw,2.1rem)/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 8px;max-width:none}
+header .tagline{color:var(--ink);max-width:65ch;font-size:1rem;margin:0 0 6px}
+.independent{font-size:.8rem;color:var(--muted);margin:0}
+#overview{padding:8px 0 24px}#overview-demos{margin:0;font-size:1.2rem}
+.demo-note{font-size:.9rem;color:var(--muted);margin:4px 0 12px}
+.demo-search{margin:12px 0}.demo-search label{font-size:.9rem}.demo-search input{padding:10px 12px}
+#demo-count{font-size:.8rem;color:var(--muted);margin:4px 0}
+.demo-link{border-radius:4px;box-shadow:none;background:#fff;border-left:3px solid #0e7490}
+.demo-link strong{color:#155e75;font:650 1.05rem/1.4 var(--sans)}
+.demo-link:hover{background:#edf9f7;border-color:#0e7490}
 
-.page-location{color:#202630;background:#f6f7f9;border-bottom:1px solid #cbd2dc;z-index:8}
+.page-location{position:sticky;top:0;color:#202630;background:#edf3fc;border-bottom:1px solid #cbd2dc;z-index:8}
 .page-location *{box-sizing:border-box}
+.page-location .location-home{font:700 1rem/1.4 system-ui,sans-serif;color:#174ea6;min-height:44px;padding:10px 16px;border:0}
+.page-location .site-links{border-top:1px solid #cbd2dc;margin-top:12px;padding-top:8px}
+.page-location .location-source{margin:8px 0 0;font-size:.8rem}
 .page-location .location-menu{margin:0;border:0;border-radius:0;background:inherit}
 .page-location .location-toggle{min-height:44px;padding:10px 16px;cursor:pointer;line-height:1.45;font:600 .9rem/1.45 system-ui,sans-serif}
-.page-location .location-toggle [data-current-location]{font-weight:400}
+.page-location .location-toggle [data-current-location]{font-weight:400;margin-left:8px;color:#4b5563}
 .page-location .location-toggle:focus-visible,.page-location a:focus-visible{outline:3px solid #174ea6;outline-offset:-3px}
 .page-location nav{display:block;padding:8px 12px;background:inherit}
 .page-location .location-context{font:650 .9rem/1.45 system-ui,sans-serif;margin:4px 8px 10px;overflow-wrap:anywhere}
@@ -285,15 +245,15 @@ header .free{color:var(--muted);max-width:76ch;font-size:.9rem}
 .page-location a[aria-current="location"]{border-left-color:#174ea6;background:#eaf1fc;color:#153f83;font-weight:700}
 [data-location-target]{scroll-margin-top:var(--location-offset,70px)}
 @media(min-width:1200px){
-body[data-location-layout]{padding-left:15rem}
+body:has(.page-location){padding-left:15rem}
 .page-location{position:fixed;left:0;top:0;bottom:0;width:15rem;border:0;border-right:1px solid #cbd2dc;overflow:auto;padding:16px 8px}
 /* Preserve focus until layout() transfers it to a desktop section link. */
 .page-location .location-menu[open]>.location-toggle:not(:focus){display:none}
 }
 @media(max-width:1199px){
-.page-location{position:sticky;top:var(--location-site-top,0px)}
-.page-location .location-toggle{display:list-item;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.page-location nav{max-height:min(65vh,32rem);overflow:auto;overscroll-behavior:contain}
+.page-location{display:flex;align-items:flex-start;background:#edf3fc}
+.page-location .location-menu{flex:1;min-width:0}.page-location .location-toggle{display:list-item;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.page-location [data-current-location]{display:none}
+.page-location nav{position:absolute;left:0;right:0;top:100%;max-height:75vh;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #cbd2dc;background:#edf3fc}
 .page-location a{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
@@ -311,63 +271,24 @@ body[data-location-layout]{padding-left:15rem}
 <body data-location-layout>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<div class="util" id="top"><div class="util-inner">
-  <p style="margin:0">
-    <span class="long">Independent project; not affiliated with the US Department of Energy.</span>
-    <span class="short">Not affiliated with the US DOE</span></p>
-  <a href="https://github.com/pranava0x0/DOE-MCP">View source ↗</a>
-</div></div>
-
-<nav class="toc" aria-label="Site"><div class="toc-inner">
-  <a class="toc-brand" href="#top">DOE-MCP</a>
-  <div class="toc-links"><a href="demos.html">Demos</a><a href="applications.html">Applications</a></div>
-</div></nav>
-<aside class="page-location" data-location-nav data-location-context="Page sections" data-location-topbar="nav.toc"><details class="location-menu" open><summary class="location-toggle"><span>Current: </span><span data-current-location>Overview</span></summary><nav aria-label="On this page"><p class="location-context">Page sections</p><ul data-location-links><li class="location-depth-0"><a href="#overview" aria-current="location">Overview</a></li><li class="location-depth-1"><a href="#overview-about">About DOE-MCP</a></li><li class="location-depth-1"><a href="#overview-demos">Free demos</a></li><li class="location-depth-1"><a href="#overview-queries">Sample queries</a></li><li class="location-depth-0"><a href="#start">Quick start</a></li><li class="location-depth-1"><a href="#start-install">Install</a></li><li class="location-depth-1"><a href="#start-check">Check it</a></li><li class="location-depth-1"><a href="#start-connect">Connect a client</a></li><li class="location-depth-1"><a href="#start-ask">Ask something</a></li><li class="location-depth-0"><a href="#servers">Servers</a></li><li class="location-depth-1"><a href="#servers-arch">Architecture</a></li><li class="location-depth-1"><a href="#servers-list">Server list</a></li><li class="location-depth-0"><a href="#answer">Response format</a></li><li class="location-depth-1"><a href="#answer-fields">Field by field</a></li><li class="location-depth-1"><a href="#answer-more">More calls</a></li><li class="location-depth-0"><a href="#registry">Data registry</a></li><li class="location-depth-1"><a href="#registry-orgs">By organization</a></li><li class="location-depth-1"><a href="#registry-sources">By source</a></li><li class="location-depth-0"><a href="#neighbours">Other servers</a></li><li class="location-depth-0"><a href="#governance">Governance</a></li></ul></nav></details></aside>
-
-<header><div class="wrap">
-  <div class="atlas-top">
-  <h1>Public DOE data for AI clients.</h1>
-  <p class="tagline">Connect your AI client to read-only tools for DOE and national-laboratory data. Each result names its sources, retrieval dates and coverage limits.</p>
-  <p class="free">Free and open source (Apache-2.0). Most tools need no account or API key. Demos replay captured responses; live tools follow each source’s access requirements.</p>
-  <div class="atlas-actions"><a class="primary" href="demos.html">Demos</a><a href="applications.html">Applications</a><a href="#genesis-mission">Genesis skills</a><a href="#start-install">Install</a><a href="#registry-sources">Source coverage</a><a href="guide.html">Local guide</a><a href="evaluation-example.html">Evaluation lab</a></div>
-  </div>
-  <div class="atlas-inventory"><div class="funnel"><a class="step" href="#registry-sources"><b>30</b><span>live systems</span></a><a class="step" href="#servers-list"><b>11</b><span>domain servers</span></a><a class="step" href="reference.html"><b>80</b><span>read-only tools</span></a><a class="step" href="#skills"><b>37</b><span>skills</span></a></div><p class="inventory">Published by 17 national laboratories, 19 program offices and 4 power marketing administrations.</p>
-  <p class="works">Works with: <b>Claude Code</b> · <b>Claude Desktop</b> · <b>VS Code</b> · <b>Cursor</b></p></div>
+<aside class="page-location" data-location-nav data-location-context="DOE-MCP" data-location-topbar=""><a class="location-home" href="index.html">DOE-MCP</a><details class="location-menu" open><summary class="location-toggle"><span>Menu</span><span data-current-location>Demos</span></summary><nav aria-label="Site navigation"><p class="location-context" hidden>DOE-MCP</p><ul data-location-links><li class="location-depth-0"><a href="#overview-demos" aria-current="location">Demos</a></li><li class="location-depth-0"><a href="#start-install">Install</a></li><li class="location-depth-0"><a href="#servers-list">Servers</a></li><li class="location-depth-0"><a href="#registry-sources">Sources</a></li><li class="location-depth-0"><a href="#answer-fields">Response format</a></li><li class="location-depth-0"><a href="#overview-about">About and licensing</a></li><li class="location-depth-0"><a href="#neighbours">Other MCP servers</a></li></ul><ul class="site-links"><li><a href="applications.html">Applications</a></li><li><a href="guide.html">Guide</a></li><li><a href="reference.html">Tool reference</a></li><li><a href="evaluation-example.html">Evaluation</a></li><li><a href="backlog.html">Project backlog</a></li></ul><p class="location-source"><a href="https://github.com/pranava0x0/DOE-MCP">GitHub source</a></p></nav></details></aside>
+<header id="top"><div class="wrap">
+  <h1>DOE data through MCP</h1>
+  <p class="tagline">Read public DOE and national-laboratory data with sources and coverage limits.</p>
+  <p class="independent">Independent project. Not affiliated with the US DOE.</p>
 </div></header>
 
 <main class="wrap" id="main-content" tabindex="-1">
 
 <section id="overview">
-<details class="sect" open>
-  <summary><h2>Overview</h2></summary>
-  <div class="sect-body">
-  <p id="overview-about">DOE-MCP connects AI clients to public DOE and national-laboratory data through read-only tools. Results include sources, retrieval dates and coverage limits.</p>
-  <h3 id="project-parts">Servers, tools, skills and applications</h3>
-  <p>A <b>server</b> is a local MCP process for a data domain. A <b>tool</b> is one read-only operation on that server. A <b>skill</b> describes a reusable workflow and includes recorded bench tasks. An <b>application</b> combines tools into a runnable workflow with a local output bundle. A <b>demo</b> is a recorded example of a workflow.</p>
-  <p><a href="#servers-list">Choose a server</a> · <a href="reference.html">Find a tool</a> · <a href="#genesis-mission">Explore skills</a> · <a href="guide.html">Run locally</a></p>
-  <h3 id="overview-demos">Demos</h3>
-  <p>All 44 walkthroughs use recorded data: no account, API key or paid model.</p>
+  <h2 id="overview-demos">Demos</h2>
+  <p class="demo-note">Recorded examples. No account or API key needed.</p>
   <div class="demo-search" id="demo-search" hidden>
-    <label for="demo-query">Find a walkthrough</label>
-    <input type="search" id="demo-query" placeholder="Try weather, soil, grid or a skill name" aria-describedby="demo-count">
-    <p id="demo-count" role="status" aria-live="polite">44 walkthroughs shown.</p>
+    <label for="demo-query">Find a demo</label>
+    <input type="search" id="demo-query" placeholder="Weather, grid, research…" aria-describedby="demo-count">
+    <p id="demo-count" role="status" aria-live="polite">44 demos shown.</p>
   </div>
-  <h4 id="genesis-mission">Genesis Mission skills</h4>
-  <p>Follow a Genesis method with DOE-MCP data. Each card opens a recorded example with its evidence.</p>
-  <section class="demo-grid" aria-labelledby="genesis-mission"><a class="demo-link" href="demos.html#world-desalination-electricity" data-field="water"><strong>Convert desalination electricity inputs</strong><span>How much electricity does the reverse osmosis input represent in kWh per cubic metre?</span><small>Skill: genesis-convert-energy-units · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#world-coefficient-gaps" data-field="emissions"><strong>Inspect blanks in emissions coefficients</strong><span>Which carbon monoxide coefficients are filled, blank or explicitly zero?</span><small>Skill: genesis-audit-coefficient-gaps · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#world-retirement-parameters" data-field="power"><strong>Separate two retirement parameters</strong><span>Which technology-period rows report both a lifetime and a retirement half-life?</span><small>Skill: genesis-separate-retirement-parameters · Global GCAM · Genesis: datacard-generator</small></a><a class="demo-link" href="demos.html#world-crop-rates" data-field="land"><strong>Compare crop yield assumptions</strong><span>Which fallback yield improvement rates change between 2050 and 2095?</span><small>Skill: genesis-compare-fallback-rates · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#world-capture-residual" data-field="power"><strong>Account for uncaptured carbon</strong><span>What portion of CO₂ remains uncaptured under each electricity technology assumption?</span><small>Skill: genesis-compute-residual-shares · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#world-industry-response" data-field="economy"><strong>Read industrial demand elasticity</strong><span>At which published output levels is industrial income elasticity zero or negative?</span><small>Skill: genesis-read-signed-response · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#latin-america-regions"><strong>Map Latin American country codes</strong><span>Does the legacy Latin America label identify a single numeric GCAM region?</span><small>Skill: genesis-audit-region-keys · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#china-cooling-balance"><strong>Check China&#x27;s coal cooling shares</strong><span>Do the published cooling shares add to one in both 2010 and 2020?</span><small>Skill: genesis-check-share-balance · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#world-bioenergy-columns"><strong>Compare regional bioenergy settings</strong><span>Where does the alternative column differ from the preference GCAM uses?</span><small>Skill: genesis-document-model-columns · Global GCAM · Genesis: datacard-generator</small></a><a class="demo-link" href="demos.html#world-geothermal-grades"><strong>Compare geothermal heat across regions</strong><span>How do the regions compare for the same hydrothermal resource grade?</span><small>Skill: genesis-compare-resource-grades · Global GCAM · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#bibliography"><strong>Prepare a perovskite bibliography</strong><span>Download a DOE PAGES citation worksheet. See which author lists were shortened before you cite a paper.</span><small>Skill: genesis-build-bibliography · Genesis: literature-search</small></a><a class="demo-link" href="demos.html#daymet-calendar"><strong>Inspect the missing Daymet date</strong><span>Download daily maximum temperatures near Oak Ridge and the Croissant file describing their dates, units and checksum.</span><small>Skill: genesis-package-weather-data · Genesis: croissant-validator</small></a><a class="demo-link" href="demos.html#load-interval-check"><strong>Check a load prediction band</strong><span>Fit the band on earlier BPA errors, then count the later readings it covers.</span><small>Skill: genesis-check-prediction-bands · Genesis: uncertainty-quantification</small></a><a class="demo-link" href="demos.html#load-baseline"><strong>Score a five-minute load prediction</strong><span>Use the last BPA load reading to predict the next one. Inspect each error and the two readings behind it.</span><small>Skill: genesis-score-load-errors · Genesis: uq-metrics-evaluator</small></a><a class="demo-link" href="demos.html#soil-metadata"><strong>Check soil sample metadata</strong><span>Inspect dates, coordinate pairs and depths for NMDC records whose place contains Washington.</span><small>Skill: genesis-audit-sample-fields · Genesis: data-exploration</small></a><a class="demo-link" href="demos.html#dataset-card"><strong>Start a geothermal dataset card</strong><span>Two DOE Data Explorer records, their evidence, and the fields a dataset owner still needs to supply.</span><small>Skill: genesis-draft-dataset-card · Recorded metadata</small></a></section>
-  <h4 id="other-workflows">Other DOE workflows</h4>
-  <section class="demo-grid" aria-labelledby="other-workflows"><a class="demo-link" href="demos.html#kenya-soil"><strong>Soil carbon recovery in Kenya</strong><span>Which recovery time does GCAM assign to Kenya&#x27;s model region?</span><small>Skill: trace-soil-carbon · GCAM model inputs</small></a><a class="demo-link" href="demos.html#japan-geothermal"><strong>Japan&#x27;s geothermal supply curve</strong><span>How much heat input does the model assign to Japan&#x27;s second hydrothermal grade?</span><small>Skill: read-geothermal-grades · GCAM model inputs</small></a><a class="demo-link" href="demos.html#germany-cooling"><strong>Power plant cooling in Western Europe</strong><span>Which fresh-water cooling share applies to coal in Germany&#x27;s legacy model region?</span><small>Skill: trace-plant-cooling · GCAM model inputs</small></a><a class="demo-link" href="demos.html#brazil-bioenergy"><strong>Brazil&#x27;s bioenergy preference</strong><span>Which supply preference does the model apply in Brazil?</span><small>Skill: trace-bioenergy-support · GCAM model inputs</small></a><a class="demo-link" href="demos.html#pakistan-labor"><strong>Labor mobility in Pakistan</strong><span>How does GCAM parameterize movement of labor between sectors in Pakistan?</span><small>Skill: trace-labor-mobility · GCAM model inputs</small></a><a class="demo-link" href="demos.html#desalination-inputs"><strong>The energy cost of reverse osmosis</strong><span>Which electricity input and non-energy cost does GCAM use for reverse osmosis?</span><small>Skill: separate-desalination-inputs · GCAM model inputs</small></a><a class="demo-link" href="demos.html#fluorinated-gases"><strong>Compare two fluorinated gases</strong><span>Which 100-year warming potentials did this release use for HFC134a and CF4?</span><small>Skill: compare-model-warming-potentials · GCAM model inputs</small></a><a class="demo-link" href="demos.html#offshore-wind"><strong>Two offshore wind assumptions</strong><span>What does GCAM assume for wind class c7 and, separately, for deep-water capital cost?</span><small>Skill: separate-offshore-wind-classes · GCAM model inputs</small></a><a class="demo-link" href="demos.html#global-climate-archive"><strong>Find Canadian climate simulations</strong><span>Inspect historical CanESM5 temperature dataset versions and ensemble members in Oak Ridge&#x27;s federation index.</span><small>Skill: environmental-study-brief · CMIP6 metadata</small></a><a class="demo-link" href="demos.html#evidence"><strong>Trace a research claim</strong><span>Search perovskite solar literature, follow a returned record, and see where the search is incomplete.</span><small>Skill: doe-literature-review · Recorded evidence</small></a><a class="demo-link" href="demos.html#weather-points"><strong>Package weather for two points</strong><span>Keep Oak Ridge and Asheville extracts separate, with per-point units, calendar checks, CSV checksums and source evidence.</span><small>Skill: package-multiple-weather-points · Weather packages</small></a><a class="demo-link" href="demos.html#weather-points-budget"><strong>See where a weather plan stops</strong><span>A one-request budget packages Oak Ridge and leaves Asheville explicitly unread, with no invented rows.</span><small>Skill: package-multiple-weather-points · Budget limit</small></a><a class="demo-link" href="demos.html#microbiome"><strong>Find a microbiome study</strong><span>Follow an NMDC shale study to five biosamples, with collection dates, environments and access recipes.</span><small>Skill: microbiome-data-finder · Recorded metadata</small></a><a class="demo-link" href="demos.html#rulemaking"><strong>Read a DOE rulemaking brief</strong><span>Follow a Federal Register record to its action, docket IDs and dates, and see what the search excludes.</span><small>Skill: doe-rulemaking-brief · Recorded documents</small></a><a class="demo-link" href="demos.html#find-data"><strong>Find out whether DOE publishes it</strong><span>Resolve NREL to its new name, check the registry, and search four DOE catalogs, two of them old harvests.</span><small>Skill: find-doe-data · Recorded catalogs</small></a><a class="demo-link" href="demos.html#outage-history"><strong>Find historical outage data</strong><span>Locate the EAGLE-I release covering 2021, its documentation and the customer counts needed for rates.</span><small>Skill: grid-status-brief · Release metadata</small></a><a class="demo-link" href="demos.html#grid"><strong>Read BPA&#x27;s five-minute grid feed</strong><span>Recorded load for the Bonneville Power Administration area, charted in Pacific Time.</span><small>Skill: grid-status-brief · Recorded feed</small></a><a class="demo-link" href="demos.html#eia"><strong>Read CAISO demand from EIA-930</strong><span>Three measured hourly demand values for California&#x27;s grid operator, kept apart from the forecast.</span><small>Skill: grid-status-brief · Recorded; live needs an EIA key</small></a><a class="demo-link" href="demos.html#site"><strong>Map facilities near a site</strong><span>Sample wind turbines and utility solar in Rhode Island, and the inputs a full screen still needs.</span><small>Skill: energy-project-site-screen · Recorded inventory</small></a><a class="demo-link" href="demos.html#earth"><strong>Pair datasets with modelled weather</strong><span>Find permafrost datasets and five days of Daymet weather at Oak Ridge, without claiming they match.</span><small>Skill: environmental-study-brief · Recorded data</small></a><a class="demo-link" href="demos.html#materials"><strong>Inspect a computed material</strong><span>A gallium nitride structure and a separate chemistry basis-set example, with their sources.</span><small>Skill: materials-structure-and-code · Recorded structures</small></a><a class="demo-link" href="demos.html#atb-export"><strong>Export a complete ATB selection</strong><span>Collect 56 matching assumptions across two pages with row evidence, exact qualifiers and explicit budgets.</span><small>Skill: export-atb-selection · Bounded export</small></a><a class="demo-link" href="demos.html#atb-export-budget"><strong>Inspect an incomplete ATB export</strong><span>See why a ten-row budget cannot cover a 56-row selection, and retain evidence for the rows read.</span><small>Skill: export-atb-selection · Budget limit</small></a><a class="demo-link" href="demos.html#research-relationships"><strong>Follow a publisher relationship</strong><span>Trace an EAGLE-I DOI assertion to two source-scoped catalog candidates without choosing one.</span><small>Skill: trace-research-relationships · Publisher assertion</small></a><a class="demo-link" href="demos.html#atb-assumptions"><strong>Compare qualified ATB assumptions</strong><span>Read the same offshore-wind case in ATB 2024 and 2025, retaining row evidence and separate currency bases.</span><small>Skill: atb-assumptions · Scenario assumptions</small></a><a class="demo-link" href="demos.html#facility-status"><strong>Check NERSC system status</strong><span>Which NERSC systems are active, the next planned outage, and which facilities are not covered.</span><small>Skill: read-facility-status · Recorded board</small></a><a class="demo-link" href="demos.html#partial"><strong>See an answer with a source down</strong><span>The literature search replayed with DOE PAGES unavailable, and how the answer reports the gap.</span><small>Skill: doe-literature-review · Simulated outage</small></a><a class="demo-link" href="demos.html#blocked"><strong>Ask for data DOE-MCP cannot serve</strong><span>Ask for a site&#x27;s solar resource and get the registry&#x27;s named reason instead of an empty answer.</span><small>Skill: energy-project-site-screen · Registry inventory</small></a></section>
-  <details><summary>Genesis Skills compatibility</summary>
-  <p>DOE-MCP's skills use the same Agent Skills format as <a href="https://github.com/AI-ModCon/genesis-skills">Genesis Agent Skills</a>. The demos use DOE-MCP's own tools; no upstream skills or lab services run here. <a href="guide.html#genesis-and-no-cost-demos">Integration and cost details</a>.</p>
-  </details>
-  <h3 id="applications">Applications</h3>
-  <p>Compare released GCAM inputs with row receipts, explore explicit research-artifact links, run a grid forecast benchmark, compare forecast models on common targets, build single-point or multi-point weather packages, or track DOE Federal Register notices locally. The forecast panel offers a labelled synthetic simulation and CSV import; each application exports input provenance and checksums. Regulations.gov docket metadata remains a gated integration.</p>
-  <p><a href="applications.html">Explore applications and download example bundles</a> · <a href="apps.html">CLI options and limits</a></p>
-  <h3 id="overview-queries">Questions it answers</h3>
-  <p class="lede">Each question below is answered by one tool on one server:</p>
-  <table tabindex='0'><thead><tr><th>Question</th><th>Tool</th><th>Server</th></tr></thead><tbody><tr><td>What DOE-funded work exists on perovskite tandem cells?</td><td><code class='tool'>research.search_literature</code></td><td class='mono'>doe-research</td></tr><tr><td>Where is the dataset behind this paper, and what is its DOI?</td><td><code class='tool'>research.search_datasets</code></td><td class='mono'>doe-research</td></tr><tr><td>Has a national laboratory released Python code for lattice QCD?</td><td><code class='tool'>research.search_software</code></td><td class='mono'>doe-research</td></tr><tr><td>Can I actually read the full text of this report?</td><td><code class='tool'>research.get_record</code></td><td class='mono'>doe-research</td></tr><tr><td>What does Oak Ridge publish?</td><td><code class='tool'>registry.lab_crosswalk</code></td><td class='mono'>doe-research</td></tr><tr><td>I have an old NREL URL that 404s. What happened?</td><td><code class='tool'>registry.resolve_org</code></td><td class='mono'>doe-research</td></tr><tr><td>Which DOE catalogs hold geothermal datasets?</td><td><code class='tool'>discovery.search_all_catalogs</code></td><td class='mono'>doe-research</td></tr><tr><td>What data does DOE itself call durable?</td><td><code class='tool'>discovery.list_pure_resources</code></td><td class='mono'>doe-research</td></tr><tr><td>Does DOE-MCP cover geothermal, and if not, why not?</td><td><code class='tool'>registry.search_sources</code></td><td class='mono'>doe-research<br><span class='faint'>research:all profile</span></td></tr><tr><td>Is Perlmutter up, and when is NERSC&#x27;s next maintenance?</td><td><code class='tool'>compute.facility_status</code></td><td class='mono'>doe-research<br><span class='faint'>research:all profile</span></td></tr><tr><td>What has DOE proposed on appliance standards this year?</td><td><code class='tool'>docs.search_rulemakings</code></td><td class='mono'>doe-research</td></tr><tr><td>How much electricity did CAISO demand last night?</td><td><code class='tool'>energy.grid_status</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>What does this car actually get?</td><td><code class='tool'>fuel.find_vehicle</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>Which wind turbines and solar farms are in this county?</td><td><code class='tool'>facility.find_wind_turbines</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>What is BPA&#x27;s wind output right now?</td><td><code class='tool'>grid.get_bpa_operations</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>Which EAGLE-I release holds county outage history for 2021?</td><td><code class='tool'>grid.find_outage_history</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>What was the weather at these coordinates every day last summer?</td><td><code class='tool'>earth.get_daymet_point</code></td><td class='mono'>doe-earth</td></tr><tr><td>What data came out of the NGEE Arctic campaign?</td><td><code class='tool'>earth.search_datasets</code></td><td class='mono'>doe-earth</td></tr><tr><td>Which climate models ran this experiment for surface temperature?</td><td><code class='tool'>climate.search_cmip</code></td><td class='mono'>doe-earth</td></tr><tr><td>Where are the air-quality sensors near this city?</td><td><code class='tool'>sensors.find_nodes</code></td><td class='mono'>doe-earth</td></tr><tr><td>Which computed structures contain gallium and nitrogen?</td><td><code class='tool'>materials.search_structures</code></td><td class='mono'>doe-materials</td></tr><tr><td>Which basis sets cover uranium, and what do they look like in NWChem?</td><td><code class='tool'>chemistry.search_basis_sets</code></td><td class='mono'>doe-materials</td></tr><tr><td>Is there soil microbiome data from Washington State?</td><td><code class='tool'>bio.search_biosamples</code></td><td class='mono'>doe-bio</td></tr></tbody></table>
-  </div>
-</details>
+  <div id="genesis-mission"><span id="other-workflows"></span><div class="demo-grid"><a class="demo-link" href="demos.html#weather-points" data-skill="package-multiple-weather-points"><strong>Package weather for two points</strong><span>Keep Oak Ridge and Asheville extracts separate, with per-point units, calendar checks, CSV checksums and source evidence.</span></a><a class="demo-link" href="demos.html#find-data" data-skill="find-doe-data"><strong>Find out whether DOE publishes it</strong><span>Resolve NREL to its new name, check the registry, and search four DOE catalogs, two of them old harvests.</span></a><a class="demo-link" href="demos.html#evidence" data-skill="doe-literature-review"><strong>Trace a research claim</strong><span>Search perovskite solar literature, follow a returned record, and see where the search is incomplete.</span></a><a class="demo-link" href="demos.html#grid" data-skill="grid-status-brief"><strong>Read BPA&#x27;s five-minute grid feed</strong><span>Recorded load for the Bonneville Power Administration area, charted in Pacific Time.</span></a><a class="demo-link" href="demos.html#atb-export" data-skill="export-atb-selection"><strong>Export a complete ATB selection</strong><span>Collect 56 matching assumptions across two pages with row evidence, exact qualifiers and explicit budgets.</span></a><a class="demo-link" href="demos.html#site" data-skill="energy-project-site-screen"><strong>Map facilities near a site</strong><span>Sample wind turbines and utility solar in Rhode Island, and the inputs a full screen still needs.</span></a><a class="demo-link" href="demos.html#world-desalination-electricity" data-skill="genesis-convert-energy-units"><strong>Convert desalination electricity inputs</strong><span>How much electricity does the reverse osmosis input represent in kWh per cubic metre?</span></a><a class="demo-link" href="demos.html#world-coefficient-gaps" data-skill="genesis-audit-coefficient-gaps"><strong>Inspect blanks in emissions coefficients</strong><span>Which carbon monoxide coefficients are filled, blank or explicitly zero?</span></a><a class="demo-link" href="demos.html#world-retirement-parameters" data-skill="genesis-separate-retirement-parameters"><strong>Separate two retirement parameters</strong><span>Which technology-period rows report both a lifetime and a retirement half-life?</span></a><a class="demo-link" href="demos.html#world-crop-rates" data-skill="genesis-compare-fallback-rates"><strong>Compare crop yield assumptions</strong><span>Which fallback yield improvement rates change between 2050 and 2095?</span></a><a class="demo-link" href="demos.html#world-capture-residual" data-skill="genesis-compute-residual-shares"><strong>Account for uncaptured carbon</strong><span>What portion of CO₂ remains uncaptured under each electricity technology assumption?</span></a><a class="demo-link" href="demos.html#world-industry-response" data-skill="genesis-read-signed-response"><strong>Read industrial demand elasticity</strong><span>At which published output levels is industrial income elasticity zero or negative?</span></a><a class="demo-link" href="demos.html#latin-america-regions" data-skill="genesis-audit-region-keys"><strong>Map Latin American country codes</strong><span>Does the legacy Latin America label identify a single numeric GCAM region?</span></a><a class="demo-link" href="demos.html#china-cooling-balance" data-skill="genesis-check-share-balance"><strong>Check China&#x27;s coal cooling shares</strong><span>Do the published cooling shares add to one in both 2010 and 2020?</span></a><a class="demo-link" href="demos.html#world-bioenergy-columns" data-skill="genesis-document-model-columns"><strong>Compare regional bioenergy settings</strong><span>Where does the alternative column differ from the preference GCAM uses?</span></a><a class="demo-link" href="demos.html#world-geothermal-grades" data-skill="genesis-compare-resource-grades"><strong>Compare geothermal heat across regions</strong><span>How do the regions compare for the same hydrothermal resource grade?</span></a><a class="demo-link" href="demos.html#kenya-soil" data-skill="trace-soil-carbon"><strong>Soil carbon recovery in Kenya</strong><span>Which recovery time does GCAM assign to Kenya&#x27;s model region?</span></a><a class="demo-link" href="demos.html#japan-geothermal" data-skill="read-geothermal-grades"><strong>Japan&#x27;s geothermal supply curve</strong><span>How much heat input does the model assign to Japan&#x27;s second hydrothermal grade?</span></a><a class="demo-link" href="demos.html#germany-cooling" data-skill="trace-plant-cooling"><strong>Power plant cooling in Western Europe</strong><span>Which fresh-water cooling share applies to coal in Germany&#x27;s legacy model region?</span></a><a class="demo-link" href="demos.html#brazil-bioenergy" data-skill="trace-bioenergy-support"><strong>Brazil&#x27;s bioenergy preference</strong><span>Which supply preference does the model apply in Brazil?</span></a><a class="demo-link" href="demos.html#pakistan-labor" data-skill="trace-labor-mobility"><strong>Labor mobility in Pakistan</strong><span>How does GCAM parameterize movement of labor between sectors in Pakistan?</span></a><a class="demo-link" href="demos.html#desalination-inputs" data-skill="separate-desalination-inputs"><strong>The energy cost of reverse osmosis</strong><span>Which electricity input and non-energy cost does GCAM use for reverse osmosis?</span></a><a class="demo-link" href="demos.html#fluorinated-gases" data-skill="compare-model-warming-potentials"><strong>Compare two fluorinated gases</strong><span>Which 100-year warming potentials did this release use for HFC134a and CF4?</span></a><a class="demo-link" href="demos.html#offshore-wind" data-skill="separate-offshore-wind-classes"><strong>Two offshore wind assumptions</strong><span>What does GCAM assume for wind class c7 and, separately, for deep-water capital cost?</span></a><a class="demo-link" href="demos.html#global-climate-archive" data-skill="environmental-study-brief"><strong>Find Canadian climate simulations</strong><span>Inspect historical CanESM5 temperature dataset versions and ensemble members in Oak Ridge&#x27;s federation index.</span></a><a class="demo-link" href="demos.html#bibliography" data-skill="genesis-build-bibliography"><strong>Prepare a perovskite bibliography</strong><span>Download a DOE PAGES citation worksheet. See which author lists were shortened before you cite a paper.</span></a><a class="demo-link" href="demos.html#weather-points-budget" data-skill="package-multiple-weather-points"><strong>See where a weather plan stops</strong><span>A one-request budget packages Oak Ridge and leaves Asheville explicitly unread, with no invented rows.</span></a><a class="demo-link" href="demos.html#daymet-calendar" data-skill="genesis-package-weather-data"><strong>Inspect the missing Daymet date</strong><span>Download daily maximum temperatures near Oak Ridge and the Croissant file describing their dates, units and checksum.</span></a><a class="demo-link" href="demos.html#load-interval-check" data-skill="genesis-check-prediction-bands"><strong>Check a load prediction band</strong><span>Fit the band on earlier BPA errors, then count the later readings it covers.</span></a><a class="demo-link" href="demos.html#load-baseline" data-skill="genesis-score-load-errors"><strong>Score a five-minute load prediction</strong><span>Use the last BPA load reading to predict the next one. Inspect each error and the two readings behind it.</span></a><a class="demo-link" href="demos.html#soil-metadata" data-skill="genesis-audit-sample-fields"><strong>Check soil sample metadata</strong><span>Inspect dates, coordinate pairs and depths for NMDC records whose place contains Washington.</span></a><a class="demo-link" href="demos.html#microbiome" data-skill="microbiome-data-finder"><strong>Find a microbiome study</strong><span>Follow an NMDC shale study to five biosamples, with collection dates, environments and access recipes.</span></a><a class="demo-link" href="demos.html#rulemaking" data-skill="doe-rulemaking-brief"><strong>Read a DOE rulemaking brief</strong><span>Follow a Federal Register record to its action, docket IDs and dates, and see what the search excludes.</span></a><a class="demo-link" href="demos.html#dataset-card" data-skill="genesis-draft-dataset-card"><strong>Start a geothermal dataset card</strong><span>Two DOE Data Explorer records, their evidence, and the fields a dataset owner still needs to supply.</span></a><a class="demo-link" href="demos.html#outage-history" data-skill="grid-status-brief"><strong>Find historical outage data</strong><span>Locate the EAGLE-I release covering 2021, its documentation and the customer counts needed for rates.</span></a><a class="demo-link" href="demos.html#eia" data-skill="grid-status-brief"><strong>Read CAISO demand from EIA-930</strong><span>Three measured hourly demand values for California&#x27;s grid operator, kept apart from the forecast.</span></a><a class="demo-link" href="demos.html#earth" data-skill="environmental-study-brief"><strong>Pair datasets with modelled weather</strong><span>Find permafrost datasets and five days of Daymet weather at Oak Ridge, without claiming they match.</span></a><a class="demo-link" href="demos.html#materials" data-skill="materials-structure-and-code"><strong>Inspect a computed material</strong><span>A gallium nitride structure and a separate chemistry basis-set example, with their sources.</span></a><a class="demo-link" href="demos.html#atb-export-budget" data-skill="export-atb-selection"><strong>Inspect an incomplete ATB export</strong><span>See why a ten-row budget cannot cover a 56-row selection, and retain evidence for the rows read.</span></a><a class="demo-link" href="demos.html#research-relationships" data-skill="trace-research-relationships"><strong>Follow a publisher relationship</strong><span>Trace an EAGLE-I DOI assertion to two source-scoped catalog candidates without choosing one.</span></a><a class="demo-link" href="demos.html#atb-assumptions" data-skill="atb-assumptions"><strong>Compare qualified ATB assumptions</strong><span>Read the same offshore-wind case in ATB 2024 and 2025, retaining row evidence and separate currency bases.</span></a><a class="demo-link" href="demos.html#facility-status" data-skill="read-facility-status"><strong>Check NERSC system status</strong><span>Which NERSC systems are active, the next planned outage, and which facilities are not covered.</span></a><a class="demo-link" href="demos.html#partial" data-skill="doe-literature-review"><strong>See an answer with a source down</strong><span>The literature search replayed with DOE PAGES unavailable, and how the answer reports the gap.</span></a><a class="demo-link" href="demos.html#blocked" data-skill="energy-project-site-screen"><strong>Ask for data DOE-MCP cannot serve</strong><span>Ask for a site&#x27;s solar resource and get the registry&#x27;s named reason instead of an empty answer.</span></a></div></div>
 </section>
 
 <section id="start">
@@ -434,7 +355,7 @@ reachable keyless.</p>
 <details class="sect">
   <summary><h2>Servers</h2></summary>
   <div class="sect-body">
-  <p class="lede">Each server covers one data domain with a small set of tools. 11 ship today; 3 more are planned, and each planned one lists the sources it would serve and what blocks them.</p>
+  <p class="lede">Choose a server for your data domain. Planned servers list the sources they would serve and what blocks them.</p>
   <h3 id="servers-arch">Architecture</h3>
   
 <div class="arch-flow">
@@ -771,7 +692,7 @@ reachable keyless.</p>
 <details class="sect">
   <summary><h2>Response format</h2></summary>
   <div class="sect-body">
-  <p class="lede">Every tool returns a consistent JSON response containing query results, data citations, vintage timestamps, and coverage indicators. Below is an annotated real response:</p>
+  <p class="lede">Results include data, source citations, retrieval dates and coverage limits. This example shows each field.</p>
   <p class='note'><b><code>research.search_literature</code></b> — Find DOE-funded work on perovskite solar cells, across both collections at once. A real response, captured at build time by replaying recorded publisher bytes; the replay's timestamps are pinned to the registry revision date and the request id is fixed, so the page rebuilds identically.</p><pre>{
   &quot;data&quot;: {
     &quot;records&quot;: [
@@ -1852,7 +1773,7 @@ reachable keyless.</p>
 <details class="sect">
   <summary><h2>Data registry</h2></summary>
   <div class="sect-body">
-  <p class="lede">The CC0 registry indexes 89 data systems across 54 national laboratories and offices. You can browse by publishing organization to see which facilities steward each system, or search the complete catalog of 30 active sources and planned integrations with notes on automation status and access protocols.</p>
+  <p class="lede">Search active sources and planned integrations, including access requirements and reasons a source cannot be queried.</p>
   <h3 id="registry-orgs">By organization</h3>
   <details open><summary>National laboratories <span class="count">17, 17 carrying data</span></summary><div class="grid">
 <div class="card">
@@ -2132,21 +2053,24 @@ reachable keyless.</p>
 
 <section id="governance">
 <details class="sect">
-  <summary><h2>Licensing and governance</h2></summary>
+  <summary><h2>About and licensing</h2></summary>
   <div class="sect-body">
-  <p class="lede">Code Apache-2.0. <b>The source registry is CC0</b> — the
-  inventory of what exists, who stewards it, what its terms say, and what it
-  does not cover is more useful unencumbered than as anything this project
-  owns. Documentation CC-BY-4.0. Recorded publisher responses keep their
-  publishers' terms, itemised in <code>THIRD_PARTY_DATA.yml</code>, with
-  contact details redacted before anything reaches disk.</p>
-  <p class="lede">In the repository: <code>CONTRIBUTING.md</code>,
-  <code>CODE_OF_CONDUCT.md</code>, <code>SECURITY.md</code>,
-  <code>CITATION.cff</code>, <code>NOTICE</code>, <code>AGENTS.md</code>, and
-  <code>design/architecture.md</code> — the system in Part 1 and the
-  decisions in Part 2, each keeping the options it rejected, because six
-  months from now the useful question is not what was chosen but what was
-  given up and whether the reason still holds.</p>
+  <div id="overview-about">
+  <p>DOE-MCP provides read-only MCP servers for public DOE and national-laboratory data. It works with <b>Claude Code</b> · <b>Claude Desktop</b> · <b>VS Code</b> · <b>Cursor</b>.</p>
+  <div class="funnel"><a class="step" href="#registry-sources"><b>30</b><span>live systems</span></a><a class="step" href="#servers-list"><b>11</b><span>domain servers</span></a><a class="step" href="reference.html"><b>80</b><span>read-only tools</span></a><a class="step" href="#skills"><b>37</b><span>skills</span></a></div><p class="inventory">Published by 17 national laboratories, 19 program offices and 4 power marketing administrations.</p>
+  <details><summary id="project-parts">Servers, tools, skills and applications</summary>
+  <p>A server hosts tools for a data domain. A tool performs one read. A skill describes a workflow and includes recorded checks. An application exports a local bundle; a demo shows recorded results.</p>
+  </details>
+  <details><summary>Genesis Skills compatibility</summary>
+  <p>The skills use the Agent Skills format. Examples run DOE-MCP tools; no upstream skills or lab services run on this site. <a href="guide.html#genesis-and-no-cost-demos">Integration details</a>.</p>
+  </details>
+  <details><summary id="overview-queries">Example tool queries</summary><table tabindex='0'><thead><tr><th>Question</th><th>Tool</th><th>Server</th></tr></thead><tbody><tr><td>What DOE-funded work exists on perovskite tandem cells?</td><td><code class='tool'>research.search_literature</code></td><td class='mono'>doe-research</td></tr><tr><td>Where is the dataset behind this paper, and what is its DOI?</td><td><code class='tool'>research.search_datasets</code></td><td class='mono'>doe-research</td></tr><tr><td>Has a national laboratory released Python code for lattice QCD?</td><td><code class='tool'>research.search_software</code></td><td class='mono'>doe-research</td></tr><tr><td>Can I actually read the full text of this report?</td><td><code class='tool'>research.get_record</code></td><td class='mono'>doe-research</td></tr><tr><td>What does Oak Ridge publish?</td><td><code class='tool'>registry.lab_crosswalk</code></td><td class='mono'>doe-research</td></tr><tr><td>I have an old NREL URL that 404s. What happened?</td><td><code class='tool'>registry.resolve_org</code></td><td class='mono'>doe-research</td></tr><tr><td>Which DOE catalogs hold geothermal datasets?</td><td><code class='tool'>discovery.search_all_catalogs</code></td><td class='mono'>doe-research</td></tr><tr><td>What data does DOE itself call durable?</td><td><code class='tool'>discovery.list_pure_resources</code></td><td class='mono'>doe-research</td></tr><tr><td>Does DOE-MCP cover geothermal, and if not, why not?</td><td><code class='tool'>registry.search_sources</code></td><td class='mono'>doe-research<br><span class='faint'>research:all profile</span></td></tr><tr><td>Is Perlmutter up, and when is NERSC&#x27;s next maintenance?</td><td><code class='tool'>compute.facility_status</code></td><td class='mono'>doe-research<br><span class='faint'>research:all profile</span></td></tr><tr><td>What has DOE proposed on appliance standards this year?</td><td><code class='tool'>docs.search_rulemakings</code></td><td class='mono'>doe-research</td></tr><tr><td>How much electricity did CAISO demand last night?</td><td><code class='tool'>energy.grid_status</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>What does this car actually get?</td><td><code class='tool'>fuel.find_vehicle</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>Which wind turbines and solar farms are in this county?</td><td><code class='tool'>facility.find_wind_turbines</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>What is BPA&#x27;s wind output right now?</td><td><code class='tool'>grid.get_bpa_operations</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>Which EAGLE-I release holds county outage history for 2021?</td><td><code class='tool'>grid.find_outage_history</code></td><td class='mono'>doe-energy-data</td></tr><tr><td>What was the weather at these coordinates every day last summer?</td><td><code class='tool'>earth.get_daymet_point</code></td><td class='mono'>doe-earth</td></tr><tr><td>What data came out of the NGEE Arctic campaign?</td><td><code class='tool'>earth.search_datasets</code></td><td class='mono'>doe-earth</td></tr><tr><td>Which climate models ran this experiment for surface temperature?</td><td><code class='tool'>climate.search_cmip</code></td><td class='mono'>doe-earth</td></tr><tr><td>Where are the air-quality sensors near this city?</td><td><code class='tool'>sensors.find_nodes</code></td><td class='mono'>doe-earth</td></tr><tr><td>Which computed structures contain gallium and nitrogen?</td><td><code class='tool'>materials.search_structures</code></td><td class='mono'>doe-materials</td></tr><tr><td>Which basis sets cover uranium, and what do they look like in NWChem?</td><td><code class='tool'>chemistry.search_basis_sets</code></td><td class='mono'>doe-materials</td></tr><tr><td>Is there soil microbiome data from Washington State?</td><td><code class='tool'>bio.search_biosamples</code></td><td class='mono'>doe-bio</td></tr></tbody></table></details>
+  <p id="applications"><a href="applications.html">Application bundles</a> · <a href="apps.html">CLI options and limits</a></p>
+  </div>
+  <p class="lede">Code: Apache-2.0. Registry: CC0. Documentation: CC-BY-4.0.
+  Recorded responses retain the publisher terms listed in <code>THIRD_PARTY_DATA.yml</code>.</p>
+  <p class="lede">Repository policies cover contributions, conduct and security.
+  <code>design/architecture.md</code> records the architecture and design decisions.</p>
   </div>
 </details>
 </section>
@@ -2158,7 +2082,6 @@ reachable keyless.</p>
   2026-11-21 · 89 sources ·
   54 organizations · 23 adapters ·
   43/60 capabilities served.</p>
-  <p><a href="backlog.html">Project backlog</a> · <a href="guide.html">Local guide</a> · <a href="demos.html">Demos</a></p>
   <p>Cite DOE-MCP using <code>CITATION.cff</code>. Cite data using the publisher information in each response.</p>
   <p>Packaging shape borrowed with thanks from PNNL's NEPA-MCP. That project
   does not endorse this one.</p>
@@ -2174,18 +2097,17 @@ reachable keyless.</p>
     var terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     var count = 0;
     cards.forEach(function(card){
-      var text = card.textContent.toLowerCase();
+      var text = (card.textContent + ' ' + card.dataset.skill).toLowerCase();
       card.hidden = !terms.every(function(term){ return text.includes(term); });
       if (!card.hidden) count++;
     });
     document.querySelectorAll('.demo-grid').forEach(function(grid){
       var empty = !grid.querySelector('.demo-link:not([hidden])');
       grid.hidden = empty;
-      document.getElementById(grid.getAttribute('aria-labelledby')).hidden = empty;
     });
     document.getElementById('demo-count').textContent = count
-      ? count + ' of ' + cards.length + ' walkthroughs shown.'
-      : 'No walkthroughs match. Try weather, soil, grid or a skill name.';
+      ? count + ' of ' + cards.length + ' demos shown.'
+      : 'No demos match. Try weather, soil, grid or a skill name.';
   });
 })();
 (function(){
@@ -2245,7 +2167,7 @@ reachable keyless.</p>
       if(decode(anchor.hash.slice(1))===item.id)anchor.setAttribute('aria-current','location');
       else anchor.removeAttribute('aria-current');
     }
-    const label=item.label+(context&&context!==item.label?' · '+context:'');
+    const label=item.label;
     if(currentText.textContent!==label)currentText.textContent=label;
     shell.dataset.currentTarget=item.id;
     if(last!==item.id){
@@ -2326,7 +2248,7 @@ reachable keyless.</p>
   });
   function layout(){
     const toggleFocused=document.activeElement===toggle;
-    disclosure.open=desktop.matches||links.contains(document.activeElement);
+    disclosure.open=desktop.matches||shell.querySelector('nav').contains(document.activeElement);
     if(desktop.matches&&toggleFocused)(links.querySelector('[aria-current]')||links.querySelector('a'))?.focus({preventScroll:true});
     schedule();
   }

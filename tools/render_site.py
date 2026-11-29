@@ -33,22 +33,15 @@ STATE_LABEL = {"active": "active", "proposed": "inventory",
 # inside a section, so the menu reaches a part of a collapsed section
 # directly rather than only its top.
 NAV = [
-    ("overview", "Overview", [("overview-about", "About DOE-MCP"),
-                              ("overview-demos", "Free demos"),
-                              ("overview-queries", "Sample queries")]),
-    ("start", "Quick start", [("start-install", "Install"),
-                              ("start-check", "Check it"),
-                              ("start-connect", "Connect a client"),
-                              ("start-ask", "Ask something")]),
-    ("servers", "Servers", [("servers-arch", "Architecture"),
-                            ("servers-list", "Server list")]),
-    ("answer", "Response format", [("answer-fields", "Field by field"),
-                                   ("answer-more", "More calls")]),
-    ("registry", "Data registry", [("registry-orgs", "By organization"),
-                                   ("registry-sources", "By source")]),
-    ("neighbours", "Other servers", []),
-    ("governance", "Governance", []),
+    ("overview-demos", "Demos", []),
+    ("start-install", "Install", []),
+    ("servers-list", "Servers", []),
+    ("registry-sources", "Sources", []),
+    ("answer-fields", "Response format", []),
+    ("overview-about", "About and licensing", []),
+    ("neighbours", "Other MCP servers", []),
 ]
+
 
 CLIENTS = ["Claude Code", "Claude Desktop", "VS Code", "Cursor"]
 
@@ -60,7 +53,7 @@ def e(text) -> str:
 def _style() -> str:
     # 2026-11-28: replace the earlier brand-derived palette and serif display
     # type with neutral surfaces, blue links and system sans-serif type.
-    # Keep the independent-project notice above the masthead (decision 0016).
+    # Keep the independent-project notice beside the introduction.
     return """
 [hidden]{display:none!important}
 .skip-link{position:absolute;left:1rem;top:-8rem;z-index:100;background:var(--paper);color:var(--ink);padding:12px}
@@ -103,46 +96,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--sans
      -webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--measure);margin:0 auto;padding:0 var(--pad)}
 
-/* sticky utility bar: the disclaimer is not a footnote */
-.util{background:var(--navy);color:#fff;font-size:.82rem}
-.util-inner{max-width:var(--measure);margin:0 auto;padding:.45rem var(--pad);
-  display:flex;gap:1rem;align-items:center;justify-content:space-between}
-.util a{color:#ccdbff;text-decoration:none;white-space:nowrap}
-.util a:hover{text-decoration:underline}
-.util .short{display:none}
-nav.toc{position:sticky;top:0;z-index:10;background:var(--card);
-  border-bottom:1px solid var(--line)}
-.toc-inner{max-width:var(--measure);margin:0 auto;padding:.55rem var(--pad);
-  display:flex;align-items:center;gap:.9rem;justify-content:space-between}
-.toc-brand{font-weight:700;font-size:.95rem;color:var(--ink);text-decoration:none;
-  letter-spacing:-.01em;flex-shrink:0}
-.toc-links{display:flex;gap:.4rem;flex-wrap:wrap}
-.toc-links>a{display:flex;align-items:center;min-height:44px;padding:8px;color:var(--ink);font-size:.85rem;text-decoration:none}
-.toc-links::-webkit-scrollbar{display:none}
-.toc-item{position:relative}
-.toc-item>a{display:block;color:var(--muted);text-decoration:none;
-  font-size:.83rem;white-space:nowrap;padding:.35rem .5rem;border-radius:4px}
-.toc-item>a:hover,.toc-item:focus-within>a{color:var(--accent);
-  background:var(--accent-soft)}
-/* Sub-tabs: the headings inside a section, so the menu reaches a part of a
-   collapsed section rather than only its top. Shown on hover AND on
-   focus-within, so the keyboard reaches them too. */
-.toc-sub{display:none;position:absolute;top:100%;left:0;z-index:20;
-  background:var(--card);border:1px solid var(--line);border-radius:6px;
-  padding:.3rem;min-width:11rem;box-shadow:0 6px 18px rgba(0,31,102,.08)}
-.toc-item:hover .toc-sub,.toc-item:focus-within .toc-sub{display:block}
-.toc-sub a{display:block;padding:.3rem .5rem;font-size:.8rem;
-  color:var(--muted);text-decoration:none;border-radius:4px;
-  white-space:nowrap}
-.toc-sub a:hover,.toc-sub a:focus{color:var(--accent);
-  background:var(--accent-soft)}
 
 header{padding:3rem 0 2.25rem;border-bottom:1px solid var(--line);
   background:var(--paper)}
 h1{font-family:var(--display);font-weight:600;font-size:2.3rem;
    margin:0 0 .6rem;letter-spacing:-.01em;line-height:1.2}
 .tagline{font-size:1.08rem;color:var(--muted);margin:0 0 .5rem;max-width:44rem}
-.free{font-size:.92rem;color:var(--ink);margin:0 0 1.2rem;max-width:44rem}
 .funnel{display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch;
   margin:0 0 .6rem}
 .funnel .step{display:block;color:inherit;text-decoration:none;
@@ -154,7 +113,6 @@ h1{font-family:var(--display);font-weight:600;font-size:2.3rem;
   font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--accent)}
 .funnel .step span{color:var(--faint);font-size:.76rem;display:block;
   margin-top:.1rem}
-.inventory{font-size:.85rem;color:var(--muted);margin:0 0 1.1rem}
 
 /* Collapsible groups. The page is a reference and most readers want one
    part of it, so the long card grids and the 83-row registry table are
@@ -287,14 +245,10 @@ table:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:44rem){
   .annot{grid-template-columns:1fr}
   .annot dt{margin-top:.5rem}
-  .util .long{display:none}
-  .util .short{display:inline}
   h1{font-size:1.8rem}
   /* A wide table scrolls inside its own box rather than widening the
      page; the question and tool columns do not fit 375px side by side. */
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  /* Hover submenus cannot open from a sideways-scrolling strip on touch. */
-  .toc-sub{display:none!important}
   .funnel{display:grid;grid-template-columns:1fr 1fr}
 
   /* Inline links in the header get a 24px-plus touch target. */
@@ -432,10 +386,10 @@ reachable keyless.</p>
 
 
 if __package__:
-    from .atlas_style import ATLAS_CSS, FIELD_CASES
+    from .atlas_style import ATLAS_CSS
     from .location_nav import CSS as LOCATION_CSS, SCRIPT as LOCATION_SCRIPT, navigation
 else:
-    from atlas_style import ATLAS_CSS, FIELD_CASES
+    from atlas_style import ATLAS_CSS
     from location_nav import CSS as LOCATION_CSS, SCRIPT as LOCATION_SCRIPT, navigation
 
 from doe_mcp.gcam_examples import EXAMPLES  # noqa: E402
@@ -477,19 +431,15 @@ A test holds the case list to workflows.CASES, so a new walkthrough
 without a card fails the build."""
 
 
-def _demo_cards(*, genesis: bool) -> str:
+def _demo_cards() -> str:
     from doe_mcp.workflows import CASE_SKILLS
     out = []
-    for case, title, blurb, kind in DEMO_CARDS:
-        skill = CASE_SKILLS.get(case)
-        if bool(skill and skill.startswith("genesis-")) != genesis:
-            continue
-        label = f"Skill: {skill}" if skill else "Tool: compute.facility_status"
-        field = f' data-field="{e(FIELD_CASES[case])}"' if case in FIELD_CASES else ""
-        out.append(f'<a class="demo-link" href="demos.html#{e(case)}"{field}><strong>{e(title)}</strong>'
-                   f'<span>{e(blurb)}</span><small>{e(label)} · {e(kind)}</small></a>')
-    group = "genesis-mission" if genesis else "other-workflows"
-    return f'<section class="demo-grid" aria-labelledby="{group}">' + "".join(out) + "</section>"
+    priority = {name: i for i, name in enumerate(("weather-points", "find-data", "evidence", "grid", "atb-export", "site"))}
+    for case, title, blurb, _kind in sorted(DEMO_CARDS, key=lambda row: priority.get(row[0], len(priority))):
+        skill = CASE_SKILLS.get(case, "")
+        out.append(f'<a class="demo-link" href="demos.html#{e(case)}" data-skill="{e(skill)}"><strong>{e(title)}</strong>'
+                   f'<span>{e(blurb)}</span></a>')
+    return '<div class="demo-grid">' + "".join(out) + "</div>"
 
 
 def _arch_diagram(data: dict) -> str:
@@ -747,18 +697,17 @@ def _script() -> str:
     var terms = input.value.toLowerCase().split(/\\s+/).filter(Boolean);
     var count = 0;
     cards.forEach(function(card){
-      var text = card.textContent.toLowerCase();
+      var text = (card.textContent + ' ' + card.dataset.skill).toLowerCase();
       card.hidden = !terms.every(function(term){ return text.includes(term); });
       if (!card.hidden) count++;
     });
     document.querySelectorAll('.demo-grid').forEach(function(grid){
       var empty = !grid.querySelector('.demo-link:not([hidden])');
       grid.hidden = empty;
-      document.getElementById(grid.getAttribute('aria-labelledby')).hidden = empty;
     });
     document.getElementById('demo-count').textContent = count
-      ? count + ' of ' + cards.length + ' walkthroughs shown.'
-      : 'No walkthroughs match. Try weather, soil, grid or a skill name.';
+      ? count + ' of ' + cards.length + ' demos shown.'
+      : 'No demos match. Try weather, soil, grid or a skill name.';
   });
 })();
 (function(){
@@ -787,7 +736,7 @@ def render(data: dict) -> str:
     for target, label, children in NAV:
         entries.append((target, label, 0))
         entries.extend((child, text, 1) for child, text in children)
-    location_nav = navigation(entries, context="Page sections", topbar="nav.toc")
+    location_nav = navigation(entries, context="DOE-MCP", home=True)
     works = " · ".join(f"<b>{e(x)}</b>" for x in CLIENTS)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -805,63 +754,24 @@ def render(data: dict) -> str:
 <body data-location-layout>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<div class="util" id="top"><div class="util-inner">
-  <p style="margin:0">
-    <span class="long">Independent project; not affiliated with the US Department of Energy.</span>
-    <span class="short">Not affiliated with the US DOE</span></p>
-  <a href="https://github.com/pranava0x0/DOE-MCP">View source ↗</a>
-</div></div>
-
-<nav class="toc" aria-label="Site"><div class="toc-inner">
-  <a class="toc-brand" href="#top">DOE-MCP</a>
-  <div class="toc-links"><a href="demos.html">Demos</a><a href="applications.html">Applications</a></div>
-</div></nav>
 {location_nav}
-
-<header><div class="wrap">
-  <div class="atlas-top">
-  <h1>Public DOE data for AI clients.</h1>
-  <p class="tagline">Connect your AI client to read-only tools for DOE and national-laboratory data. Each result names its sources, retrieval dates and coverage limits.</p>
-  <p class="free">Free and open source (Apache-2.0). Most tools need no account or API key. Demos replay captured responses; live tools follow each source’s access requirements.</p>
-  <div class="atlas-actions"><a class="primary" href="demos.html">Demos</a><a href="applications.html">Applications</a><a href="#genesis-mission">Genesis skills</a><a href="#start-install">Install</a><a href="#registry-sources">Source coverage</a><a href="guide.html">Local guide</a><a href="evaluation-example.html">Evaluation lab</a></div>
-  </div>
-  <div class="atlas-inventory">{_inventory(c)}
-  <p class="works">Works with: {works}</p></div>
+<header id="top"><div class="wrap">
+  <h1>DOE data through MCP</h1>
+  <p class="tagline">Read public DOE and national-laboratory data with sources and coverage limits.</p>
+  <p class="independent">Independent project. Not affiliated with the US DOE.</p>
 </div></header>
 
 <main class="wrap" id="main-content" tabindex="-1">
 
 <section id="overview">
-<details class="sect" open>
-  <summary><h2>Overview</h2></summary>
-  <div class="sect-body">
-  <p id="overview-about">DOE-MCP connects AI clients to public DOE and national-laboratory data through read-only tools. Results include sources, retrieval dates and coverage limits.</p>
-  <h3 id="project-parts">Servers, tools, skills and applications</h3>
-  <p>A <b>server</b> is a local MCP process for a data domain. A <b>tool</b> is one read-only operation on that server. A <b>skill</b> describes a reusable workflow and includes recorded bench tasks. An <b>application</b> combines tools into a runnable workflow with a local output bundle. A <b>demo</b> is a recorded example of a workflow.</p>
-  <p><a href="#servers-list">Choose a server</a> · <a href="reference.html">Find a tool</a> · <a href="#genesis-mission">Explore skills</a> · <a href="guide.html">Run locally</a></p>
-  <h3 id="overview-demos">Demos</h3>
-  <p>All {len(DEMO_CARDS)} walkthroughs use recorded data: no account, API key or paid model.</p>
+  <h2 id="overview-demos">Demos</h2>
+  <p class="demo-note">Recorded examples. No account or API key needed.</p>
   <div class="demo-search" id="demo-search" hidden>
-    <label for="demo-query">Find a walkthrough</label>
-    <input type="search" id="demo-query" placeholder="Try weather, soil, grid or a skill name" aria-describedby="demo-count">
-    <p id="demo-count" role="status" aria-live="polite">{len(DEMO_CARDS)} walkthroughs shown.</p>
+    <label for="demo-query">Find a demo</label>
+    <input type="search" id="demo-query" placeholder="Weather, grid, research…" aria-describedby="demo-count">
+    <p id="demo-count" role="status" aria-live="polite">{len(DEMO_CARDS)} demos shown.</p>
   </div>
-  <h4 id="genesis-mission">Genesis Mission skills</h4>
-  <p>Follow a Genesis method with DOE-MCP data. Each card opens a recorded example with its evidence.</p>
-  {_demo_cards(genesis=True)}
-  <h4 id="other-workflows">Other DOE workflows</h4>
-  {_demo_cards(genesis=False)}
-  <details><summary>Genesis Skills compatibility</summary>
-  <p>DOE-MCP's skills use the same Agent Skills format as <a href="https://github.com/AI-ModCon/genesis-skills">Genesis Agent Skills</a>. The demos use DOE-MCP's own tools; no upstream skills or lab services run here. <a href="guide.html#genesis-and-no-cost-demos">Integration and cost details</a>.</p>
-  </details>
-  <h3 id="applications">Applications</h3>
-  <p>Compare released GCAM inputs with row receipts, explore explicit research-artifact links, run a grid forecast benchmark, compare forecast models on common targets, build single-point or multi-point weather packages, or track DOE Federal Register notices locally. The forecast panel offers a labelled synthetic simulation and CSV import; each application exports input provenance and checksums. Regulations.gov docket metadata remains a gated integration.</p>
-  <p><a href="applications.html">Explore applications and download example bundles</a> · <a href="apps.html">CLI options and limits</a></p>
-  <h3 id="overview-queries">Questions it answers</h3>
-  <p class="lede">Each question below is answered by one tool on one server:</p>
-  {_questions(data)}
-  </div>
-</details>
+  <div id="genesis-mission"><span id="other-workflows"></span>{_demo_cards()}</div>
 </section>
 
 <section id="start">
@@ -878,7 +788,7 @@ def render(data: dict) -> str:
 <details class="sect">
   <summary><h2>Servers</h2></summary>
   <div class="sect-body">
-  <p class="lede">Each server covers one data domain with a small set of tools. {c['servers_shipping']} ship today; {c['servers_planned']} more are planned, and each planned one lists the sources it would serve and what blocks them.</p>
+  <p class="lede">Choose a server for your data domain. Planned servers list the sources they would serve and what blocks them.</p>
   <h3 id="servers-arch">Architecture</h3>
   {_arch_diagram(data)}
   <h3 id="servers-list">Server list</h3>
@@ -891,7 +801,7 @@ def render(data: dict) -> str:
 <details class="sect">
   <summary><h2>Response format</h2></summary>
   <div class="sect-body">
-  <p class="lede">Every tool returns a consistent JSON response containing query results, data citations, vintage timestamps, and coverage indicators. Below is an annotated real response:</p>
+  <p class="lede">Results include data, source citations, retrieval dates and coverage limits. This example shows each field.</p>
   {_provenance(data)}
   </div>
 </details>
@@ -901,7 +811,7 @@ def render(data: dict) -> str:
 <details class="sect">
   <summary><h2>Data registry</h2></summary>
   <div class="sect-body">
-  <p class="lede">The CC0 registry indexes {c['sources']} data systems across {c['organizations']} national laboratories and offices. You can browse by publishing organization to see which facilities steward each system, or search the complete catalog of {c['active']} active sources and planned integrations with notes on automation status and access protocols.</p>
+  <p class="lede">Search active sources and planned integrations, including access requirements and reasons a source cannot be queried.</p>
   <h3 id="registry-orgs">By organization</h3>
   {_crosswalk(data)}
   <h3 id="registry-sources">By source</h3>
@@ -929,21 +839,24 @@ def render(data: dict) -> str:
 
 <section id="governance">
 <details class="sect">
-  <summary><h2>Licensing and governance</h2></summary>
+  <summary><h2>About and licensing</h2></summary>
   <div class="sect-body">
-  <p class="lede">Code Apache-2.0. <b>The source registry is CC0</b> — the
-  inventory of what exists, who stewards it, what its terms say, and what it
-  does not cover is more useful unencumbered than as anything this project
-  owns. Documentation CC-BY-4.0. Recorded publisher responses keep their
-  publishers' terms, itemised in <code>THIRD_PARTY_DATA.yml</code>, with
-  contact details redacted before anything reaches disk.</p>
-  <p class="lede">In the repository: <code>CONTRIBUTING.md</code>,
-  <code>CODE_OF_CONDUCT.md</code>, <code>SECURITY.md</code>,
-  <code>CITATION.cff</code>, <code>NOTICE</code>, <code>AGENTS.md</code>, and
-  <code>design/architecture.md</code> — the system in Part 1 and the
-  decisions in Part 2, each keeping the options it rejected, because six
-  months from now the useful question is not what was chosen but what was
-  given up and whether the reason still holds.</p>
+  <div id="overview-about">
+  <p>DOE-MCP provides read-only MCP servers for public DOE and national-laboratory data. It works with {works}.</p>
+  {_inventory(c)}
+  <details><summary id="project-parts">Servers, tools, skills and applications</summary>
+  <p>A server hosts tools for a data domain. A tool performs one read. A skill describes a workflow and includes recorded checks. An application exports a local bundle; a demo shows recorded results.</p>
+  </details>
+  <details><summary>Genesis Skills compatibility</summary>
+  <p>The skills use the Agent Skills format. Examples run DOE-MCP tools; no upstream skills or lab services run on this site. <a href="guide.html#genesis-and-no-cost-demos">Integration details</a>.</p>
+  </details>
+  <details><summary id="overview-queries">Example tool queries</summary>{_questions(data)}</details>
+  <p id="applications"><a href="applications.html">Application bundles</a> · <a href="apps.html">CLI options and limits</a></p>
+  </div>
+  <p class="lede">Code: Apache-2.0. Registry: CC0. Documentation: CC-BY-4.0.
+  Recorded responses retain the publisher terms listed in <code>THIRD_PARTY_DATA.yml</code>.</p>
+  <p class="lede">Repository policies cover contributions, conduct and security.
+  <code>design/architecture.md</code> records the architecture and design decisions.</p>
   </div>
 </details>
 </section>
@@ -955,7 +868,6 @@ def render(data: dict) -> str:
   {e(data['registry_revision'])} · {c['sources']} sources ·
   {c['organizations']} organizations · {c['adapters']} adapters ·
   {c['capabilities_served']}/{c['capabilities']} capabilities served.</p>
-  <p><a href="backlog.html">Project backlog</a> · <a href="guide.html">Local guide</a> · <a href="demos.html">Demos</a></p>
   <p>Cite DOE-MCP using <code>CITATION.cff</code>. Cite data using the publisher information in each response.</p>
   <p>Packaging shape borrowed with thanks from PNNL's NEPA-MCP. That project
   does not endorse this one.</p>
