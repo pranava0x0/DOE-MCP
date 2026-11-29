@@ -172,3 +172,26 @@ The generated-page renderer now adds them for the weather-point files.
 The final journey run downloads the point plan, manifest and both file
 pairs at phone, tablet and desktop widths, compares their bytes and checks
 the CSV hashes against Croissant metadata. All 54 journeys pass.
+
+
+## Release review, 2026-11-28
+
+### UAT-011: Browser sandbox and executable consistency
+
+Resolved in PR #32, closing GitHub issue #10. Browser UAT omitted the
+Chromium sandbox option. The new contrast stage also ignored the documented
+executable override. All browser checks now share one sandboxed launch,
+verify the actual command line lacks `--no-sandbox`, and record the version
+and override. Launch failure never falls back to a disabled sandbox.
+A complete accessibility run uses the explicit executable with the managed
+browser cache absent. Other targets are refused unless the caller selects
+the owned Pages site through the explicit live-site flag.
+
+### Review corrections
+
+Weather plans now reject huge coordinate integers as invalid input and
+treat positive and negative zero as the same rounded coordinate. Both
+cases are refused before a read. Contrast review now rejects SVG labels
+covered by another shape; the covering sibling cannot count as exposed text.
+Regression checks exercise these cases. The deferred CI branch's envelope
+type check and installed-wheel workflow checks are included in PR #32.

@@ -1,16 +1,15 @@
-const {chromium}=require('playwright');
+const {siteBase, siteRelative, launchBrowser}=require('./uat_browser.cjs');
 const fs=require('fs');
 const path=require('path');
-const base=process.env.UAT_URL||'http://localhost:4192';
+const base=siteBase();
 const output=path.resolve(process.env.UAT_OUTPUT_DIR||'uat-screenshots');
 const date=new Date().toISOString().slice(0,10);
 fs.mkdirSync(output,{recursive:true});
 (async()=>{
-const launch={headless:true};
-if(process.env.UAT_BROWSER_EXECUTABLE_PATH)launch.executablePath=process.env.UAT_BROWSER_EXECUTABLE_PATH;
-const browser=await chromium.launch(launch);
+const {browser, launchEvidence}=await launchBrowser();
 const page=await browser.newPage(); const errors=[];page.on('pageerror',e=>errors.push(e.message));
-const report={viewports:[],errors};
+const report={viewports:[],errors,browserLaunch:launchEvidence};
+await page.route('**/*', route => siteRelative(route.request().url(),base) === null ? route.abort() : route.continue());
 for(const [width,height] of [[768,1024],[375,812],[1280,800]]){
  await page.setViewportSize({width,height});await page.goto(base+'/demos.html#microbiome');
  const cases=await page.locator('#workflow option').evaluateAll(es=>es.map(e=>e.value));

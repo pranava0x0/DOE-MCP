@@ -33,12 +33,15 @@ jobs:
       - run: uv venv
       - run: echo "$GITHUB_WORKSPACE/.venv/bin" >> $GITHUB_PATH && echo "VIRTUAL_ENV=$GITHUB_WORKSPACE/.venv" >> $GITHUB_ENV
       - name: Install
-        run: uv pip install -e ".[all]" pytest==9.1.1 pytest-asyncio==1.4.0 ruff==0.13.0 markdown-it-py==4.0.0
+        run: uv pip install -e ".[all]" pytest==9.1.1 pytest-asyncio==1.4.0 ruff==0.13.0 mypy==2.3.1 markdown-it-py==4.0.0
 
       - name: Lint
         # The rule set is in pyproject.toml: bug-finding rules only. Style
         # is not enforced here; the writing checker covers prose.
         run: ruff check .
+
+      - name: Check envelope and page types
+        run: mypy
 
       - name: Check authored writing
         run: python tools/slopcheck.py --include-agent-docs .
@@ -58,6 +61,11 @@ jobs:
         run: |
           uv build --wheel --out-dir /tmp/doe-preflight-wheel
           python tools/check_preflight_wheel.py /tmp/doe-preflight-wheel/*.whl
+          uv venv /tmp/doe-installed
+          for wheel_file in /tmp/doe-preflight-wheel/*.whl; do
+            uv pip install --python /tmp/doe-installed/bin/python "${wheel_file}[energy-tech]"
+          done
+          /tmp/doe-installed/bin/python tools/check_installed.py
 
       - name: Compare published demo downloads with recorded CLI exports
         run: python tools/check_demo_exports.py
@@ -107,6 +115,7 @@ jobs:
             if curl --silent --fail "$UAT_URL/index.html" > /dev/null; then break; fi
             sleep 0.1
           done
+          npm run test:browser
           status=0
           for check in uat uat:journeys uat:evaluation uat:accessibility; do
             if ! npm run "$check"; then status=1; fi

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:browser": "node --test tools/uat_browser.test.cjs",
     "uat": "node tools/demo_uat.cjs",
     "uat:journeys": "node tools/site_journey_audit.cjs",
     "uat:evaluation": "node tools/evaluation_uat.cjs",

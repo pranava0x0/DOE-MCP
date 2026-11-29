@@ -1,5 +1,11 @@
 # Development backlog
 
+**Release review, 2026-11-28.** [PR 32](https://github.com/pranava0x0/DOE-MCP/pull/32)
+contains the complete ATB exports, multi-point weather packages, checked
+skills and demos, neutral site styling, contrast review, browser sandbox
+fix and recovered CI gates. Earlier local-status notes below are dated
+history. Human evaluation-review imports remain planned work.
+
 **Multi-point weather follow-up, 2026-11-28.** Point plans, separate file
 packages, request-budget stops, a capability skill and recorded demos are
 implemented locally. Imports of human evaluation reviews are next.
