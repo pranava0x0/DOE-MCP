@@ -322,10 +322,9 @@ STYLE='''
 :root{color-scheme:light;font-family:system-ui,sans-serif;color:#202630;background:#fff}
 *{box-sizing:border-box}body{margin:0}main,header,footer{max-width:1120px;margin:auto;padding:24px}
 a{color:#174ea6;text-underline-offset:3px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08}h1{margin:12px 0}h2{font-size:1.8rem}.answer{font-size:1.1rem;font-weight:600;border-bottom:1px solid #cbd2dc;padding-bottom:16px}p,li{line-height:1.6}h1,h2,h3,p,li,td{overflow-wrap:break-word}.draft{border-top:2px solid #176559;margin-top:24px}.downloads a{padding:10px 0}.scope{color:#4b5563;font-size:.95rem;margin-top:-4px}.skill{margin:0 0 8px;color:#4b5563;font-size:.9rem}
-#picker{position:sticky;top:0;background:#fff;z-index:2;padding:8px 0;border-bottom:1px solid #cbd2dc}
-#picker label{display:inline;margin-right:10px}#step-nav{display:flex;flex-wrap:wrap;gap:6px;padding:6px 3px}
-#step-nav button{white-space:nowrap;font-size:.85rem;min-height:44px;padding:8px 10px;flex-shrink:0}
-article,.step{scroll-margin-top:var(--toolbar-height,160px)}.step:focus,article:focus{outline:2px solid #176559;outline-offset:3px}
+#picker{position:static;background:#fff;z-index:2;padding:8px 0;border-bottom:1px solid #cbd2dc}
+#picker label{display:inline;margin-right:10px}
+article,.step{scroll-margin-top:var(--location-offset,70px)}.step:focus,article:focus{outline:2px solid #176559;outline-offset:3px}
 header{border-bottom:2px solid #cbd2dc}
 select,button{font:inherit;padding:12px;background:white;border:1px solid #687586;border-radius:4px;max-width:100%}
 label{display:block;font-weight:650;margin:10px 0}article{background:white;border:1px solid #cbd2dc;border-radius:12px;padding:clamp(16px,4vw,36px);margin:20px 0}
@@ -446,16 +445,16 @@ def render(reports: list[dict]) -> str:
                         +(point_map(r['steps']) if r['case']=='site' else '')
                         +''.join(step_view(step,i,r['case']) for i,step in enumerate(r['steps'],1))
                         +'<details><summary>Recording manifest and capture times</summary>'+f'<p>{esc(r["timestamp_note"])} Registry revision: {esc(r["registry_revision"])}.</p>'+captures+'</details></article>')
-    location_nav = navigation([(r['case'], r['title'], 0) for r in reports], context='Demos', topbar='#picker')
+    location_nav = navigation([(r['case'], r['title'], 0) for r in reports], context='Demos')
     options=''.join(f'<option value="{esc(r["case"])}">{esc(r["title"])}</option>' for r in reports)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOE-MCP demos</title><link rel="icon" href="data:,"><style>{STYLE}{DEMO_CSS}{LOCATION_CSS}</style></head>
-<body data-location-layout><a class="demo-skip" href="#demo-content">Skip to content</a><header><a href="index.html">DOE-MCP home</a><h1>DOE-MCP demos</h1><p>Explore recorded results for free, without an account or API key.</p></header>
-<main id="demo-content" tabindex="-1"><div id="picker" hidden><label for="workflow">Choose a walkthrough</label><select id="workflow">{options}</select><nav id="step-nav" aria-label="Jump to result"></nav></div>{location_nav}{''.join(articles)}</main><footer><p>Independent project; not affiliated with the US Department of Energy.</p><a href="guide.html">Run these workflows locally</a> · <a href="reference.html">Tool reference</a></footer>
+<body data-location-layout><a class="demo-skip" href="#demo-content">Skip to content</a>{location_nav}<header><h1>Recorded demos</h1></header>
+<main id="demo-content" tabindex="-1"><div id="picker" hidden><label for="workflow">Choose a demo</label><select id="workflow">{options}</select></div>{''.join(articles)}</main><footer><p>Independent project; not affiliated with the US Department of Energy.</p></footer>
 <script>{LOCATION_SCRIPT}</script>
 <script>
 const select=document.getElementById('workflow');
 const panels=[...document.querySelectorAll('article')];
-const nav=document.getElementById('step-nav');
+
 let selected='';
 function owner(id){{
   const target=document.getElementById(id);
@@ -464,30 +463,17 @@ function owner(id){{
 function show(id){{
   const panel=owner(id);if(!panel||selected===panel.id)return;
   selected=panel.id;select.value=selected;
-  const relocateFocus=nav.contains(document.activeElement)||panels.some(p=>p!==panel&&p.contains(document.activeElement));
+  const relocateFocus=panels.some(p=>p!==panel&&p.contains(document.activeElement));
   panels.forEach(p=>p.hidden=p!==panel);
   if(relocateFocus)panel.focus({{preventScroll:true}});
-  nav.replaceChildren();
+
   const targets=[{{el:panel,label:'Overview'}},...Array.from(panel.querySelectorAll('.worksheet'),el=>({{el,label:'Worksheet'}})),...Array.from(panel.querySelectorAll('.step[data-label]'),(el,i)=>({{el,label:(i+1)+'. '+el.dataset.label}}))];
-  for(const target of targets){{
-    const button=document.createElement('button');
-    button.type='button';button.textContent=target.label;button.dataset.target=target.el.id;
-    button.addEventListener('click',()=>window.DOELocation.navigate(target.el.id));
-    nav.append(button);
-  }}
   window.DOELocation.configure(targets.map(target=>({{id:target.el.id,label:target.label}})),select.selectedOptions[0].textContent);
 }}
 document.getElementById('picker').hidden=false;
 document.addEventListener('location:reveal',event=>{{if(event.detail.target.closest('article'))show(event.detail.target.id);}});
 document.addEventListener('location:reset',()=>show(''));
-document.addEventListener('location:current',event=>{{
-  for(const button of nav.querySelectorAll('button')){{
-    if(button.dataset.target===event.detail.id)button.setAttribute('aria-current','location');
-    else button.removeAttribute('aria-current');
-  }}
-}});
 select.addEventListener('change',()=>{{show(select.value);window.DOELocation.navigate(select.value,{{focus:false}});}});
 let initial='';try{{initial=decodeURIComponent(location.hash.slice(1));}}catch{{}}
 show(initial);
-new ResizeObserver(()=>document.documentElement.style.setProperty('--toolbar-height',(document.getElementById('picker').offsetHeight+16)+'px')).observe(document.getElementById('picker'));
 </script></body></html>'''

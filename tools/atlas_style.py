@@ -13,26 +13,22 @@ FIELD_CASES = {
 ATLAS_CSS = """
 :root{--paper:#fff;--ink:#202630;--muted:#4b5563;--faint:#526070;--line:#cbd2dc;
  --panel:#f3f5f7;--accent:#174ea6;--accent-rgb:23,78,166;--accent-soft:#eaf1fc;--navy:#172b4d;--measure:72rem}
-.util{background:#172b4d}.util a{color:#fff}
-.toc-brand{font:700 1.05rem var(--sans)}
-header{background:#fff;color:var(--ink);padding:clamp(24px,4vw,48px) 0 20px}
-header h1{font:700 clamp(2rem,4vw,3rem)/1.15 var(--sans);letter-spacing:-.025em;max-width:24ch;margin:0 0 18px}
-header .tagline{color:var(--ink);max-width:64ch;font-size:1.05rem}
-header .free{color:var(--muted);max-width:76ch;font-size:.9rem}
-.atlas-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin:20px 0}
-.atlas-actions a{font-weight:600;text-underline-offset:4px}
-.atlas-actions .primary{display:inline-block;background:var(--accent);color:white;border-radius:4px;padding:9px 14px;text-decoration:none}
-.atlas-inventory{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-#genesis-mission{font:700 clamp(1.5rem,3vw,2rem)/1.25 var(--sans);margin:24px 0 0;scroll-margin-top:var(--location-offset,4rem)}
-.demo-link{border-radius:4px;box-shadow:none;background:#fff}
-.demo-link strong{color:var(--accent);font:650 1.05rem/1.4 var(--sans)}
-.demo-link:hover{background:var(--panel)}
-@media(max-width:650px){.atlas-actions{gap:12px 20px;font-size:.95rem}.demo-link[data-field] span{display:block}.demo-link[data-field]{gap:7px}}
+header{background:#edf4ff;color:var(--ink);padding:20px 0 12px;border:0;box-shadow:inset 0 3px #174ea6}
+header h1{font:700 clamp(1.55rem,3vw,2.1rem)/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 8px;max-width:none}
+header .tagline{color:var(--ink);max-width:65ch;font-size:1rem;margin:0 0 6px}
+.independent{font-size:.8rem;color:var(--muted);margin:0}
+#overview{padding:8px 0 24px}#overview-demos{margin:0;font-size:1.2rem}
+.demo-note{font-size:.9rem;color:var(--muted);margin:4px 0 12px}
+.demo-search{margin:12px 0}.demo-search label{font-size:.9rem}.demo-search input{padding:10px 12px}
+#demo-count{font-size:.8rem;color:var(--muted);margin:4px 0}
+.demo-link{border-radius:4px;box-shadow:none;background:#fff;border-left:3px solid #0e7490}
+.demo-link strong{color:#155e75;font:650 1.05rem/1.4 var(--sans)}
+.demo-link:hover{background:#edf9f7;border-color:#0e7490}
 """
 
 DEMO_CSS = """
 :root{background:#fff;color:#202630}
-header{background:#fff;color:#202630;border:0;border-bottom:1px solid #cbd2dc}
+header{background:#edf4ff;color:#202630;border:0;border-bottom:1px solid #cbd2dc}
 header a{color:#174ea6}header h1,article h2{font-family:system-ui,sans-serif;letter-spacing:-.02em}
 header h1{font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem)}#picker{background:#fff}
 article{border-radius:4px;box-shadow:none}.answer{color:#202630}

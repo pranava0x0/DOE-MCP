@@ -4,25 +4,39 @@ from __future__ import annotations
 import html
 
 
-def navigation(entries: list[tuple[str, str, int]], *, context: str = "", topbar: str = "") -> str:
+def navigation(entries: list[tuple[str, str, int]], *, context: str = "", topbar: str = "", home: bool = False) -> str:
     links = "".join(f'<li class="location-depth-{depth}"><a href="#{html.escape(target, quote=True)}"'
                     + (' aria-current="location"' if index == 0 else '')
                     + f'>{html.escape(label)}</a></li>' for index, (target, label, depth) in enumerate(entries))
+    destinations = [("index.html#overview-demos", "Demos"), ("applications.html", "Applications"),
+                    ("index.html#start-install", "Install"), ("index.html#registry-sources", "Sources"),
+                    ("guide.html", "Guide"), ("reference.html", "Tool reference"),
+                    ("evaluation-example.html", "Evaluation"), ("backlog.html", "Project backlog")]
+    if home:
+        destinations = [pair for pair in destinations if not pair[0].startswith("index.html#")]
+    site = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in destinations)
     first = entries[0][1] if entries else "Overview"
     return (f'<aside class="page-location" data-location-nav data-location-context="{html.escape(context, quote=True)}" '
             f'data-location-topbar="{html.escape(topbar, quote=True)}">'
+            '<a class="location-home" href="index.html">DOE-MCP</a>'
             '<details class="location-menu" open><summary class="location-toggle">'
-            f'<span>Current: </span><span data-current-location>{html.escape(first)}</span></summary>'
-            f'<nav aria-label="On this page"><p class="location-context">{html.escape(context or "On this page")}</p>'
-            f'<ul data-location-links>{links}</ul></nav></details></aside>')
+            f'<span>Menu</span><span data-current-location>{html.escape(first)}</span></summary>'
+            '<nav aria-label="Site navigation">'
+            f'<p class="location-context" hidden>{html.escape(context)}</p>'
+            f'<ul data-location-links>{links}</ul><ul class="site-links">{site}</ul>'
+            '<p class="location-source"><a href="https://github.com/pranava0x0/DOE-MCP">GitHub source</a></p>'
+            '</nav></details></aside>')
 
 
 CSS = """
-.page-location{color:#202630;background:#f6f7f9;border-bottom:1px solid #cbd2dc;z-index:8}
+.page-location{position:sticky;top:0;color:#202630;background:#edf3fc;border-bottom:1px solid #cbd2dc;z-index:8}
 .page-location *{box-sizing:border-box}
+.page-location .location-home{font:700 1rem/1.4 system-ui,sans-serif;color:#174ea6;min-height:44px;padding:10px 16px;border:0}
+.page-location .site-links{border-top:1px solid #cbd2dc;margin-top:12px;padding-top:8px}
+.page-location .location-source{margin:8px 0 0;font-size:.8rem}
 .page-location .location-menu{margin:0;border:0;border-radius:0;background:inherit}
 .page-location .location-toggle{min-height:44px;padding:10px 16px;cursor:pointer;line-height:1.45;font:600 .9rem/1.45 system-ui,sans-serif}
-.page-location .location-toggle [data-current-location]{font-weight:400}
+.page-location .location-toggle [data-current-location]{font-weight:400;margin-left:8px;color:#4b5563}
 .page-location .location-toggle:focus-visible,.page-location a:focus-visible{outline:3px solid #174ea6;outline-offset:-3px}
 .page-location nav{display:block;padding:8px 12px;background:inherit}
 .page-location .location-context{font:650 .9rem/1.45 system-ui,sans-serif;margin:4px 8px 10px;overflow-wrap:anywhere}
@@ -34,15 +48,15 @@ CSS = """
 .page-location a[aria-current="location"]{border-left-color:#174ea6;background:#eaf1fc;color:#153f83;font-weight:700}
 [data-location-target]{scroll-margin-top:var(--location-offset,70px)}
 @media(min-width:1200px){
-body[data-location-layout]{padding-left:15rem}
+body:has(.page-location){padding-left:15rem}
 .page-location{position:fixed;left:0;top:0;bottom:0;width:15rem;border:0;border-right:1px solid #cbd2dc;overflow:auto;padding:16px 8px}
 /* Preserve focus until layout() transfers it to a desktop section link. */
 .page-location .location-menu[open]>.location-toggle:not(:focus){display:none}
 }
 @media(max-width:1199px){
-.page-location{position:sticky;top:var(--location-site-top,0px)}
-.page-location .location-toggle{display:list-item;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.page-location nav{max-height:min(65vh,32rem);overflow:auto;overscroll-behavior:contain}
+.page-location{display:flex;align-items:flex-start;background:#edf3fc}
+.page-location .location-menu{flex:1;min-width:0}.page-location .location-toggle{display:list-item;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.page-location [data-current-location]{display:none}
+.page-location nav{position:absolute;left:0;right:0;top:100%;max-height:75vh;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #cbd2dc;background:#edf3fc}
 .page-location a{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
@@ -88,7 +102,7 @@ SCRIPT = r"""
       if(decode(anchor.hash.slice(1))===item.id)anchor.setAttribute('aria-current','location');
       else anchor.removeAttribute('aria-current');
     }
-    const label=item.label+(context&&context!==item.label?' · '+context:'');
+    const label=item.label;
     if(currentText.textContent!==label)currentText.textContent=label;
     shell.dataset.currentTarget=item.id;
     if(last!==item.id){
@@ -169,7 +183,7 @@ SCRIPT = r"""
   });
   function layout(){
     const toggleFocused=document.activeElement===toggle;
-    disclosure.open=desktop.matches||links.contains(document.activeElement);
+    disclosure.open=desktop.matches||shell.querySelector('nav').contains(document.activeElement);
     if(desktop.matches&&toggleFocused)(links.querySelector('[aria-current]')||links.querySelector('a'))?.focus({preventScroll:true});
     schedule();
   }

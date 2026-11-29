@@ -110,10 +110,11 @@ async function landmarks(page, id, width) {
     await client.detach();
     const available = nodes.filter(node => !node.ignored);
     assert.equal(available.filter(node => node.role?.value === 'main').length, 1, 'one exposed main landmark');
+    assert.equal(await page.locator('nav').count(), 1, 'one consolidated navigation per page');
     assert(available.some(node => node.role?.value === 'heading' && node.properties?.some(p => p.name === 'level' && p.value.value === 1)), 'exposed level-one heading');
     const navigation = await axNode(page, '[data-location-nav] nav');
     if (width >= 1200) {
-      assert(!navigation.ignored && navigation.role?.value === 'navigation' && navigation.name?.value === 'On this page', 'desktop page navigation is named and exposed');
+      assert(!navigation.ignored && navigation.role?.value === 'navigation' && navigation.name?.value === 'Site navigation', 'desktop page navigation is named and exposed');
       return {main: 1, navigationRole: navigation.role.value, navigationName: navigation.name.value};
     }
     const summary = await axNode(page, '[data-location-nav] summary');
@@ -141,6 +142,7 @@ async function skipLink(page, id, width) {
     }
     assert(tabSteps < 100, 'section navigation is reachable through the normal Tab sequence');
     if (width < 1200) {
+      while (await page.locator(':focus').evaluate(node => node.tagName !== 'SUMMARY')) { await page.keyboard.press('Tab'); tabSteps++; assert(tabSteps < 100); }
       assert.equal(await page.locator(':focus').evaluate(node => node.tagName), 'SUMMARY', 'closed mobile disclosure is keyboard reachable');
       await page.keyboard.press('Enter');
       await page.keyboard.press('Tab');
