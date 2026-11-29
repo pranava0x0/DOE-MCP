@@ -104,6 +104,20 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Install Chromium
         run: npx --no-install playwright install --with-deps chromium
+      - name: Allow sandbox namespaces for the installed Chromium binary
+        # Ubuntu restricts unprivileged user namespaces. Permit the exact pinned
+        # browser path without changing the machine-wide AppArmor setting.
+        run: |
+          python - <<'PYPROFILE'
+          from pathlib import Path
+          import subprocess
+          browser = subprocess.check_output(["node", "-e", "process.stdout.write(require('playwright').chromium.executablePath())"], text=True)
+          assert Path(browser).is_file() and '"' not in browser and "\\" not in browser
+          profile = 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile doe-mcp-chromium "' + browser + '" flags=(unconfined) {\n  userns,\n}\n'
+          Path('/tmp/doe-chromium.apparmor').write_text(profile)
+          PYPROFILE
+          sudo install -m 0644 /tmp/doe-chromium.apparmor /etc/apparmor.d/doe-mcp-chromium
+          sudo apparmor_parser -r /etc/apparmor.d/doe-mcp-chromium
       - name: Check demo interactions and measure site journeys
         env:
           UAT_URL: http://127.0.0.1:4192

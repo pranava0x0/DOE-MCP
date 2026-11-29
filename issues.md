@@ -195,3 +195,13 @@ cases are refused before a read. Contrast review now rejects SVG labels
 covered by another shape; the covering sibling cannot count as exposed text.
 Regression checks exercise these cases. The deferred CI branch's envelope
 type check and installed-wheel workflow checks are included in PR #32.
+
+
+### CI sandbox follow-up, 2026-11-28
+
+The first sandbox-enabled CI run stopped before UAT because Ubuntu's
+AppArmor policy refused the downloaded browser's user namespace. The CI
+host now loads a profile for the exact pinned Chromium executable. The
+machine-wide restriction stays enabled. Harnesses select the full Chromium
+binary for the managed launch so the profile and executable agree; explicit
+overrides still work. The launch assertion and sandbox option remain required.
