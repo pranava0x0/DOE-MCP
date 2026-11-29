@@ -688,3 +688,43 @@ Browser reports, raw axe results, rendered contrast reviews and live file
 hashes are retained under `uat-screenshots/release-2026-11-28/`. Viewport
 reflow and automated accessibility evidence retain the earlier limitations;
 no native screen-reader or physical-device test is claimed.
+
+
+## Homepage and navigation consolidation, 2026-11-28
+
+The homepage now opens with one short introduction and the searchable demo
+list. Inventory counts, client compatibility and terminology are in About.
+All examples share one list. Skill names remain search metadata instead of
+repeated card labels. The shared menu contains page sections and site
+destinations; the separate top navigation, hero shortcuts and demo step
+bar are removed. Phones and tablets use the Menu disclosure; desktops use
+the same navigation as a sidebar.
+
+The previous homepage at commit 343aaac placed the first demo about 1,879
+CSS pixels below the top at 375 × 812. The revised page places it at 409.
+The browser journey check now asserts that search and the first complete
+demo card fit in the initial viewport at widths 320, 375, 430, 768, 1024,
+1280 and 1440. It also checks skill search, empty results and clearing the
+filter. Accessibility assertions require one navigation landmark on every
+generated page. Demo section jumps use the shared menu and retain focus,
+history and download checks.
+
+Reports and screenshots are in
+uat-screenshots/consolidation-2026-11-28/. These are fixed CSS viewport
+checks in sandboxed Chromium, not physical-device or native screen-reader
+tests. Timing diagnostics from concurrent local test runs are not field
+performance measurements.
+
+
+## Color and publication pass, 2026-11-28
+
+The header and shared navigation use pale blue surfaces. Demo cards have
+teal borders and headings; body content stays on white. The palette keeps
+the compact layout and the single navigation introduced above. Text and
+focus contrast are checked again against the new surfaces.
+
+The measured click helper now observes scrolling inside both the desktop
+sidebar and mobile menu as well as the document. A nested menu scroll must
+settle before the next trusted click. Local release reports are under
+uat-screenshots/color-release-2026-11-28/local/; published-site hashes and
+browser reports go under the corresponding live/ directory after deployment.
