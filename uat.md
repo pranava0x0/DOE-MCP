@@ -728,3 +728,13 @@ sidebar and mobile menu as well as the document. A nested menu scroll must
 settle before the next trusted click. Local release reports are under
 uat-screenshots/color-release-2026-11-28/local/; published-site hashes and
 browser reports go under the corresponding live/ directory after deployment.
+
+
+### Application navigation readiness correction, 2026-11-28
+
+Trusted mouse clicks do not wait for document navigation. After opening
+Applications from the shared menu, wait for the destination URL and DOM
+content before reading the new menu's state. The main run after PR #33
+found the old menu could still be open when that read happened. A delayed
+response reproduces the old-document observation; the explicit navigation
+wait reaches the closed destination menu and its visible section control.

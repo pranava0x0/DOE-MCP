@@ -243,3 +243,15 @@ position but omitted the desktop sidebar. A tall sidebar could move while
 the helper reported no movement. The helper now tracks both navigation
 containers and the document when revealing targets and waiting for scroll
 to settle. The same trusted-click checks continue to verify hit targets.
+
+
+### Application journey document readiness, 2026-11-28 — fixed
+
+The main run after PR #33 exposed a test timing error. The trusted mouse
+click returned before Applications finished loading, so the helper read the
+old homepage's open menu and skipped opening the new page's closed menu.
+It then timed out waiting for a hidden section link. The journey now waits
+for the destination URL and DOM content before reading its disclosure.
+The focus, download and visibility assertions remain required. Live site
+journeys and accessibility checks passed; this correction changes the test
+harness only.
