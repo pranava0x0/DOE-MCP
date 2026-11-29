@@ -1,11 +1,11 @@
 'use strict';
-const {chromium} = require('playwright');
+const {siteBase, siteRelative, launchBrowser} = require('./uat_browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
-const base = (process.env.UAT_URL || 'http://127.0.0.1:4192').replace(/\/$/, '');
+const base = siteBase();
 const output = path.resolve(process.env.UAT_OUTPUT_DIR || path.join(root, 'uat-screenshots'));
 fs.mkdirSync(output, {recursive: true});
 const report = {kind: 'evaluation-matrix-browser-uat', base, at: new Date().toISOString(),
@@ -14,14 +14,14 @@ const report = {kind: 'evaluation-matrix-browser-uat', base, at: new Date().toIS
   journeys: [], errors: [], blockedExternal: []};
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 (async () => {
-  const browser = await chromium.launch({headless: true,
-    executablePath: process.env.UAT_BROWSER_EXECUTABLE_PATH || undefined});
+  const {browser, launchEvidence} = await launchBrowser();
+  report.browserLaunch = launchEvidence;
   report.browser = browser.version();
   try {
     for (const viewport of [{width: 375, height: 812}, {width: 768, height: 1024}, {width: 1280, height: 800}]) {
       const context = await browser.newContext({viewport, reducedMotion: 'reduce', acceptDownloads: true});
       await context.route('**/*', route => {
-        if (new URL(route.request().url()).origin !== new URL(base).origin) {
+        if (siteRelative(route.request().url(), base) === null) {
           report.blockedExternal.push(route.request().url());
           return route.abort();
         }

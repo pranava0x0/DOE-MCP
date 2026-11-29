@@ -98,7 +98,7 @@ async def test_cached_point_reads_use_zero_new_attempts_and_keep_fetch_metadata(
 
 
 @pytest.mark.parametrize('mutation', ['id', 'duplicate', 'rounded-duplicate', 'latitude', 'longitude',
-    'nan', 'boolean', 'date', 'range', 'huge', 'empty', 'vars', 'unknown-var', 'budget', 'extra', 'late-invalid'])
+    'nan', 'giant-integer', 'signed-zero', 'boolean', 'date', 'range', 'huge', 'empty', 'vars', 'unknown-var', 'budget', 'extra', 'late-invalid'])
 async def test_entire_plan_is_validated_before_any_point_read(ctx, mutation):
     plan = copy.deepcopy(PRESET)
     if mutation == 'id':
@@ -113,6 +113,11 @@ async def test_entire_plan_is_validated_before_any_point_read(ctx, mutation):
         plan['points'][0]['longitude'] = -181
     if mutation == 'nan':
         plan['points'][0]['latitude'] = float('nan')
+    if mutation == 'giant-integer':
+        plan['points'][0]['latitude'] = 10**1000
+    if mutation == 'signed-zero':
+        plan['points'][0].update(latitude=0.0, longitude=0.0)
+        plan['points'][1].update(latitude=-0.0, longitude=0.0)
     if mutation == 'boolean':
         plan['points'][0]['latitude'] = True
     if mutation == 'date':

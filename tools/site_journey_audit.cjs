@@ -1,12 +1,12 @@
 'use strict';
-const {chromium} = require('playwright');
+const {siteBase, siteRelative, launchBrowser} = require('./uat_browser.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root, 'docs');
-const base = (process.env.UAT_URL || 'http://127.0.0.1:4192').replace(/\/$/, '');
+const base = siteBase();
 const output = path.resolve(process.env.UAT_OUTPUT_DIR || path.join(root, 'uat-screenshots'));
 const rounds = Number(process.env.UAT_STABILITY_ROUNDS || 3);
 assert(Number.isInteger(rounds) && rounds >= 2 && rounds <= 10, 'UAT_STABILITY_ROUNDS must be 2–10');
@@ -20,7 +20,7 @@ const report = {
     'Document navigations include the initial load; history-only events are separate. Native select changes are scripted stability transitions.',
     'Keyboard actions count explicit scripted text-entry operations, not individual keystrokes.',
     'Useful-ready timings are local, cold-context diagnostics with 4x CPU slowdown, without network shaping.',
-    'External resources are blocked and listed. Gzip sizes are calculated from local artifacts, not measured transfer sizes.',
+    'Other-site resources are blocked and listed. Gzip sizes are calculated from checkout artifacts, not measured transfer sizes.',
     'DOM checkpoints compare the same selected panel. Chromium heap measurements are approximate and do not establish a leak.'
   ], journeys: [], stability: [], performance: [], errors: [], blockedExternal: [], payloads: [], hrefs: null
 };
@@ -28,7 +28,8 @@ const requested = new Set();
 function artifact(url) {
   const parsed = new URL(url);
   if (parsed.origin !== new URL(base).origin) return null;
-  const relative = decodeURIComponent(parsed.pathname).replace(/^\/+/, '') || 'index.html';
+  const relative = siteRelative(url, base);
+  if (relative === null) return null;
   const file = path.resolve(docs, relative);
   assert(file.startsWith(docs + path.sep), 'internal path escapes docs');
   return file;
@@ -83,7 +84,7 @@ async function pageFor(browser, viewport, counters) {
   await instrument(context, counters);
   await context.route('**/*', route => {
     const url = new URL(route.request().url());
-    if (url.origin !== new URL(base).origin) {
+    if (siteRelative(url.href, base) === null) {
       report.blockedExternal.push(url.href);
       return route.abort('blockedbyclient');
     }
@@ -511,7 +512,7 @@ async function hrefTargets(browser) {
       const links = await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
       for (const href of links) {
         const url = new URL(href);
-        if (url.origin !== new URL(base).origin) { external++; continue; }
+        if (siteRelative(href, base) === null) { external++; continue; }
         checked++;
         const file = artifact(href);
         assert(fs.existsSync(file) && fs.statSync(file).isFile(), 'missing href target: ' + url.pathname);
@@ -533,9 +534,8 @@ async function hrefTargets(browser) {
   } finally { await context.close(); }
 }
 (async () => {
-  const launch = {headless: true};
-  if (process.env.UAT_BROWSER_EXECUTABLE_PATH) launch.executablePath = process.env.UAT_BROWSER_EXECUTABLE_PATH;
-  const browser = await chromium.launch(launch);
+  const {browser, launchEvidence} = await launchBrowser();
+  report.browserLaunch = launchEvidence;
   report.browser = browser.version();
   report.playwright = require('playwright/package.json').version;
   try {

@@ -656,3 +656,35 @@ nineteen worksheet downloads. All 54 site journeys, 586 local link targets,
 three evaluation journeys and CLI-to-site demo export comparisons pass.
 Ruff, activation validation, schema generation and the fixture site build
 also pass. The local preview remains at http://127.0.0.1:4193/.
+
+
+## Release review and browser boundaries, 2026-11-28
+
+All browser harnesses now request Chromium's sandbox and verify the running
+command line contains no `--no-sandbox` switch. Reports retain the browser
+version, sandbox assertion and executable override. Shared launch tests
+exercise managed and explicit executable paths. The full accessibility
+pipeline also runs with an explicit executable and an absent managed cache,
+covering the PR review finding about inconsistent launch options.
+
+The contrast method adds a seventh check for an opaque SVG shape covering
+a label. Weather validation adds negative checks for huge integers and
+signed-zero duplicates, before any point read. Type checks and installed
+wheel workflow checks from the earlier local CI branch join the existing
+wheel-extra preflight. Recent feature branch heads were checked against
+their merged PR heads; they contain no later work to recover.
+
+For the published site, set `UAT_LIVE_SITE=1` and
+`UAT_URL=https://pranava0x0.github.io/DOE-MCP`. The flag accepts only this
+owned site; other remote targets remain refused. All four browser scripts
+use the same site-path mapping and sandboxed launch. The live artifact check
+compares every tracked public file under docs with its served bytes:
+
+```sh
+UAT_LIVE_SITE=1 UAT_URL=https://pranava0x0.github.io/DOE-MCP node tools/live_site_check.cjs
+```
+
+Browser reports, raw axe results, rendered contrast reviews and live file
+hashes are retained under `uat-screenshots/release-2026-11-28/`. Viewport
+reflow and automated accessibility evidence retain the earlier limitations;
+no native screen-reader or physical-device test is claimed.

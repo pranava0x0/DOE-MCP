@@ -47,9 +47,9 @@ def validate_plan(plan: dict) -> dict:
             raise InvalidQuery("each weather point needs a safe unique id, a label, latitude and longitude")
         for key, bound in (("latitude", 90), ("longitude", 180)):
             value = point[key]
-            if type(value) not in (int, float) or not math.isfinite(value) or not -bound <= value <= bound:
+            if type(value) not in (int, float) or not -bound <= value <= bound or not math.isfinite(value):
                 raise InvalidQuery("weather coordinates must be finite and inside latitude/longitude bounds")
-        coordinate = (f"{point['latitude']:.4f}", f"{point['longitude']:.4f}")
+        coordinate = (round(point["latitude"], 4), round(point["longitude"], 4))
         if point["id"] in ids or coordinate in coordinates:
             raise InvalidQuery("weather point ids and coordinates rounded to publisher precision must be distinct")
         ids.add(point["id"])
