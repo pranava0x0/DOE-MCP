@@ -133,6 +133,8 @@ class ReplayFetcher:
             for i in doc["interactions"]})
 
     async def fetch_bytes(self, url: str, params: dict[str, Any]) -> BytesResponse:
+        from .base import consume_request_budget
+        consume_request_budget()
         self.calls.append((url, dict(params)))
         hit = self.interactions.get(_key(url, params))
         if hit is None:
@@ -186,6 +188,8 @@ class ReplayFetcher:
         way; only the body's type differs. A recorded JSON body served here
         would be a fixture/adapter mismatch rather than a publisher change,
         so it is refused by name rather than coerced with str()."""
+        from .base import consume_request_budget
+        consume_request_budget()
         self.calls.append((url, dict(params)))
         hit = self.interactions.get(_key(url, params))
         if hit is None:

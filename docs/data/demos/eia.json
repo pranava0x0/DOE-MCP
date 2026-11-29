@@ -13,7 +13,13 @@
     {
       "file": "eia-api-v2.json",
       "sha256": "bb5e6ce41e8eef8057741409499a787b93c965ee44a12688806cd8cfe3aa6c9c",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "56774d00bbf4c124b22b87ce1a0eb0bc18bf1b160802be72a3e7bf9ea34cdd88",
+        "a4492d5ab89fa4cc016ac83e129a131ade8844a0e251e942e6fdf61f3d399be8",
+        "1958ece58506db928e4b2457cc5979e0ee118cb14eab0330a154177799ac4ba9",
+        "27357177716e115188aa304b9cc5babf75d0cbf4e11034bf42d2469c9fdba995"
+      ]
     }
   ],
   "limitations": [

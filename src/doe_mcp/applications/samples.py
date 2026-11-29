@@ -1,10 +1,10 @@
 """Fixed recorded or simulated application presets, each retaining its mode."""
 from __future__ import annotations
 
-from . import dockets, energy_assumptions, forecast, forecast_panel, gcam, research_linkage, weather
+from . import dockets, energy_assumptions, forecast, forecast_panel, gcam, research_linkage, weather, weather_points
 from .bundle import Run
 
-APPLICATIONS = ("forecast-benchmark", "weather-package", "docket-tracker", gcam.NAME, "research-linkage", forecast_panel.NAME, "energy-assumptions")
+APPLICATIONS = ("forecast-benchmark", "weather-package", weather_points.NAME, "docket-tracker", gcam.NAME, "research-linkage", forecast_panel.NAME, "energy-assumptions")
 
 
 async def recorded_sample(ctx, name: str, fixtures: list[dict] | None = None) -> tuple[dict, dict[str, bytes]]:
@@ -21,6 +21,8 @@ async def recorded_sample(ctx, name: str, fixtures: list[dict] | None = None) ->
     elif name == "weather-package":
         files = await weather.build(run, latitude=35.9313, longitude=-84.3104,
                                     start="2024-12-26", end="2024-12-31", variables="tmax")
+    elif name == weather_points.NAME:
+        files = await weather_points.build(run)
     elif name == "docket-tracker":
         files = await dockets.build(run, query="", docket="", since="", until="",
                                     document_type="NOTICE", rows=5, page_budget=2)

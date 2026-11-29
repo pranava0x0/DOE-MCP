@@ -50,7 +50,7 @@ NAV = [
     ("governance", "Governance", []),
 ]
 
-CLIENTS = ["CLAUDE CODE", "CLAUDE DESKTOP", "VS CODE", "CURSOR"]
+CLIENTS = ["Claude Code", "Claude Desktop", "VS Code", "Cursor"]
 
 
 def e(text) -> str:
@@ -58,25 +58,9 @@ def e(text) -> str:
 
 
 def _style() -> str:
-    # Palette from energy.gov's own design tokens, read from its
-    # stylesheets on 2026-09-09: the named brand colours Absolute Zero
-    # (#003ecc), Lightning Green (#26a769) and Sunglow (#ffd23f) over the
-    # DOE grey ramp. Type is Inter for text and Crimson Pro for display —
-    # the pairing NEPA-MCP's own Pages site uses — kept because a serif
-    # display face against a plain grotesk body is doing real work
-    # (product name vs. everything else), not because it is theirs.
-    #
-    # Colours and type, and deliberately nothing else. No seal, no logo, no
-    # wordmark, no eagle: those identify the department and this project is
-    # not it. Decision 0016 put the non-affiliation notice in a bar above
-    # the masthead rather than in a footer, and looking at home in the
-    # ecosystem is the reason that bar has to stay where it is. The same
-    # reasoning keeps this page off Tailwind, flip-cards and an analytics
-    # tag: those are NEPA-MCP's own vendor's marketing site, not the part of
-    # NEPA-MCP this project borrowed the shape from, and flip-cards were
-    # tried here once (see the card comment below) and reverted.
-    #
-    # System fonts keep the page independent of remote font services.
+    # 2026-11-28: replace the earlier brand-derived palette and serif display
+    # type with neutral surfaces, blue links and system sans-serif type.
+    # Keep the independent-project notice above the masthead (decision 0016).
     return """
 [hidden]{display:none!important}
 .skip-link{position:absolute;left:1rem;top:-8rem;z-index:100;background:var(--paper);color:var(--ink);padding:12px}
@@ -90,7 +74,7 @@ def _style() -> str:
 .registry-table{overflow:visible}.registry-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .registry-table tr{margin:12px 0;border:1px solid var(--line);border-radius:6px;padding:8px}
 .registry-table td{border:0!important;padding:6px 8px!important;text-align:left!important;overflow-wrap:anywhere}
-.registry-table td::before{content:attr(data-label);display:block;font:600 .75rem var(--sans);color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.registry-table td::before{content:attr(data-label);display:block;font:600 .75rem var(--sans);color:var(--muted);margin-bottom:3px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.demo-link{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;overflow-wrap:anywhere}.demo-link strong{font-size:1.12rem}.demo-link span{color:var(--ink)}.demo-link small{color:var(--muted);margin-top:auto}.demo-link:hover{border-color:var(--accent)}.demo-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:900px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.demo-grid{grid-template-columns:1fr;gap:8px;margin:12px 0}.demo-link{padding:12px 14px;gap:4px}.demo-link span{display:none}}
@@ -109,8 +93,7 @@ def _style() -> str:
   --measure:64rem; --pad:1.5rem;
   --sans:"Inter",BlinkMacSystemFont,-apple-system,"Segoe UI",Roboto,
          "Helvetica Neue",Arial,sans-serif;
-  --display:"Crimson Pro","Crimson Text",Georgia,Cambria,
-            "Times New Roman",serif;
+  --display:var(--sans);
   --mono:"Roboto Mono","Roboto Mono Web",ui-monospace,SFMono-Regular,
          Menlo,Consolas,monospace;
 }
@@ -119,18 +102,6 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--sans);
      -webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--measure);margin:0 auto;padding:0 var(--pad)}
-
-@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}}
-.funnel .step{animation:fadeInUp .5s cubic-bezier(.16,1,.3,1) both}
-.funnel .step:nth-child(3){animation-delay:.06s}
-.funnel .step:nth-child(5){animation-delay:.12s}
-.funnel .step:nth-child(7){animation-delay:.18s}
-/* A section's body fades in the moment it opens, so paging through the
-   report reads as responsive rather than an instant snap — CSS only, tied
-   to the <details> the page already uses for disclosure, no scroll
-   listener or IntersectionObserver needed. */
-.sect[open]>.sect-body{animation:fadeInUp .45s cubic-bezier(.16,1,.3,1) both}
 
 /* sticky utility bar: the disclaimer is not a footnote */
 .util{background:var(--navy);color:#fff;font-size:.82rem}
@@ -167,8 +138,7 @@ nav.toc{position:sticky;top:0;z-index:10;background:var(--card);
   background:var(--accent-soft)}
 
 header{padding:3rem 0 2.25rem;border-bottom:1px solid var(--line);
-  background:linear-gradient(135deg,var(--paper) 0%,#fff 55%,
-    var(--accent-soft) 130%)}
+  background:var(--paper)}
 h1{font-family:var(--display);font-weight:600;font-size:2.3rem;
    margin:0 0 .6rem;letter-spacing:-.01em;line-height:1.2}
 .tagline{font-size:1.08rem;color:var(--muted);margin:0 0 .5rem;max-width:44rem}
@@ -178,16 +148,12 @@ h1{font-family:var(--display);font-weight:600;font-size:2.3rem;
 .funnel .step{display:block;color:inherit;text-decoration:none;
   background:var(--card);border:1px solid var(--line);
   border-radius:5px;padding:.5rem .8rem;min-width:7rem;
-  transition:transform .3s cubic-bezier(.16,1,.3,1),
-    box-shadow .3s cubic-bezier(.16,1,.3,1),border-color .3s}
-.funnel .step:hover{transform:translateY(-3px);
-  box-shadow:0 10px 28px rgba(var(--accent-rgb),.14);
-  border-color:rgba(var(--accent-rgb),.3)}
+}
+.funnel .step:hover{border-color:var(--accent);background:var(--panel)}
 .funnel .step b{display:block;font-size:1.45rem;line-height:1.15;
   font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--accent)}
 .funnel .step span{color:var(--faint);font-size:.76rem;display:block;
   margin-top:.1rem}
-.funnel .arrow{align-self:center;color:var(--lightning);font-size:1.05rem}
 .inventory{font-size:.85rem;color:var(--muted);margin:0 0 1.1rem}
 
 /* Collapsible groups. The page is a reference and most readers want one
@@ -212,8 +178,7 @@ summary .count{color:var(--faint);font-weight:400;font-size:.8rem;
   font-variant-numeric:tabular-nums}
 details:not(.sect)>.grid,details:not(.sect)>table,
 details:not(.sect)>div{margin:.2rem .8rem .8rem}
-.works{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;
-  color:var(--faint);text-transform:uppercase}
+.works{font-size:.85rem;color:var(--muted)}
 .works b{color:var(--muted);font-weight:600}
 
 section{border-bottom:1px solid var(--line);scroll-margin-top:var(--location-offset,4.2rem)}
@@ -242,7 +207,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}
 td .faint{color:var(--faint);font-size:.78rem}
 th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);
   vertical-align:top}
-th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;
+th{font-size:.85rem;
   color:var(--faint);font-weight:600}
 code,.mono{font-family:var(--mono);font-size:.86em}
 .tool{color:var(--accent);white-space:nowrap}
@@ -251,8 +216,8 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   line-height:1.55;margin:.5rem 0}
 pre.out{background:var(--card);color:var(--muted)}
 
-.pill{display:inline-block;font-size:.67rem;text-transform:uppercase;
-  letter-spacing:.05em;padding:.1rem .42rem;border-radius:3px;font-weight:700;
+.pill{display:inline-block;font-size:.8rem;
+  padding:.1rem .42rem;border-radius:3px;font-weight:700;
   white-space:nowrap}
 .pill.active,.pill.shipping{background:var(--ok-bg);color:var(--ok)}
 .pill.proposed,.pill.planned{background:var(--dim-bg);color:var(--faint)}
@@ -268,14 +233,11 @@ pre.out{background:var(--card);color:var(--muted)}
   grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
 .card{border:1px solid var(--line);border-radius:6px;background:var(--card);
   padding:.75rem .85rem;display:flex;flex-direction:column;gap:.35rem;
-  transition:transform .3s cubic-bezier(.16,1,.3,1),
-    box-shadow .3s cubic-bezier(.16,1,.3,1),border-color .3s}
-.card:hover{transform:translateY(-4px);
-  box-shadow:0 12px 32px rgba(0,31,102,.10);
-  border-color:rgba(var(--accent-rgb),.28)}
+}
+.card:hover{border-color:var(--accent)}
 .card h4{margin:0;font-size:.9rem;letter-spacing:-.01em}
 .card .sub{font-size:.74rem;color:var(--faint);margin:0}
-.card .foot{font-size:.72rem;color:var(--faint);
+.card .foot{font-size:.85rem;color:var(--faint);
   font-variant-numeric:tabular-nums}
 .card ul{margin:.15rem 0 0;padding-left:1rem;font-size:.78rem;
   color:var(--muted)}
@@ -309,13 +271,12 @@ details .body{padding:0 .8rem .75rem 1.85rem;font-size:.86rem;color:var(--muted)
 .steps h3{margin:0 0 .3rem}
 .arch-flow{margin:1.4rem 0 2rem;display:flex;flex-direction:column;gap:1.2rem}
 .arch-tier{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem}
-.arch-tier-title{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 .8rem;font-weight:600}
+.arch-tier-title{font-size:1rem;color:var(--ink);margin:0 0 .8rem;font-weight:650}
 .arch-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem}
 .arch-boxes.servers{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
 .arch-box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem .9rem;box-shadow:0 1px 3px rgba(0,0,0,.03)}
 .arch-box-title{font-size:.88rem;font-weight:600;margin:0 0 .3rem}
 .arch-box-desc{font-size:.76rem;color:var(--muted);margin:0;line-height:1.4}
-.arch-arrow{display:flex;justify-content:center;color:var(--faint);font-size:1.2rem;margin:-.3rem 0}
 #q{width:100%;padding:.5rem .7rem;border:1px solid var(--line);border-radius:5px;
   font:inherit;font-size:.88rem;margin:0 0 .8rem;background:var(--card)}
 tr[hidden]{display:none}
@@ -332,9 +293,6 @@ table:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   /* A wide table scrolls inside its own box rather than widening the
      page; the question and tool columns do not fit 375px side by side. */
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  /* The tiles wrap two to a row, which leaves an arrow pointing at the
-     next row's edge; the order is still left to right without it. */
-  .funnel .arrow{display:none}
   /* Hover submenus cannot open from a sideways-scrolling strip on touch. */
   .toc-sub{display:none!important}
   .funnel{display:grid;grid-template-columns:1fr 1fr}
@@ -375,9 +333,7 @@ def _inventory(c: dict) -> str:
              (c["tools"], "read-only tools", "reference.html"),
              (skills, f"skill{'s' if skills != 1 else ''}", "#skills")]
     parts = []
-    for i, (big, small, href) in enumerate(steps):
-        if i:
-            parts.append('<span class="arrow" aria-hidden="true">\u2192</span>')
+    for big, small, href in steps:
         parts.append(f'<a class="step" href="{href}"><b>{big}</b>'
                      f'<span>{e(small)}</span></a>')
     return (f'<div class="funnel">{"".join(parts)}</div>'
@@ -476,10 +432,10 @@ reachable keyless.</p>
 
 
 if __package__:
-    from .atlas_style import ATLAS_CSS, FIELD_CASES, globe
+    from .atlas_style import ATLAS_CSS, FIELD_CASES
     from .location_nav import CSS as LOCATION_CSS, SCRIPT as LOCATION_SCRIPT, navigation
 else:
-    from atlas_style import ATLAS_CSS, FIELD_CASES, globe
+    from atlas_style import ATLAS_CSS, FIELD_CASES
     from location_nav import CSS as LOCATION_CSS, SCRIPT as LOCATION_SCRIPT, navigation
 
 from doe_mcp.gcam_examples import EXAMPLES  # noqa: E402
@@ -492,6 +448,8 @@ DEMO_CARDS = [
     ("global-climate-archive", "Find Canadian climate simulations", "Inspect historical CanESM5 temperature dataset versions and ensemble members in Oak Ridge's federation index.", "CMIP6 metadata"),
     ("evidence", "Trace a research claim", "Search perovskite solar literature, follow a returned record, and see where the search is incomplete.", "Recorded evidence"),
     ("bibliography", "Prepare a perovskite bibliography", "Download a DOE PAGES citation worksheet. See which author lists were shortened before you cite a paper.", "Genesis: literature-search"),
+    ("weather-points", "Package weather for two points", "Keep Oak Ridge and Asheville extracts separate, with per-point units, calendar checks, CSV checksums and source evidence.", "Weather packages"),
+    ("weather-points-budget", "See where a weather plan stops", "A one-request budget packages Oak Ridge and leaves Asheville explicitly unread, with no invented rows.", "Budget limit"),
     ("daymet-calendar", "Inspect the missing Daymet date", "Download daily maximum temperatures near Oak Ridge and the Croissant file describing their dates, units and checksum.", "Genesis: croissant-validator"),
     ("load-interval-check", "Check a load prediction band", "Fit the band on earlier BPA errors, then count the later readings it covers.", "Genesis: uncertainty-quantification"),
     ("load-baseline", "Score a five-minute load prediction", "Use the last BPA load reading to predict the next one. Inspect each error and the two readings behind it.", "Genesis: uq-metrics-evaluator"),
@@ -506,6 +464,9 @@ DEMO_CARDS = [
     ("site", "Map facilities near a site", "Sample wind turbines and utility solar in Rhode Island, and the inputs a full screen still needs.", "Recorded inventory"),
     ("earth", "Pair datasets with modelled weather", "Find permafrost datasets and five days of Daymet weather at Oak Ridge, without claiming they match.", "Recorded data"),
     ("materials", "Inspect a computed material", "A gallium nitride structure and a separate chemistry basis-set example, with their sources.", "Recorded structures"),
+    ("atb-export", "Export a complete ATB selection", "Collect 56 matching assumptions across two pages with row evidence, exact qualifiers and explicit budgets.", "Bounded export"),
+    ("atb-export-budget", "Inspect an incomplete ATB export", "See why a ten-row budget cannot cover a 56-row selection, and retain evidence for the rows read.", "Budget limit"),
+    ("research-relationships", "Follow a publisher relationship", "Trace an EAGLE-I DOI assertion to two source-scoped catalog candidates without choosing one.", "Publisher assertion"),
     ("atb-assumptions", "Compare qualified ATB assumptions", "Read the same offshore-wind case in ATB 2024 and 2025, retaining row evidence and separate currency bases.", "Scenario assumptions"),
     ("facility-status", "Check NERSC system status", "Which NERSC systems are active, the next planned outage, and which facilities are not covered.", "Recorded board"),
     ("partial", "See an answer with a source down", "The literature search replayed with DOE PAGES unavailable, and how the answer reports the gap.", "Simulated outage"),
@@ -569,7 +530,6 @@ def _arch_diagram(data: dict) -> str:
     </div>
   </div>
 
-  <div class="arch-arrow">&#8595;</div>
 
   <div class="arch-tier">
     <div class="arch-tier-title">Layer 2: Shipping MCP servers (8&ndash;12 tools in a default profile, at most 20 in any)</div>
@@ -577,7 +537,6 @@ def _arch_diagram(data: dict) -> str:
     </div>
   </div>
 
-  <div class="arch-arrow">&#8595;</div>
 
   <div class="arch-tier">
     <div class="arch-tier-title">Layer 3: Registry, adapters and the response envelope</div>
@@ -849,7 +808,7 @@ def render(data: dict) -> str:
 <div class="util" id="top"><div class="util-inner">
   <p style="margin:0">
     <span class="long">Independent project; not affiliated with the US Department of Energy.</span>
-    <span class="short">⚠ Not affiliated with the US DOE</span></p>
+    <span class="short">Not affiliated with the US DOE</span></p>
   <a href="https://github.com/pranava0x0/DOE-MCP">View source ↗</a>
 </div></div>
 
@@ -860,12 +819,12 @@ def render(data: dict) -> str:
 {location_nav}
 
 <header><div class="wrap">
-  <div class="atlas-top"><div>
+  <div class="atlas-top">
   <h1>Public DOE data for AI clients.</h1>
   <p class="tagline">Connect your AI client to read-only tools for DOE and national-laboratory data. Each result names its sources, retrieval dates and coverage limits.</p>
   <p class="free">Free and open source (Apache-2.0). Most tools need no account or API key. Demos replay captured responses; live tools follow each source’s access requirements.</p>
-  <div class="atlas-actions"><a class="primary" href="demos.html">Demos →</a><a href="applications.html">Applications</a><a href="#genesis-mission">Genesis skills</a><a href="#start-install">Install</a><a href="#registry-sources">Source coverage</a><a href="guide.html">Local guide</a><a href="evaluation-example.html">Evaluation lab</a></div>
-  </div><div class="atlas-plate">{globe()}</div></div>
+  <div class="atlas-actions"><a class="primary" href="demos.html">Demos</a><a href="applications.html">Applications</a><a href="#genesis-mission">Genesis skills</a><a href="#start-install">Install</a><a href="#registry-sources">Source coverage</a><a href="guide.html">Local guide</a><a href="evaluation-example.html">Evaluation lab</a></div>
+  </div>
   <div class="atlas-inventory">{_inventory(c)}
   <p class="works">Works with: {works}</p></div>
 </div></header>
@@ -896,7 +855,7 @@ def render(data: dict) -> str:
   <p>DOE-MCP's skills use the same Agent Skills format as <a href="https://github.com/AI-ModCon/genesis-skills">Genesis Agent Skills</a>. The demos use DOE-MCP's own tools; no upstream skills or lab services run here. <a href="guide.html#genesis-and-no-cost-demos">Integration and cost details</a>.</p>
   </details>
   <h3 id="applications">Applications</h3>
-  <p>Compare released GCAM inputs with row receipts, explore explicit research-artifact links, run a grid forecast benchmark, compare forecast models on common targets, build a weather package, or track DOE Federal Register notices locally. The forecast panel offers a labelled synthetic simulation and CSV import; each application exports input provenance and checksums. Regulations.gov docket metadata remains a gated integration.</p>
+  <p>Compare released GCAM inputs with row receipts, explore explicit research-artifact links, run a grid forecast benchmark, compare forecast models on common targets, build single-point or multi-point weather packages, or track DOE Federal Register notices locally. The forecast panel offers a labelled synthetic simulation and CSV import; each application exports input provenance and checksums. Regulations.gov docket metadata remains a gated integration.</p>
   <p><a href="applications.html">Explore applications and download example bundles</a> · <a href="apps.html">CLI options and limits</a></p>
   <h3 id="overview-queries">Questions it answers</h3>
   <p class="lede">Each question below is answered by one tool on one server:</p>

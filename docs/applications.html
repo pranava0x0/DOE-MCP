@@ -11,42 +11,42 @@
 <link rel="describedby" type="text/plain" href="llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Applications built on DOE-MCP", "url": "https://pranava0x0.github.io/DOE-MCP/applications.html", "description": "Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.", "isPartOf": {"@type": "WebSite", "name": "DOE-MCP", "url": "https://pranava0x0.github.io/DOE-MCP/"}}</script>
 <style>
-:root{color-scheme:light;--ink:#20342b;--paper:#f5f2e8;--accent:#38654c}
+:root{color-scheme:light;--ink:#202630;--paper:#fff;--accent:#174ea6}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
-a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid #9e572b;outline-offset:4px}
-header,main{max-width:1040px;margin:auto;padding:24px}header{border-bottom:1px solid #a8b3a7}
-nav{display:flex;gap:20px;flex-wrap:wrap}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;scroll-margin-top:1rem}
-pre{overflow:auto;background:#e8e7dd;padding:16px;border-radius:6px}code{font-size:.9em}
-table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}td,th{padding:9px;border:1px solid #b4beb4;text-align:left}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid #174ea6;outline-offset:4px}
+header,main{max-width:1040px;margin:auto;padding:24px}header{border-bottom:1px solid #cbd2dc}
+nav{display:flex;gap:20px;flex-wrap:wrap}h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.2;scroll-margin-top:1rem}
+pre{overflow:auto;background:#f3f5f7;padding:16px;border-radius:6px}code{font-size:.9em}
+table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}td,th{padding:9px;border:1px solid #cbd2dc;text-align:left}
 main{overflow-wrap:anywhere}.skip{position:absolute;top:-100px}.skip:focus{top:0;background:white;padding:10px}
 .application-page pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:600px){
 .application-page table,.application-page tbody,.application-page tr,.application-page td{display:block;width:100%}
 .application-page table{overflow:visible}
 .application-page thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.application-page tr{border:1px solid #b4beb4;margin:12px 0;padding:8px}
+.application-page tr{border:1px solid #cbd2dc;margin:12px 0;padding:8px}
 .application-page td{border:0;padding:6px 8px;text-align:left!important}
-.application-page td::before{content:attr(data-label);display:block;font-size:.8em;font-weight:600;color:#38654c}
+.application-page td::before{content:attr(data-label);display:block;font-size:.8em;font-weight:600;color:#174ea6}
 }
 
-.page-location{color:#203c31;background:#faf8f0;border-bottom:1px solid #b8c6ba;z-index:8}
+.page-location{color:#202630;background:#f6f7f9;border-bottom:1px solid #cbd2dc;z-index:8}
 .page-location *{box-sizing:border-box}
 .page-location .location-menu{margin:0;border:0;border-radius:0;background:inherit}
 .page-location .location-toggle{min-height:44px;padding:10px 16px;cursor:pointer;line-height:1.45;font:600 .9rem/1.45 system-ui,sans-serif}
 .page-location .location-toggle [data-current-location]{font-weight:400}
-.page-location .location-toggle:focus-visible,.page-location a:focus-visible{outline:3px solid #a65b14;outline-offset:-3px}
+.page-location .location-toggle:focus-visible,.page-location a:focus-visible{outline:3px solid #174ea6;outline-offset:-3px}
 .page-location nav{display:block;padding:8px 12px;background:inherit}
 .page-location .location-context{font:650 .9rem/1.45 system-ui,sans-serif;margin:4px 8px 10px;overflow-wrap:anywhere}
 .page-location ul{display:block;list-style:none;padding:0;margin:0}
 .page-location li{margin:0;padding:0;line-height:1.35}
-.page-location a{display:block;min-height:36px;padding:8px 10px;border-left:3px solid transparent;color:#305547;text-decoration:none;font:400 .87rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+.page-location a{display:block;min-height:36px;padding:8px 10px;border-left:3px solid transparent;color:#3f4b5c;text-decoration:none;font:400 .87rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
 .page-location .location-depth-1 a{padding-left:22px;font-size:.81rem}
-.page-location a:hover{background:#e8eee3}
-.page-location a[aria-current="location"]{border-left-color:#1e5d47;background:#dfeadd;color:#183b2e;font-weight:700}
+.page-location a:hover{background:#eaf1fc}
+.page-location a[aria-current="location"]{border-left-color:#174ea6;background:#eaf1fc;color:#153f83;font-weight:700}
 [data-location-target]{scroll-margin-top:var(--location-offset,70px)}
 @media(min-width:1200px){
 body[data-location-layout]{padding-left:15rem}
-.page-location{position:fixed;left:0;top:0;bottom:0;width:15rem;border:0;border-right:1px solid #b8c6ba;overflow:auto;padding:16px 8px}
+.page-location{position:fixed;left:0;top:0;bottom:0;width:15rem;border:0;border-right:1px solid #cbd2dc;overflow:auto;padding:16px 8px}
 /* Preserve focus until layout() transfers it to a desktop section link. */
 .page-location .location-menu[open]>.location-toggle:not(:focus){display:none}
 }
@@ -59,7 +59,7 @@ body[data-location-layout]{padding-left:15rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style></head><body class="application-page" data-location-layout><a class="skip" href="#content">Skip to content</a>
 <header><nav aria-label="Site"><a href="index.html">DOE-MCP</a><a href="guide.html">Local guide</a><a href="reference.html">Tool reference</a><a href="demos.html">Demos</a><a href="backlog.html">Project backlog</a></nav></header>
-<aside class="page-location" data-location-nav data-location-context="Applications built on DOE-MCP" data-location-topbar=""><details class="location-menu" open><summary class="location-toggle"><span>Current: </span><span data-current-location>Overview</span></summary><nav aria-label="On this page"><p class="location-context">Applications built on DOE-MCP</p><ul data-location-links><li class="location-depth-0"><a href="#applications-built-on-doe-mcp" aria-current="location">Overview</a></li><li class="location-depth-0"><a href="#grid-forecast-benchmark-lab">Grid forecast benchmark lab</a></li><li class="location-depth-0"><a href="#weather-package-builder">Weather package builder</a></li><li class="location-depth-0"><a href="#doe-docket-notice-tracker">DOE docket notice tracker</a></li><li class="location-depth-0"><a href="#gcam-comparison-receipts">GCAM comparison receipts</a></li><li class="location-depth-0"><a href="#research-artifact-linkage-explorer">Research artifact linkage explorer</a></li><li class="location-depth-0"><a href="#forecast-panel-with-common-cohorts">Forecast panel with common cohorts</a></li><li class="location-depth-0"><a href="#atb-energy-assumptions-reader">ATB energy assumptions reader</a></li><li class="location-depth-0"><a href="#bpa-observations-for-forecast-panels">BPA observations for forecast panels</a></li></ul></nav></details></aside><main id="content" tabindex="-1"><h1 id="applications-built-on-doe-mcp">Applications built on DOE-MCP</h1>
+<aside class="page-location" data-location-nav data-location-context="Applications built on DOE-MCP" data-location-topbar=""><details class="location-menu" open><summary class="location-toggle"><span>Current: </span><span data-current-location>Overview</span></summary><nav aria-label="On this page"><p class="location-context">Applications built on DOE-MCP</p><ul data-location-links><li class="location-depth-0"><a href="#applications-built-on-doe-mcp" aria-current="location">Overview</a></li><li class="location-depth-0"><a href="#grid-forecast-benchmark-lab">Grid forecast benchmark lab</a></li><li class="location-depth-0"><a href="#weather-package-builder">Weather package builder</a></li><li class="location-depth-0"><a href="#multi-point-weather-packages">Multi-point weather packages</a></li><li class="location-depth-0"><a href="#doe-docket-notice-tracker">DOE docket notice tracker</a></li><li class="location-depth-0"><a href="#gcam-comparison-receipts">GCAM comparison receipts</a></li><li class="location-depth-0"><a href="#research-artifact-linkage-explorer">Research artifact linkage explorer</a></li><li class="location-depth-0"><a href="#forecast-panel-with-common-cohorts">Forecast panel with common cohorts</a></li><li class="location-depth-0"><a href="#atb-energy-assumptions-reader">ATB energy assumptions reader</a></li><li class="location-depth-0"><a href="#bpa-observations-for-forecast-panels">BPA observations for forecast panels</a></li></ul></nav></details></aside><main id="content" tabindex="-1"><h1 id="applications-built-on-doe-mcp">Applications built on DOE-MCP</h1>
 <p>These local command-line applications use read-only tools or declared input files. Examples use recorded publisher responses or clearly labelled synthetic simulations. They are not live services. Download a complete sample bundle or run a command to create your own.</p>
 <p>A server hosts tools. A tool returns data and provenance. A skill describes a tested workflow. An application combines tools or declared inputs and writes a result bundle. <a href="apps.html">Installation and application options</a> · <a href="index.html#servers-list">Servers</a> · <a href="reference.html">Tool reference</a> · <a href="guide.html#connect-a-client-and-provide-a-skill">Scientific skills</a></p>
 <p>Recorded site examples normalize replay retrieval clocks and request IDs for repeatable builds. The normalized clock is not a capture date. Source data and fixture hashes are preserved. CLI runs preserve their original tool envelopes.</p>
@@ -126,6 +126,53 @@ body[data-location-layout]{padding-left:15rem}
 <li>Leap day is retained; December 31 is omitted in leap years. No absent or missing values are imputed.</li>
 <li>Croissant metadata describes this exported CSV; its checksum does not identify the publisher's full archive.</li>
 </ul>
+<h2 id="multi-point-weather-packages">Multi-point weather packages</h2>
+<p><strong>Recorded example. Runs locally.</strong></p>
+<pre tabindex="0"><code class="language-bash">doe-mcp app weather-points --output ./weather-points-run
+</code></pre>
+<p><a href="data/apps/weather-points/bundle.zip" download="weather-points.zip">Download complete bundle</a> · <a href="data/apps/weather-points/report.json">View report and source evidence</a> · <a href="data/apps/weather-points/manifest.json">File checksums</a></p>
+<p>Package separate Daymet extracts for Oak Ridge and Asheville from one bounded plan. Each point keeps its own CSV, Croissant metadata, response units, calendar and original envelope evidence.</p>
+<p>Plan status: <strong>complete</strong>. Completed <strong>2 of 2 points</strong> using 2 of 4 allowed HTTP attempts.</p>
+<p><a href="demos.html#weather-points">Complete walkthrough</a> · <a href="demos.html#weather-points-budget">One-request budget stop</a> · <a href="apps.html#multi-point-weather-packages">Custom plan options</a></p>
+<p><a href="data/apps/weather-points/plan.json" download="weather-points-plan.json">Point plan JSON</a> · <a href="data/apps/weather-points/points.json" download="points.json">Per-point manifest</a></p>
+<table>
+<thead>
+<tr>
+<th scope="col">Point</th>
+<th scope="col">Coordinates</th>
+<th style="text-align:right" scope="col">Daily rows</th>
+<th scope="col">Calendar dates absent</th>
+<th scope="col">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Point">Oak Ridge</td>
+<td data-label="Coordinates">35.9313, -84.3104</td>
+<td style="text-align:right" data-label="Daily rows">5</td>
+<td data-label="Calendar dates absent">2024-12-31</td>
+<td data-label="Units">deg c</td>
+</tr>
+<tr>
+<td data-label="Point">Asheville</td>
+<td data-label="Coordinates">35.5951, -82.5515</td>
+<td style="text-align:right" data-label="Daily rows">5</td>
+<td data-label="Calendar dates absent">2024-12-31</td>
+<td data-label="Units">deg c</td>
+</tr>
+</tbody>
+</table>
+<p>Daymet values are modelled grid-cell estimates. Each point's calendar omits December 31, 2024; no missing values are filled.</p>
+<p>Oak Ridge: <a href="data/apps/weather-points/oak-ridge-weather.csv" download="oak-ridge-weather.csv">Weather CSV</a> · <a href="data/apps/weather-points/oak-ridge-croissant.json" download="oak-ridge-croissant.json">Croissant metadata</a></p>
+<p>Asheville: <a href="data/apps/weather-points/asheville-weather.csv" download="asheville-weather.csv">Weather CSV</a> · <a href="data/apps/weather-points/asheville-croissant.json" download="asheville-croissant.json">Croissant metadata</a></p>
+<h3 id="scope-and-limits-2">Scope and limits</h3>
+<ul>
+<li>Each point remains a separate modelled 1 km grid-cell extract, not a station observation. Distinct query coordinates do not prove distinct grid cells; the service gives no cell centre.</li>
+<li>Every completed point has a complete Daymet calendar and its own response-derived units, citation, CSV hash and Croissant field mapping. Leap day is retained and December 31 is omitted in leap years.</li>
+<li>No missing dates or measurements are imputed, and values are not averaged or joined across points. Coordinate echoes retain the publisher's four-decimal precision.</li>
+<li>A request-budget stop retains completed points and explicitly lists unread points with unknown row counts. A publisher failure or malformed extract refuses the bundle before publication.</li>
+<li>The top-level manifest hashes exported bytes; report envelopes preserve original fetch and cache metadata. Replay clocks describe execution, with fixture capture dates separate.</li>
+</ul>
 <h2 id="doe-docket-notice-tracker">DOE docket notice tracker</h2>
 <p><strong>Recorded example. Runs locally.</strong></p>
 <pre tabindex="0"><code class="language-bash">doe-mcp app docket-tracker --output ./docket-tracker-run
@@ -152,7 +199,7 @@ body[data-location-layout]{padding-left:15rem}
 </tbody>
 </table>
 <p><a href="data/apps/docket-tracker/notices.csv">Notice CSV</a></p>
-<h3 id="scope-and-limits-2">Scope and limits</h3>
+<h3 id="scope-and-limits-3">Scope and limits</h3>
 <ul>
 <li>Federal Register DOE notice metadata only; Regulations.gov docket comments and supporting materials were not retrieved.</li>
 <li>Publication, effective and comment-close dates are separate publisher fields; absent dates remain unknown.</li>
@@ -257,7 +304,7 @@ body[data-location-layout]{padding-left:15rem}
 <p>Download the plan, edit its exact filters and selected columns, then run:</p>
 <pre tabindex="0"><code class="language-bash">doe-mcp app gcam-comparison --plan ./plan.json --output ./gcam-custom
 </code></pre>
-<h3 id="scope-and-limits-3">Scope and limits</h3>
+<h3 id="scope-and-limits-4">Scope and limits</h3>
 <ul>
 <li>These are released GCAM configuration inputs, not observations, current prices, forecasts or scenario outputs.</li>
 <li>Every selector must match exactly one row. Original decimal strings, categories and null cells are preserved.</li>
@@ -295,7 +342,7 @@ body[data-location-layout]{padding-left:15rem}
 <p>Only the original typed DOI assertions enter follow-up. Exact normalized DOI matching is required; titles, topics, grants and contracts never create edges. Unknown totals, failed sources and request limits cannot establish uniqueness or absence. No DOI landing page, repository or further relationship is fetched.</p>
 <p><a download href="data/apps/research-linkage/inventory.csv">Inventory CSV</a> · <a download href="data/apps/research-linkage/linkage.json">Linkage receipt</a> · <a download href="data/apps/research-linkage/report.json">Download original assertions and follow-up evidence</a></p>
 <p>Use <code>--live --query YOUR_TOPIC</code> for one topic across the collections, or set separate <code>--literature-query</code>, <code>--dataset-query</code> and <code>--software-query</code> values. <code>--rows</code> and <code>--page-budget</code> bound discovery. Add <code>--resolve-relationships</code> for one hop and <code>--relationship-request-budget 4</code> to cap follow-up HTTP attempts, including retries and redirects. At most eight distinct original targets are searched. <a href="research-relationships.html">Resolution rules and recorded evidence</a>.</p>
-<h3 id="scope-and-limits-4">Scope and limits</h3>
+<h3 id="scope-and-limits-5">Scope and limits</h3>
 <ul>
 <li>Each collection is searched independently. The recorded preset uses different recorded topics; co-returned records are not relationship evidence.</li>
 <li>Only exact normalized DOIs establish shared identity. Shared identity does not assert that a paper uses a dataset or software.</li>
@@ -447,7 +494,7 @@ body[data-location-layout]{padding-left:15rem}
 </table>
 <p>Display metrics are rounded to three decimals. The report retains full precision and every scored or excluded slot.</p>
 <p>Import your own declared CSVs with <code>--plan</code>, <code>--actuals</code> and <code>--forecasts</code>. The import preserves raw input hashes and attribution but cannot establish that supplied observations, issuance times or availability times are historically true. A simulation declaration remains simulation on reimport. <a href="apps.html#forecast-panel-with-common-cohorts">Input format and measurement rules</a>.</p>
-<h3 id="scope-and-limits-5">Scope and limits</h3>
+<h3 id="scope-and-limits-6">Scope and limits</h3>
 <ul>
 <li>This panel compares declared inputs, not publisher-verified observations. A simulation run does not measure real-world model performance.</li>
 <li>Every compared model and persistence use the identical eligible target set within each region and lead. Cross-region intersection mode additionally uses the same targets in every declared region.</li>
@@ -597,7 +644,7 @@ body[data-location-layout]{padding-left:15rem}
 <p><a href="data/apps/energy-assumptions/assumptions.csv">Assumptions CSV</a> · <a href="data/apps/energy-assumptions/assumptions.json">Qualified rows and evidence pointers</a></p>
 <p>Pass <code>--edition 2025</code> for the separately pinned 2025 release, and <code>--filters</code> for exact JSON qualifiers. No edition is treated as latest, and differing currency bases are not converted or blended. <a href="energy-readers.html">ATB reader and PVWatts activation limits</a>.</p>
 <p>PVWatts remains <strong>proposed</strong>: no user key, model call or real model recording is present. The report contains no fabricated photovoltaic production output.</p>
-<h3 id="scope-and-limits-6">Scope and limits</h3>
+<h3 id="scope-and-limits-7">Scope and limits</h3>
 <ul>
 <li>This run reads one pinned ATB electricity edition and release. It does not select a latest edition or blend currency bases.</li>
 <li>Rows retain publisher technology detail, resource class, metric, scenario, projection year, units, financial case, tax-credit case and capital recovery period. Multiple matches are explicit, not a chosen first row.</li>
@@ -638,7 +685,7 @@ body[data-location-layout]{padding-left:15rem}
 </tbody>
 </table>
 <p>Unknown availability stays blank in the CSV. These outcomes can support separately labelled ex-post model-only scores when you supply actual forecast inputs; they cannot supply persistence by issuance. No prospective model skill is claimed. <a href="apps.html#bpa-observation-preparation">Preparation options and evidence format</a>.</p>
-<h3 id="scope-and-limits-7">Scope and limits</h3>
+<h3 id="scope-and-limits-8">Scope and limits</h3>
 <ul>
 <li>BPA Load is a five-minute instantaneous electric-power sample in MW, not an interval mean or energy total. No aggregation or conversion is performed.</li>
 <li>Raw timestamps and an explicit caller IANA timezone assumption are retained. Ambiguous and nonexistent local times are refused.</li>

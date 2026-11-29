@@ -13,7 +13,11 @@
     {
       "file": "osti-data-explorer.json",
       "sha256": "71a7e71e7056856c76fcebc8d0234e049c0109bd35e2b1777768e408072ad398",
-      "captured_at": null
+      "captured_at": null,
+      "request_signatures": [
+        "373cf514d3b18db00b681da006d3311b8f75c8aa44d8d47f0ef42d25cb63dd1d",
+        "d5f269a685da985b3c00f8c754a266b4f290fe4750a2eb00a73e98452cc1e8af"
+      ]
     }
   ],
   "limitations": [
