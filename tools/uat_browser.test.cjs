@@ -2,7 +2,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
-const {siteBase, siteRelative, launchBrowser} = require('./uat_browser.cjs');
+const {siteBase, siteRelative, launchBrowser, waitForDemo} = require('./uat_browser.cjs');
 
 test('external targets require the explicit owned-site mode', () => {
   assert.equal(siteBase({}), 'http://127.0.0.1:4192');
@@ -33,5 +33,25 @@ for (const override of [false, true]) test('sandbox command line' + (override ? 
     const page = await browser.newPage();
     await page.setContent('<h1>Sandboxed browser</h1>');
     assert.equal(await page.locator('h1').textContent(), 'Sandboxed browser');
+  } finally {await browser.close();}
+});
+
+test('demo readiness waits for initialized visible controls', async () => {
+  const {browser} = await launchBrowser();
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<div id="picker" hidden><select id="workflow"><option>default</option><option>weather-points</option></select></div><article id="weather-points" hidden>Result</article>');
+    assert.equal(await page.locator('#workflow').inputValue(), 'default');
+    page.setDefaultTimeout(100);
+    await assert.rejects(waitForDemo(page, 'weather-points'), /Timeout/);
+    page.setDefaultTimeout(3000);
+    await page.evaluate(() => setTimeout(() => {
+      document.querySelector('#workflow').value = 'weather-points';
+      document.querySelector('#picker').hidden = false;
+      document.querySelector('article').hidden = false;
+    }, 100));
+    await waitForDemo(page, 'weather-points');
+    assert.equal(await page.locator('#workflow').inputValue(), 'weather-points');
+    assert(await page.locator('article').isVisible());
   } finally {await browser.close();}
 });

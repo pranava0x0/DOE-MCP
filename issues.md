@@ -205,3 +205,15 @@ host now loads a profile for the exact pinned Chromium executable. The
 machine-wide restriction stays enabled. Harnesses select the full Chromium
 binary for the managed launch so the profile and executable agree; explicit
 overrides still work. The launch assertion and sandbox option remain required.
+
+
+### Post-merge UAT readiness correction, 2026-11-28
+
+The main-branch run after PR #32 exposed an intermittent test failure on
+the weather landing link. The test read the select's initial value while
+its picker was still hidden and the large demo page was initializing.
+Live journeys, downloads and accessibility checks passed. The harness now
+waits for the requested selection, visible picker and active article before
+asserting the link result. A delayed-initialization regression first checks
+that the wait refuses the hidden initial state, then observes readiness.
+This test-only follow-up is linked from PR #32; no second PR is opened.
