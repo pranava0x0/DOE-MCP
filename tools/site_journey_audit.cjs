@@ -381,6 +381,8 @@ async function applicationJourney(browser, viewport, task) {
   try {
     await page.goto(base + '/index.html', {waitUntil: 'domcontentloaded'});
     await menuClick(page, page.locator('[data-location-nav] a[href="applications.html"]'), counters, 'applications');
+    // The trusted mouse click returns before document navigation finishes.
+    await page.waitForURL(base + '/applications.html', {waitUntil: 'domcontentloaded'});
     const menu = page.locator('details.location-menu');
     if (!await menu.getAttribute('open').then(value => value !== null)) {
       await click(page, menu.locator('summary'), counters, 'open page sections');
