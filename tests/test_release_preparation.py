@@ -7,6 +7,23 @@ import pytest
 from tools.prepare_release import check_sdist, check_wheel
 
 
+@pytest.mark.parametrize('name,kind', [
+    ('/src/example.py', tarfile.REGTYPE),
+    ('package/src/pipe', tarfile.FIFOTYPE),
+    ('package', tarfile.SYMTYPE),
+])
+def test_source_distribution_rejects_absolute_and_special_members(tmp_path, name, kind):
+    output = tmp_path / 'unsafe.tar.gz'
+    with tarfile.open(output, 'w:gz') as archive:
+        entry = tarfile.TarInfo(name)
+        entry.type = kind
+        if kind == tarfile.SYMTYPE:
+            entry.linkname = '/outside'
+        archive.addfile(entry)
+    with pytest.raises(ValueError, match='unsafe'):
+        check_sdist(output)
+
+
 @pytest.mark.parametrize('path', ['research/notes.md', 'design/architecture.md', '.env', 'tests/conftest.py'])
 def test_source_distribution_rejects_private_or_unneeded_paths(tmp_path, path):
     output = tmp_path / 'package.tar.gz'
