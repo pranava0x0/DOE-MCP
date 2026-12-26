@@ -134,9 +134,7 @@ Open `bibliography-worksheet.csv` to check dates, DOIs and omitted authors.
 For a count of missing soil sample measurements, run
 `doe-mcp demo soil-metadata --output ./soil`. In
 `soil-metadata-worksheet.csv`, the depth check counts a value or either end of a range in metres. The last column of each worksheet identifies the
-evidence entry in step 1 of its JSON report. See the
-[comparison with other government-data MCPs](genesis-demo-review.html#november-3-what-to-take-from-other-government-data-mcps)
-for the reasons behind these checks.
+evidence entry in step 1 of its JSON report.
 
 These examples default to recorded responses with no network or model calls. Except for the recorded Daymet package, add
 `--live` for public API reads without a key; availability and results can

@@ -18,6 +18,19 @@ AGENTS.md
 SECURITY.md
 WORKLOG.md
 WORKLOG-ARCHIVE.md
+/.sessions/
+/backlog.md
+/issues.md
+/uat.md
+/PLAN.md
+/PLANNING.md
+/NOTES.md
+/CHECKPOINT.md
+/HANDOFF.md
+/docs/backlog.*
+/docs/product-directions.*
+/docs/genesis-demo-review.*
+/docs/review-2026-11-21.*
 
 # Build and test artifacts
 .venv/
