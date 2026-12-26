@@ -34,6 +34,8 @@ RENDERED = AUTHORED + ["docs/index.html", "docs/demos.html"]
 # (phrase, surfaces, why it is out). Matched case-insensitively as a
 # substring, so keep each one specific enough not to catch a legitimate use.
 BANNED = [
+    ("Original records", ["tools/build_applications.py", "docs/applications.md", "docs/applications.html"],
+     "The application export contains normalized catalog records, not the original publisher response."),
     ("more useful unencumbered", AUTHORED, "State the registry license without a philosophical aside."),
     ("six months from now", AUTHORED, "Describe the architecture record without speculative reader narration."),
     ("all eighteen", AUTHORED,

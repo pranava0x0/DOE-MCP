@@ -326,7 +326,7 @@ Find GDR registrations through DOE Data Explorer. The recorded FORGE query retai
 
 Returned **3 records**. Repository coverage remains **unknown**; the catalog total describes this query in DOE Data Explorer, not the whole GDR repository.
 
-[Inventory CSV](data/apps/geothermal-discovery/inventory.csv) · [Original records](data/apps/geothermal-discovery/records.json)
+[Inventory CSV](data/apps/geothermal-discovery/inventory.csv) · [Normalized catalog records](data/apps/geothermal-discovery/records.json)
 
 Use `--live --query YOUR_TOPIC --rows 3 --page 1` for a bounded publisher query. This application never downloads dataset files. A topic match does not verify a well or experiment association.
 

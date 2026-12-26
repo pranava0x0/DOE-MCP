@@ -88,7 +88,7 @@ async def write_applications(root: Path) -> None:
                       "publisher metadata and checks the returned repository codes.", "",
                       f"Returned **{report['record_count']} records**. Repository coverage remains **unknown**; "
                       "the catalog total describes this query in DOE Data Explorer, not the whole GDR repository.", "",
-                      f"[Inventory CSV](data/apps/{name}/inventory.csv) · [Original records](data/apps/{name}/records.json)", "",
+                      f"[Inventory CSV](data/apps/{name}/inventory.csv) · [Normalized catalog records](data/apps/{name}/records.json)", "",
                       "Use `--live --query YOUR_TOPIC --rows 3 --page 1` for a bounded publisher query. "
                       "This application never downloads dataset files. A topic match does not verify a well or experiment association.", ""]
         elif name == "forecast-benchmark":
