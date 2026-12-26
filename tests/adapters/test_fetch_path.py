@@ -83,15 +83,80 @@ async def test_a_same_host_redirect_is_followed_and_the_body_read():
     assert result.payload == {"landed": "/b"}
 
 
-async def test_a_429_becomes_rate_limited_with_the_retry_after(monkeypatch):
-    monkeypatch.setattr(base, "RETRY_BUDGET", 0)
-
+@pytest.mark.parametrize("operation", ["fetch_json", "fetch_text", "fetch_bytes"])
+async def test_a_429_stops_without_retrying(operation):
+    calls = []
     def handler(request):
+        calls.append(request)
         return httpx.Response(429, headers={"retry-after": "7"})
 
     with pytest.raises(RateLimited) as err:
-        await fetcher(handler).fetch_json(f"https://{HOST}/v2", {})
+        await getattr(fetcher(handler), operation)(f"https://{HOST}/v2", {})
     assert err.value.retry_after_seconds == 7
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("header,expected", [
+    ("7", 7), (" 7 ", 7), ("0", 0), (None, None), ("invalid", None),
+    ("-1", None), ("1.5", None), ("\u00b2", None), ("9" * 5000, None),
+    ("Thu, 01 Jan 1970 00:02:00 GMT", 20),
+    ("Thu, 01 Jan 1970 00:00:00 GMT", 0),
+])
+def test_retry_after_forms_and_invalid_values(monkeypatch, header, expected):
+    monkeypatch.setattr(base.time, "time", lambda: 100.1)
+    assert base._retry_after_seconds(header) == expected
+
+
+@pytest.mark.parametrize("status", [429, 503])
+@pytest.mark.parametrize("header", ["60", "invalid"])
+async def test_a_publisher_retry_instruction_never_causes_an_immediate_retry(status, header):
+    calls = []
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(status, headers={"retry-after": header})
+    with pytest.raises((RateLimited, SourceUnavailable)) as err:
+        await fetcher(handler).fetch_json(f"https://{HOST}/v2", {})
+    assert len(calls) == 1
+    assert err.value.retry_after_seconds == (60 if header == "60" else None)
+    if status == 503:
+        assert err.value.status == 503
+
+
+async def test_a_429_without_retry_after_is_not_retried():
+    calls = []
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(429)
+    with pytest.raises(RateLimited) as err:
+        await fetcher(handler).fetch_json(f"https://{HOST}/v2", {})
+    assert err.value.retry_after_seconds is None
+    assert len(calls) == 1
+
+
+async def test_a_503_without_retry_after_keeps_the_bounded_retry_and_status(monkeypatch):
+    calls = []
+    async def no_sleep(_):
+        pass
+    monkeypatch.setattr(base.asyncio, "sleep", no_sleep)
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(503)
+    with pytest.raises(SourceUnavailable) as err:
+        await fetcher(handler).fetch_json(f"https://{HOST}/v2", {})
+    assert len(calls) == 2
+    assert err.value.status == 503
+    assert err.value.transport_error is None
+
+
+async def test_a_timeout_retains_safe_transport_metadata(monkeypatch):
+    monkeypatch.setattr(base, "RETRY_BUDGET", 0)
+    def handler(request):
+        raise httpx.ConnectTimeout("private request data", request=request)
+    with pytest.raises(SourceUnavailable) as err:
+        await fetcher(handler).fetch_json(f"https://{HOST}/v2", {})
+    assert err.value.transport_error == "ConnectTimeout"
+    assert err.value.status is None
+    assert "private request data" not in str(err.value)
 
 
 async def test_a_text_fetch_asks_for_text_and_returns_the_body():
