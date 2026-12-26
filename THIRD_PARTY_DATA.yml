@@ -482,6 +482,20 @@ redistributed:
     attribution_required: true
 
 
+  - source_id: gdr-discovery
+    publisher: US DOE Office of Scientific and Technical Information
+    system: DOE Data Explorer, GDR repository selection
+    url: https://www.osti.gov/dataexplorer/api/v1/records
+    retrieved: "2026-12-25"
+    content: >
+      Two untrimmed anonymous API responses: a three-row GDR FORGE query
+      and an empty nonexistent-repository control. Original request
+      parameters, response headers and capture time are retained.
+    rights: >
+      Public OSTI catalog metadata under the same terms as osti-data-explorer.
+      Described datasets retain their own rights. No dataset files are captured.
+    attribution_required: false
+
 citation_required_when_integrated:
   - source_id: arm-data-center
     publisher: ARM Data Center (ORNL)

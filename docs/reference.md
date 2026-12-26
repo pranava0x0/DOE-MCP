@@ -94,7 +94,7 @@ Search DOE-funded research literature — technical reports, journal articles, c
 
 #### `research.search_datasets`
 
-Search DOE Data Explorer (1.03M records) for DOE-funded research DATASETS. Returns metadata, DOIs, and landing pages — never the data, which lives at national labs, user facilities, and universities. Use when the user wants data rather than papers, or wants a dataset's DOI to cite. site_code filters to one repository (DOE-GDR returns the Geothermal Data Repository's 1,035 registered submissions, which is the only API route into it). For raw user-facility experimental data — beamline shots, reactor runs — expect nothing: that is proposal-gated by design, not a gap.
+Search DOE Data Explorer for DOE-funded research DATASETS. Returns metadata, DOIs, and landing pages — never the data, which lives at national labs, user facilities, and universities. Use when the user wants data rather than papers, or wants a dataset's DOI to cite. site_code filters to one repository (DOE-GDR selects Geothermal Data Repository registrations). Returned repository codes are checked; coverage of the repository outside this catalog remains unknown. For raw user-facility experimental data — beamline shots, reactor runs — expect nothing: that is proposal-gated by design, not a gap.
 
 | Argument | Type | Required | Default |
 |---|---|---|---|

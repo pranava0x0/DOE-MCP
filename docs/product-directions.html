@@ -1,0 +1,472 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications beyond demonstrations — DOE-MCP</title><link rel="icon" href="data:,">
+<link rel="canonical" href="https://pranava0x0.github.io/DOE-MCP/product-directions.html">
+<meta name="description" content="Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.">
+<meta property="og:title" content="Applications beyond demonstrations">
+<meta property="og:description" content="Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pranava0x0.github.io/DOE-MCP/product-directions.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="text/markdown" href="product-directions.md">
+<link rel="describedby" type="text/plain" href="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Applications beyond demonstrations", "url": "https://pranava0x0.github.io/DOE-MCP/product-directions.html", "description": "Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.", "isPartOf": {"@type": "WebSite", "name": "DOE-MCP", "url": "https://pranava0x0.github.io/DOE-MCP/"}}</script>
+<style>
+:root{color-scheme:light;--ink:#202630;--paper:#fff;--accent:#174ea6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid #174ea6;outline-offset:4px}
+header,main{max-width:1040px;margin:auto;padding:24px}header{border-bottom:1px solid #cbd2dc}
+nav{display:flex;gap:20px;flex-wrap:wrap}h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.2;scroll-margin-top:1rem}
+pre{overflow:auto;background:#f3f5f7;padding:16px;border-radius:6px}code{font-size:.9em}
+table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}td,th{padding:9px;border:1px solid #cbd2dc;text-align:left}
+main{overflow-wrap:anywhere}.skip{position:absolute;top:-100px}.skip:focus{top:0;background:white;padding:10px}
+.application-page pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){
+.application-page table,.application-page tbody,.application-page tr,.application-page td{display:block;width:100%}
+.application-page table{overflow:visible}
+.application-page thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.application-page tr{border:1px solid #cbd2dc;margin:12px 0;padding:8px}
+.application-page td{border:0;padding:6px 8px;text-align:left!important}
+.application-page td::before{content:attr(data-label);display:block;font-size:.8em;font-weight:600;color:#174ea6}
+}
+
+.page-location{position:sticky;top:0;color:#202630;background:#edf3fc;border-bottom:1px solid #cbd2dc;z-index:8}
+.page-location *{box-sizing:border-box}
+.page-location .location-home{font:700 1rem/1.4 system-ui,sans-serif;color:#174ea6;min-height:44px;padding:10px 16px;border:0}
+.page-location .site-links{border-top:1px solid #cbd2dc;margin-top:12px;padding-top:8px}
+.page-location .location-source{margin:8px 0 0;font-size:.8rem}
+.page-location .location-menu{margin:0;border:0;border-radius:0;background:inherit}
+.page-location .location-toggle{min-height:44px;padding:10px 16px;cursor:pointer;line-height:1.45;font:600 .9rem/1.45 system-ui,sans-serif}
+.page-location .location-toggle [data-current-location]{font-weight:400;margin-left:8px;color:#4b5563}
+.page-location .location-toggle:focus-visible,.page-location a:focus-visible{outline:3px solid #174ea6;outline-offset:-3px}
+.page-location nav{display:block;padding:8px 12px;background:inherit}
+.page-location .location-context{font:650 .9rem/1.45 system-ui,sans-serif;margin:4px 8px 10px;overflow-wrap:anywhere}
+.page-location ul{display:block;list-style:none;padding:0;margin:0}
+.page-location li{margin:0;padding:0;line-height:1.35}
+.page-location a{display:block;min-height:36px;padding:8px 10px;border-left:3px solid transparent;color:#3f4b5c;text-decoration:none;font:400 .87rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+.page-location .location-depth-1 a{padding-left:22px;font-size:.81rem}
+.page-location a:hover{background:#eaf1fc}
+.page-location a[aria-current="location"]{border-left-color:#174ea6;background:#eaf1fc;color:#153f83;font-weight:700}
+[data-location-target]{scroll-margin-top:var(--location-offset,70px)}
+@media(min-width:1200px){
+body:has(.page-location){padding-left:15rem}
+.page-location{position:fixed;left:0;top:0;bottom:0;width:15rem;border:0;border-right:1px solid #cbd2dc;overflow:auto;padding:16px 8px}
+/* Preserve focus until layout() transfers it to a desktop section link. */
+.page-location .location-menu[open]>.location-toggle:not(:focus){display:none}
+}
+@media(max-width:1199px){
+.page-location{display:flex;align-items:flex-start;background:#edf3fc}
+.page-location .location-menu{flex:1;min-width:0}.page-location .location-toggle{display:list-item;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.page-location [data-current-location]{display:none}
+.page-location nav{position:absolute;left:0;right:0;top:100%;max-height:75vh;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #cbd2dc;background:#edf3fc}
+.page-location a{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style></head><body class="" data-location-layout><a class="skip" href="#content">Skip to content</a>
+<aside class="page-location" data-location-nav data-location-context="Applications beyond demonstrations" data-location-topbar=""><a class="location-home" href="index.html">DOE-MCP</a><details class="location-menu" open><summary class="location-toggle"><span>Menu</span><span data-current-location>Overview</span></summary><nav aria-label="Site navigation"><p class="location-context" hidden>Applications beyond demonstrations</p><ul data-location-links><li class="location-depth-0"><a href="#applications-beyond-demonstrations" aria-current="location">Overview</a></li><li class="location-depth-0"><a href="#a-direction-for-every-application">A direction for every application</a></li><li class="location-depth-0"><a href="#take-weather-preparation-deep">Take weather preparation deep</a></li><li class="location-depth-0"><a href="#take-energy-assumptions-deep">Take energy assumptions deep</a></li><li class="location-depth-0"><a href="#take-forecast-evaluation-deep">Take forecast evaluation deep</a></li><li class="location-depth-0"><a href="#more-tools-and-servers">More tools and servers</a></li><li class="location-depth-0"><a href="#other-recorded-workflows-worth-developing">Other recorded workflows worth developing</a></li><li class="location-depth-0"><a href="#suggested-sequence">Suggested sequence</a></li></ul><ul class="site-links"><li><a href="index.html#overview-demos">Demos</a></li><li><a href="applications.html">Applications</a></li><li><a href="index.html#start-install">Install</a></li><li><a href="index.html#registry-sources">Sources</a></li><li><a href="guide.html">Guide</a></li><li><a href="reference.html">Tool reference</a></li><li><a href="evaluation-example.html">Evaluation</a></li><li><a href="backlog.html">Project backlog</a></li></ul><p class="location-source"><a href="https://github.com/pranava0x0/DOE-MCP">GitHub source</a></p></nav></details></aside><main id="content" tabindex="-1"><h1 id="applications-beyond-demonstrations">Applications beyond demonstrations</h1>
+<p>These are product proposals based on the current applications and recorded
+workflows, reviewed on 2026-12-25. They describe work to build and validate, not
+measured customer demand, model performance or production service readiness.</p>
+<p>The strongest first product is a <strong>weather-data preparation workbench</strong>. It has
+an existing path from a user-supplied plan to checked files, citations and an
+export. A researcher could repeat that job across study sites. The second is an
+<strong>energy-assumptions workspace</strong>, where preserving exact selections and releases
+could reduce repeated spreadsheet preparation. Validate both with actual users
+before building accounts, billing or a hosted service.</p>
+<h2 id="a-direction-for-every-application">A direction for every application</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Current application</th>
+<th scope="col">Recurring user and job</th>
+<th scope="col">Product depth to add</th>
+<th scope="col">Evidence needed before calling it ready</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Current application">Weather package builder</td>
+<td data-label="Recurring user and job">Researcher preparing one study site's daily weather</td>
+<td data-label="Product depth to add">Saved study configuration, variable selection, calendar diagnostics, export validation and rerun comparison</td>
+<td data-label="Evidence needed before calling it ready">A researcher imports the package into an independent analysis and can explain excluded dates and units.</td>
+</tr>
+<tr>
+<td data-label="Current application">Multi-point weather packages</td>
+<td data-label="Recurring user and job">Environmental analyst managing a study-site panel</td>
+<td data-label="Product depth to add">Site-file import, plan preview, durable jobs, per-point retries, resume, quality reports and project history</td>
+<td data-label="Evidence needed before calling it ready">Interrupted jobs resume without duplicate requests or lost evidence; real study sites produce usable packages.</td>
+</tr>
+<tr>
+<td data-label="Current application">Grid forecast benchmark</td>
+<td data-label="Recurring user and job">Analyst evaluating a submitted short-horizon forecast</td>
+<td data-label="Product depth to add">Immutable forecast submissions, issuance checks, planned scoring windows, rolling metrics and error diagnosis</td>
+<td data-label="Evidence needed before calling it ready">Genuine forecasts are stored before targets occur; outcome availability and missingness are independently documented.</td>
+</tr>
+<tr>
+<td data-label="Current application">Forecast panel with common cohorts</td>
+<td data-label="Recurring user and job">Team comparing several models and regions</td>
+<td data-label="Product depth to add">Model registry, cohort explorer, lead-time views, exclusion drill-down, uncertainty estimates and repeatable evaluation reports</td>
+<td data-label="Evidence needed before calling it ready">Models and baselines use the same eligible targets; conclusions survive a predeclared evaluation on real submissions.</td>
+</tr>
+<tr>
+<td data-label="Current application">BPA observation preparation</td>
+<td data-label="Recurring user and job">Data engineer building an evaluation dataset</td>
+<td data-label="Product depth to add">Append-only observation imports, duplicate/revision handling, availability receipts and explicit timezone decisions</td>
+<td data-label="Evidence needed before calling it ready">Historical availability remains unknown unless supported; revisions can be traced to their original bytes.</td>
+</tr>
+<tr>
+<td data-label="Current application">DOE docket notice tracker</td>
+<td data-label="Recurring user and job">Research or policy team maintaining a docket reading list</td>
+<td data-label="Product depth to add">Saved searches, review queues, snapshot comparison, explicit date fields, annotations and exportable briefings</td>
+<td data-label="Evidence needed before calling it ready">Users distinguish new-to-query records from new notices, and catalog absence from withdrawal. Legal interpretation stays with the reviewer.</td>
+</tr>
+<tr>
+<td data-label="Current application">GCAM comparison receipts</td>
+<td data-label="Recurring user and job">Modeler reviewing configuration assumptions</td>
+<td data-label="Product depth to add">Named selection sets, region-mapping review, schema-aware release comparison, explicit conversion recipes and approval notes</td>
+<td data-label="Evidence needed before calling it ready">Domain reviewers can reproduce every selected cell and confirm valid units and region conventions. No scenario result is implied by an input.</td>
+</tr>
+<tr>
+<td data-label="Current application">Research artifact linkage explorer</td>
+<td data-label="Recurring user and job">Research librarian or project analyst tracing research outputs</td>
+<td data-label="Product depth to add">Persistent evidence graph, versioned searches, curated assertions, unresolved-link queues and citation exports</td>
+<td data-label="Evidence needed before calling it ready">Every asserted edge has publisher or reviewer evidence; ambiguous DOI matches remain visible.</td>
+</tr>
+<tr>
+<td data-label="Current application">ATB energy assumptions reader</td>
+<td data-label="Recurring user and job">Energy analyst preparing a study's assumption book</td>
+<td data-label="Product depth to add">Saved scenario selections, edition comparisons, unit/currency controls, sensitivity inputs and spreadsheet exports</td>
+<td data-label="Evidence needed before calling it ready">Each exported assumption can be traced to a pinned release and exact qualifiers; no blended currency basis enters silently.</td>
+</tr>
+<tr>
+<td data-label="Current application">Geothermal dataset discovery</td>
+<td data-label="Recurring user and job">Geothermal researcher assembling a data inventory</td>
+<td data-label="Product depth to add">Project and well curation, dataset cards, owner-supplied file manifests, license review and study-specific collections</td>
+<td data-label="Evidence needed before calling it ready">Catalog topic matches are reviewed before being labelled as experiment associations; repository coverage stays explicit.</td>
+</tr>
+<tr>
+<td data-label="Current application">Evaluation matrix example</td>
+<td data-label="Recurring user and job">Maintainer deciding whether a skill improves answers</td>
+<td data-label="Product depth to add">Human review import, blinded grading, adjudication, rubric versions and separate quality/cost reports</td>
+<td data-label="Evidence needed before calling it ready">Reviews bind to exact answers and rubrics; missing grades stay unknown; real provider usage is distinguished from simulations.</td>
+</tr>
+<tr>
+<td data-label="Current application">Bundle comparison</td>
+<td data-label="Recurring user and job">Any team reviewing a rerun</td>
+<td data-label="Product depth to add">Stable record identities per application, reviewable change groups, saved dispositions and links back to source evidence</td>
+<td data-label="Evidence needed before calling it ready">Row reordering is distinguished from changes; changed selections and incomplete coverage cannot be mistaken for publisher revisions.</td>
+</tr>
+</tbody>
+</table>
+<p>The single-point and multi-point weather applications should become modes of one
+product. The forecast benchmark, forecast panel and BPA importer should likewise
+form one evaluation workflow. They do not need separate user accounts or sites.</p>
+<h2 id="take-weather-preparation-deep">Take weather preparation deep</h2>
+<p>Build a local workspace first. The user creates a study, imports a site CSV,
+chooses dates and variables, reviews the request plan, then starts a job. Each
+point moves through planned, running, complete, failed or stopped. Completed
+artifacts remain immutable. A resumed job keeps its original plan and records
+new retrievals separately.</p>
+<p>The first release should include:</p>
+<ol>
+<li>A versioned study plan with stable point IDs, coordinate validation and
+explicit variable/unit declarations. Detect duplicate locations before reads.</li>
+<li>A durable local job journal. Resume only unfinished work, enforce a shared
+request budget and preserve the reason each point stopped.</li>
+<li>A review screen for missing dates, calendar conventions, nulls, source changes
+and unit statements. Do not silently impute or relabel modelled weather as
+station observations.</li>
+<li>A run history with comparisons and user annotations. A changed retrieval time
+should not look like a changed temperature.</li>
+<li>CSV, Croissant and evidence exports plus a reproducible Python import example.
+Add formats such as NetCDF only after agreeing on their dimension conventions.</li>
+</ol>
+<p>A local browser interface can sit over the existing application layer. Store
+plans, job state and annotations locally; keep publisher access in the existing
+GET-only adapters. The UI should never need direct publisher credentials.
+A hosted worker, multi-user access and scheduled collection would be later
+operating decisions with their own data-retention and authorization design.</p>
+<p>Proposed pilot: two researchers each bring an actual site list and downstream
+analysis. Record time to first usable package, manual cleanup steps, failed
+points, resumed work and evidence questions. A useful exit criterion is that
+both can rerun their study and import the result without editing generated
+files. That target is a proposed acceptance criterion, not an achieved result.</p>
+<h2 id="take-energy-assumptions-deep">Take energy assumptions deep</h2>
+<p>Combine ATB selections and GCAM receipts in a study workspace while retaining
+their different scientific meanings. A study has a question, named selections,
+release pins, reviewers and exports. Each assumption keeps its qualifiers,
+region convention, unit statement, currency year and source row.</p>
+<p>The first substantive feature is a reviewed assumption book: the user selects
+rows, resolves ambiguity, accepts or rejects each selection and exports a table
+with evidence. Then add edition comparison with explicit joins and unmatched
+rows. A changed category vocabulary requires a reviewed mapping, not fuzzy
+matching. Currency conversion requires a separately selected source and recipe.</p>
+<p>A later sensitivity workspace could let users supply their own calculation and
+vary declared inputs. Keep scenario assumptions, calculations and observed data
+separate in the report. PVWatts and Cambium can join only after their existing
+credential, policy and recording requirements are met.</p>
+<p>Proposed pilot: an analyst rebuilds an existing assumption spreadsheet from
+pinned selections, then changes one edition. Success means they can account for
+every changed cell, missing match and currency convention. No investment or
+engineering accuracy claim follows from reproducing a spreadsheet.</p>
+<h2 id="take-forecast-evaluation-deep">Take forecast evaluation deep</h2>
+<p>This is potentially the most demanding application. Its central asset would be
+an auditable record of what was submitted and available at each issuance time.
+Start with file imports and an immutable local submission log. An imported
+historical forecast still carries a caller assertion about its issuance time;
+recording it today cannot prove that it existed before the target occurred.</p>
+<p>Separate ingestion, validation, cohort construction, scoring and review. Preserve
+revised observations and score releases explicitly. Add rolling windows and
+paired uncertainty estimates only after specifying how dependence between
+nearby time steps is handled. An exclusion explorer should explain every absent
+model/region/lead/target combination before showing aggregate metrics.</p>
+<p>The production milestone is a prospective pilot with real submissions, frozen
+rules and predeclared baselines. Simulation presets remain useful for testing
+and onboarding, but cannot supply that result. This path needs a participating
+forecast owner more than another chart.</p>
+<h2 id="more-tools-and-servers">More tools and servers</h2>
+<p>These candidates come from the local registry and existing capability boundaries.
+Access and publisher behavior must be rechecked before activation. Proposed tool
+names below are suggestions, not callable tools.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Candidate</th>
+<th scope="col">Suggested tools or application</th>
+<th scope="col">Existing boundary or new server</th>
+<th scope="col">Next evidence or implementation step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Candidate">Renewable project and queue analysis</td>
+<td data-label="Suggested tools or application">Edition discovery, exact project selection, queue-entry comparison</td>
+<td data-label="Existing boundary or new server">Extend energy-data using LBNL dataset candidates</td>
+<td data-label="Next evidence or implementation step">Review each edition's schema, rights, identifiers and supported downloads; record real bytes.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Hourly grid scenarios</td>
+<td data-label="Suggested tools or application">Cambium edition/table discovery and bounded scenario slices</td>
+<td data-label="Existing boundary or new server">Extend energy-tech</td>
+<td data-label="Next evidence or implementation step">Verify a supported download and define scenario, region, year, hour and timezone semantics.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Utility tariff comparison</td>
+<td data-label="Suggested tools or application">Rate lookup and a bill-input worksheet</td>
+<td data-label="Existing boundary or new server">Extend energy-tech through the proposed URDB source</td>
+<td data-label="Next evidence or implementation step">Verify publisher policy, credentials and tariff structures before attempting a bill calculation.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Storage degradation study</td>
+<td data-label="Suggested tools or application">Cycle-file inspection, test-condition comparison and capacity-retention worksheet</td>
+<td data-label="Existing boundary or new server">Extend energy-tech through BatteryArchive</td>
+<td data-label="Next evidence or implementation step">Confirm per-dataset rights and stable downloadable files; preserve protocol differences.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Environmental monitoring review</td>
+<td data-label="Suggested tools or application">Station discovery and bounded analyte/time-series reads</td>
+<td data-label="Existing boundary or new server">Extend earth through GEMS or PHOENIX candidates</td>
+<td data-label="Next evidence or implementation step">Verify the documented machine route; define detection limits, qualifiers and sampling locations.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Microbiome cohort builder</td>
+<td data-label="Suggested tools or application">Missingness report, metadata predicates and an evidence-preserving sample export</td>
+<td data-label="Existing boundary or new server">Extend bio over current NMDC reads</td>
+<td data-label="Next evidence or implementation step">Define supported metadata fields and bounded pagination; do not imply biological comparability from matching labels.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Climate archive manifest</td>
+<td data-label="Suggested tools or application">Dataset/file selection and a downloadable analysis manifest</td>
+<td data-label="Existing boundary or new server">Extend earth over existing ESGF discovery</td>
+<td data-label="Next evidence or implementation step">Preserve model, experiment, member, grid and version; define duplicate handling before downloading any arrays.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Materials screening notebook</td>
+<td data-label="Suggested tools or application">Exact property filters and structure/basis evidence exports</td>
+<td data-label="Existing boundary or new server">Extend materials</td>
+<td data-label="Next evidence or implementation step">Establish comparable calculation methods and units; a structure match alone is not a validated property comparison.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Public awards and projects</td>
+<td data-label="Suggested tools or application">Award search, project snapshots and funding-period summaries</td>
+<td data-label="Existing boundary or new server">Candidate doe-projects server</td>
+<td data-label="Next evidence or implementation step">Verify reusable identifiers, access and retention terms for selected proposed sources. Do not join by project title alone.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Public evaluated nuclear data</td>
+<td data-label="Suggested tools or application">Nuclide lookup and versioned decay-data tables</td>
+<td data-label="Existing boundary or new server">Candidate doe-nuclear server</td>
+<td data-label="Next evidence or implementation step">Resolve the registry's bulk-file versus API choice, snapshot version, units and uncertainty semantics.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Docket evidence workspace</td>
+<td data-label="Suggested tools or application">Docket metadata, document inventories and review history</td>
+<td data-label="Existing boundary or new server">Candidate doe-docs when its credential boundary is justified</td>
+<td data-label="Next evidence or implementation step">Retain the Regulations.gov activation gate and complete real recordings within quota.</td>
+</tr>
+<tr>
+<td data-label="Candidate">Building-model input review</td>
+<td data-label="Suggested tools or application">Weather-file checks and model-input inspection</td>
+<td data-label="Existing boundary or new server">Future domain only if demand supports it</td>
+<td data-label="Next evidence or implementation step">Validate supplied files first. Model execution is a separate scope from the current read-only publisher adapters.</td>
+</tr>
+</tbody>
+</table>
+<p>Avoid adding a new server merely to give one application a name. A new domain,
+credential boundary or dependency burden should justify it. Existing tool-count
+ceilings still apply; prefer parameters and coherent operations over convenience
+wrappers that duplicate a tool.</p>
+<h2 id="other-recorded-workflows-worth-developing">Other recorded workflows worth developing</h2>
+<p>The individual worksheets also suggest useful modules:</p>
+<ul>
+<li>Literature evidence, bibliography and dataset-card walks can supply the
+research workspace's citation export and dataset-owner review queue.</li>
+<li>Outage-history and facility-inventory walks can supply an outage-study planner
+that checks release scope, geography and the denominator needed for a rate.
+Do not calculate a rate from catalog metadata alone.</li>
+<li>Soil metadata and microbiome walks can supply a cohort quality report, keeping
+missing coordinates, dates and depths explicit.</li>
+<li>GCAM cooling, geothermal, land, water, emissions and economy worksheets can
+become reviewed checks within the assumption book. Their interpretations
+should stay attached to the table and release they were written for.</li>
+<li>Facility-status clocks can support a reading dashboard with separate current
+status and maintenance evidence. Job submission remains outside this project.</li>
+<li>Partial-source, blocked-source and budget-stop examples should become product
+acceptance cases, so failures and incomplete results remain understandable.</li>
+</ul>
+<h2 id="suggested-sequence">Suggested sequence</h2>
+<p>First finish the local comparison and installation foundations. Then pilot the
+weather workbench, beginning with durable plans and resume. In parallel planning,
+validate demand for the assumption book using an existing analyst spreadsheet.
+Keep forecast evaluation as a distinct prospective pilot. Add a new publisher
+only when it closes a specific user workflow and its evidence requirements are met.</p>
+</main><script>
+(()=>{
+  const shell=document.querySelector('[data-location-nav]');
+  if(!shell)return;
+  const disclosure=shell.querySelector('.location-menu');
+  const toggle=shell.querySelector('.location-toggle');
+  const links=shell.querySelector('[data-location-links]');
+  const currentText=shell.querySelector('[data-current-location]');
+  const contextText=shell.querySelector('.location-context');
+  const desktop=matchMedia('(min-width:1200px)');
+  let context=shell.dataset.locationContext||'', targets=[], pending=false, last='';
+  document.body.dataset.locationLayout='';
+  const decode=value=>{try{return decodeURIComponent(value);}catch{return '';}};
+  function visible(el){
+    if(!el||el.closest('[hidden]')||!el.getClientRects().length)return false;
+    for(let ancestor=el.parentElement;ancestor;ancestor=ancestor.parentElement){
+      if(ancestor.tagName==='DETAILS'&&!ancestor.open){
+        const summary=ancestor.querySelector(':scope > summary');
+        if(!summary||!summary.contains(el))return false;
+      }
+    }
+    return getComputedStyle(el).visibility!=='hidden';
+  }
+  function measure(){
+    const selector=shell.dataset.locationTopbar;
+    const bar=selector?document.querySelector(selector):null;
+    const height=bar&&visible(bar)?bar.getBoundingClientRect().height:0;
+    document.documentElement.style.setProperty('--location-site-top',height+'px');
+    const own=desktop.matches?0:shell.getBoundingClientRect().height;
+    document.documentElement.style.setProperty('--location-offset',(height+own+16)+'px');
+    shell.dataset.locationOffset=String(height+own+16);
+    return height+own+16;
+  }
+  function setCurrent(item){
+    if(!item)return;
+    for(const anchor of links.querySelectorAll('a')){
+      if(decode(anchor.hash.slice(1))===item.id)anchor.setAttribute('aria-current','location');
+      else anchor.removeAttribute('aria-current');
+    }
+    const label=item.label;
+    if(currentText.textContent!==label)currentText.textContent=label;
+    shell.dataset.currentTarget=item.id;
+    if(last!==item.id){
+      last=item.id;
+      document.dispatchEvent(new CustomEvent('location:current',{detail:{id:item.id}}));
+    }
+  }
+  function update(){
+    pending=false;
+    const offset=measure();
+    const eligible=targets.filter(item=>visible(item.el));
+    let item=eligible[0];
+    for(const candidate of eligible){if(candidate.el.getBoundingClientRect().top<=offset+8)item=candidate;else break;}
+    const page=document.scrollingElement;
+    if(page.scrollHeight>innerHeight+2&&page.scrollTop+innerHeight>=page.scrollHeight-2)item=eligible.at(-1)||item;
+    setCurrent(item);
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
+  function configure(entries,newContext){
+    if(newContext!==undefined)context=newContext;
+    contextText.textContent=context||'On this page';
+    const restoreLinkFocus=links.contains(document.activeElement);
+    if(entries){
+      links.replaceChildren();
+      for(const entry of entries){
+        const li=document.createElement('li'),anchor=document.createElement('a');
+        li.className='location-depth-'+(entry.depth||0);
+        anchor.href='#'+encodeURIComponent(entry.id);anchor.textContent=entry.label;
+        li.append(anchor);links.append(li);
+      }
+    }
+    targets=[...links.querySelectorAll('a[href^="#"]')].map(anchor=>{
+      const id=decode(anchor.hash.slice(1));return{id,label:anchor.textContent,el:document.getElementById(id)};
+    }).filter(item=>item.el);
+    targets.sort((a,b)=>a.el===b.el?0:a.el.compareDocumentPosition(b.el)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+    for(const target of targets)target.el.dataset.locationTarget='';
+    if(entries&&restoreLinkFocus)links.querySelector('a')?.focus({preventScroll:true});
+    last='';schedule();
+  }
+  function reveal(target){
+    document.dispatchEvent(new CustomEvent('location:reveal',{detail:{target}}));
+    for(let node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}
+    const own=target.querySelector('details.sect');if(own)own.open=true;
+    for(let sibling=target.nextElementSibling;sibling&&!/^H[1-4]$/.test(sibling.tagName);sibling=sibling.nextElementSibling){
+      if(sibling.tagName==='DETAILS'){sibling.open=true;break;}
+    }
+  }
+  function navigate(id,{push=true,focus=true}={}){
+    const target=document.getElementById(id);if(!target)return false;
+    target.dataset.locationTarget='';
+    reveal(target);
+    const menuHadFocus=links.contains(document.activeElement);
+    if(!desktop.matches)disclosure.open=false;
+    measure();
+    if(!focus&&menuHadFocus&&!desktop.matches)toggle.focus({preventScroll:true});
+    if(push&&decode(location.hash.slice(1))!==id){try{history.pushState(null,'','#'+encodeURIComponent(id));}catch{}}
+    if(focus){if(!target.hasAttribute('tabindex'))target.tabIndex=-1;target.focus({preventScroll:true});}
+    target.scrollIntoView({block:'start',behavior:'auto'});schedule();return true;
+  }
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const anchor=event.target instanceof Element?event.target.closest('a[href^="#"]'):null;
+    if(!anchor||anchor.hasAttribute('download')||anchor.target&&anchor.target!=='_self')return;
+    const id=decode(anchor.getAttribute('href').slice(1));if(!id||!document.getElementById(id))return;
+    event.preventDefault();navigate(id);
+  });
+  const follow=()=>{const id=decode(location.hash.slice(1));
+    if(!id||!navigate(id,{push:false,focus:false})){document.dispatchEvent(new CustomEvent('location:reset'));schedule();}
+  };
+  addEventListener('hashchange',follow);addEventListener('popstate',follow);
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+  document.addEventListener('toggle',schedule,true);
+  disclosure.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!desktop.matches&&disclosure.open){disclosure.open=false;toggle.focus({preventScroll:true});event.preventDefault();}
+  });
+  document.addEventListener('focusin',event=>{
+    if(!desktop.matches&&disclosure.open&&!shell.contains(event.target)){disclosure.open=false;schedule();}
+  });
+  function layout(){
+    const toggleFocused=document.activeElement===toggle;
+    disclosure.open=desktop.matches||shell.querySelector('nav').contains(document.activeElement);
+    if(desktop.matches&&toggleFocused)(links.querySelector('[aria-current]')||links.querySelector('a'))?.focus({preventScroll:true});
+    schedule();
+  }
+  desktop.addEventListener('change',layout);
+  new ResizeObserver(schedule).observe(shell);
+  const bar=shell.dataset.locationTopbar?document.querySelector(shell.dataset.locationTopbar):null;
+  if(bar)new ResizeObserver(schedule).observe(bar);
+  window.DOELocation={configure,navigate,refresh:schedule};
+  configure();layout();requestAnimationFrame(follow);
+})();
+</script></body></html>

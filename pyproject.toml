@@ -81,7 +81,7 @@ doe-power = "doe_mcp.servers.power:main"
 doe-economy = "doe_mcp.servers.economy:main"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
@@ -106,3 +106,12 @@ files = ["src/doe_mcp/core/envelope.py", "src/doe_mcp/adapters/osti_family.py"]
 follow_imports = "skip"
 check_untyped_defs = true
 warn_unused_ignores = true
+
+# Source releases contain only the code and assets needed to rebuild the wheel.
+# Local research, design notes, sessions and site captures stay in the checkout.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/doe_mcp", "/sources", "/schemas", "/skills", "/licenses",
+    "/tests/fixtures", "/pyproject.toml", "/README.md", "/LICENSE",
+    "/NOTICE", "/THIRD_PARTY_DATA.yml",
+]

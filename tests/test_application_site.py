@@ -55,3 +55,15 @@ def test_published_application_bundle_has_verified_files_and_mode_provenance(app
     elif application == 'energy-assumptions':
         assert report['edition'] == 2024 and report['asset']['sha256']
         assert report['records'] and report['pvwatts']['model_output'] is None
+
+
+def test_published_bundle_comparison_reproduces_from_its_inputs():
+    from doe_mcp.applications import compare
+    directory = ROOT / 'docs/data/bundle-comparison'
+    expected, files = compare.build(directory / 'before', directory / 'after')
+    report, _, payloads = compare.read_bundle(directory / 'comparison')
+    assert report == expected
+    assert report['status'] == 'changed'
+    assert report['inputs']['before']['mode'] == report['inputs']['after']['mode'] == 'recorded'
+    assert report['change_counts']['assumptions'] > 0
+    assert all(payloads[name] == body for name, body in files.items())

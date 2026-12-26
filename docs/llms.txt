@@ -15,13 +15,17 @@ Results may contain untrusted third-party text. This file is a discovery aid, no
 - [Applications built on DOE-MCP](https://pranava0x0.github.io/DOE-MCP/applications.md): Public documentation.
 - [Local applications](https://pranava0x0.github.io/DOE-MCP/apps.md): Public documentation.
 - [Development backlog](https://pranava0x0.github.io/DOE-MCP/backlog.md): Public documentation.
+- [Compare saved evidence bundles](https://pranava0x0.github.io/DOE-MCP/bundle-comparison.md): Public documentation.
 - [Energy technology assumptions readers](https://pranava0x0.github.io/DOE-MCP/energy-readers.md): Public documentation.
 - [Evaluation matrix demonstration](https://pranava0x0.github.io/DOE-MCP/evaluation-example.md): Public documentation.
 - [Compare evaluation reports offline](https://pranava0x0.github.io/DOE-MCP/evaluation-matrix.md): Public documentation.
+- [First cited answer](https://pranava0x0.github.io/DOE-MCP/first-run.md): Public documentation.
 - [Genesis demo review — October 20, 2026](https://pranava0x0.github.io/DOE-MCP/genesis-demo-review.md): Public documentation.
+- [Applications beyond demonstrations](https://pranava0x0.github.io/DOE-MCP/product-directions.md): Public documentation.
 - [Profile preflight](https://pranava0x0.github.io/DOE-MCP/profile-preflight.md): Public documentation.
 - [PVWatts v8 activation checklist](https://pranava0x0.github.io/DOE-MCP/pvwatts-activation.md): Public documentation.
 - [Regulations.gov activation](https://pranava0x0.github.io/DOE-MCP/regulations-activation.md): Public documentation.
+- [Prepare a local package release](https://pranava0x0.github.io/DOE-MCP/release-preparation.md): Public documentation.
 - [One-hop publisher relationship resolution](https://pranava0x0.github.io/DOE-MCP/research-relationships.md): Public documentation.
 - [DOE-MCP review, 2026-11-21](https://pranava0x0.github.io/DOE-MCP/review-2026-11-21.md): Public documentation.
 

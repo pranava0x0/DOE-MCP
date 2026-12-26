@@ -1,0 +1,116 @@
+[
+  {
+    "id": "1287558",
+    "title": "Fallon FORGE: ArcGIS Site Location and Geologic Model Range Polygons",
+    "authors": [
+      "Blankenship, Doug [Sandia National Laboratories]"
+    ],
+    "publication_date": "2016-02-29",
+    "product_type": "Dataset",
+    "doi": "10.15121/1287558",
+    "research_orgs": [
+      "DOE Geothermal Data Repository",
+      "Sandia National Laboratories"
+    ],
+    "site_code": "DOE-GDR",
+    "related_artifacts": {
+      "assertions": [],
+      "unparsed_count": 0
+    },
+    "description": "A zip file containing two ArcGIS polygons of the FORGE site located in Fallon, Nevada. FallonFORGE3DGeologicModelRange is the 3D geologic model range and FallonFORGESite is the FORGE site location.",
+    "subjects": [
+      "15 GEOTHERMAL ENERGY",
+      "ArcGIS",
+      "EGS",
+      "Fallon",
+      "FORGE",
+      "geologic",
+      "geology",
+      "geospatial data",
+      "geothermal",
+      "GIS"
+    ],
+    "subjects_truncated": 9,
+    "sponsor_orgs": [
+      "USDOE Office of Energy Efficiency and Renewable Energy (EERE), Geothermal Technologies Program (EE-2C)"
+    ],
+    "site_url": "https://gdr.openei.org/submissions/784",
+    "source_id": "osti-data-explorer"
+  },
+  {
+    "id": "1254445",
+    "title": "West Flank Coso FORGE Digital Elevation Model and Geology Shapefiles",
+    "authors": [
+      "Blankenship, Doug [Sandia National Laboratories]"
+    ],
+    "publication_date": "2015-12-20",
+    "product_type": "Dataset",
+    "doi": "10.15121/1254445",
+    "research_orgs": [
+      "DOE Geothermal Data Repository",
+      "Sandia National Laboratories"
+    ],
+    "site_code": "DOE-GDR",
+    "related_artifacts": {
+      "assertions": [],
+      "unparsed_count": 0
+    },
+    "description": "Geologic ArcGIS data of West Flank Coso, Ca FORGE site from a unpublished map by Rich Whitmarsh. The zip file includes a DEM, hillshade and four shapefiles of the general outlines of FORGE area.",
+    "subjects": [
+      "15 GEOTHERMAL ENERGY",
+      "3D model",
+      "ArcGIS data",
+      "boundaries",
+      "boundary",
+      "California",
+      "Coso",
+      "DEM",
+      "digital elevation model",
+      "EGS"
+    ],
+    "subjects_truncated": 13,
+    "sponsor_orgs": [
+      "USDOE Office of Energy Efficiency and Renewable Energy (EERE), Geothermal Technologies Program (EE-2C)"
+    ],
+    "site_url": "https://gdr.openei.org/submissions/668",
+    "source_id": "osti-data-explorer"
+  },
+  {
+    "id": "1787506",
+    "title": "Utah FORGE Well 16A(78)-32 Simplified Discrete Fracture Network Data",
+    "authors": [
+      "Finnila, Aleta [Golder Associates Inc.]"
+    ],
+    "publication_date": "2021-05-31",
+    "product_type": "Dataset",
+    "doi": "10.15121/1787506",
+    "research_orgs": [
+      "DOE Geothermal Data Repository",
+      "Golder Associates Inc."
+    ],
+    "site_code": "DOE-GDR",
+    "related_artifacts": {
+      "assertions": [],
+      "unparsed_count": 0
+    },
+    "description": "The FORGE team is making these fracture models available to researchers wanting a set of natural fractures in the FORGE reservoir for use in their own modeling work. They have been used to predict stimulation distances during hydraulic stimulation at the open toe section of well 16A(78)-32. This is a simplified DFN (discrete fracture network) dataset, that was generated using FracMan, for Utah FORGE well 16A(78)-32. A short, well-illustrated, report describing the data is also included in the provided archive file.",
+    "subjects": [
+      "15 GEOTHERMAL ENERGY",
+      "CSV",
+      "DFN",
+      "discrete fracture network",
+      "drilling",
+      "EGS",
+      "energy",
+      "Engineered Geothermal System",
+      "engineering",
+      "Enhanced Geothermal System"
+    ],
+    "subjects_truncated": 19,
+    "sponsor_orgs": [
+      "USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Geothermal Technologies Program (EE-4G)"
+    ],
+    "site_url": "https://gdr.openei.org/submissions/1317",
+    "source_id": "osti-data-explorer"
+  }
+]

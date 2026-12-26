@@ -174,7 +174,7 @@
         {
           "name": "research.search_datasets",
           "toolset": "default",
-          "description": "Search DOE Data Explorer (1.03M records) for DOE-funded research DATASETS. Returns metadata, DOIs, and landing pages \u2014 never the data, which lives at national labs, user facilities, and universities. Use when the user wants data rather than papers, or wants a dataset's DOI to cite. site_code filters to one repository (DOE-GDR returns the Geothermal Data Repository's 1,035 registered submissions, which is the only API route into it). For raw user-facility experimental data \u2014 beamline shots, reactor runs \u2014 expect nothing: that is proposal-gated by design, not a gap."
+          "description": "Search DOE Data Explorer for DOE-funded research DATASETS. Returns metadata, DOIs, and landing pages \u2014 never the data, which lives at national labs, user facilities, and universities. Use when the user wants data rather than papers, or wants a dataset's DOI to cite. site_code filters to one repository (DOE-GDR selects Geothermal Data Repository registrations). Returned repository codes are checked; coverage of the repository outside this catalog remains unknown. For raw user-facility experimental data \u2014 beamline shots, reactor runs \u2014 expect nothing: that is proposal-gated by design, not a gap."
         },
         {
           "name": "research.search_software",
