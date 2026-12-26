@@ -290,6 +290,10 @@ class OstiFamilyAdapter:
         url = params.base_url.rstrip("/") + params.record_path
         result = await self._fetch(manifest, params, url, query)
         page_out = self._read_page(manifest, params, result, rows, page)
+        site_code = query.get("site_ownership_code")
+        if site_code and any(record.site_ownership_code != site_code for record in page_out.records):
+            raise SourceSchemaChanged(
+                f"{manifest.id} returned a record outside the requested repository code")
         log_source_call(manifest, "search", query, len(page_out.records))
         return Fetched.of(result, page_out)
 

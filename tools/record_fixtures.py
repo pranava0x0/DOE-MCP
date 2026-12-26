@@ -806,13 +806,40 @@ async def record_weather_points() -> None:
         await close_shared_client()
 
 
+async def record_gdr_discovery() -> None:
+    """Supplement historical GDR cases with a bounded current query and control."""
+    from doe_mcp.adapters.base import RequestBudget, request_budget, close_shared_client
+    output = FIXTURES / "gdr-discovery.json"
+    if output.exists():
+        raise ValueError("GDR recording exists; choose a reviewed new capture instead of overwriting")
+    ctx = load_context(credentials=Credentials({}, Path("/nonexistent"), False))
+    manifest = ctx.sources.require_active("osti-data-explorer")
+    params = ctx.osti.params_for(manifest)
+    recorder = record_through(ctx, HttpFetcher(egress_policy_for(manifest, params.base_url)))
+    token = request_budget.set(RequestBudget(4))
+    try:
+        for filters in ({"site_ownership_code": "DOE-GDR", "q": "FORGE"},
+                        {"site_ownership_code": "DOE-MCP-NONEXISTENT-CONTROL"}):
+            await ctx.osti.search(manifest, filters=filters, rows=3)
+        recorder.write(output, "Recorded live from the anonymous DOE Data Explorer API by tools/record_fixtures.py --gdr-discovery. GDR FORGE discovery and nonexistent repository control. Historical recordings preserved; metadata only.")
+    finally:
+        request_budget.reset(token)
+        await close_shared_client()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", choices=sorted(PLANS), action="append")
     parser.add_argument("--weather-points", action="store_true", help="record the fixed additional Daymet point without replacing historical cases")
     parser.add_argument("--explore-regulations", action="store_true",
                         help="one guarded three-request public-key exploration capture; no configuration")
+    parser.add_argument("--gdr-discovery", action="store_true", help="record bounded GDR discovery and a repository control")
     args = parser.parse_args()
+    if args.gdr_discovery:
+        if args.source or args.weather_points or args.explore_regulations:
+            parser.error("--gdr-discovery is a separate fixed recording plan")
+        asyncio.run(record_gdr_discovery())
+        return 0
     if args.weather_points:
         if args.source or args.explore_regulations:
             parser.error("--weather-points is a separate fixed recording plan")

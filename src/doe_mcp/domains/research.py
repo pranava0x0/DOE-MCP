@@ -303,9 +303,7 @@ async def search_datasets(ctx: RuntimeContext, query: str = "",
                           rows: int = DEFAULT_ROWS, page: int = 1,
                           detailed: bool = False) -> Envelope:
     b = builder(ctx, "research.search_datasets")
-    # site_code counts as a filter in its own right: "every dataset the
-    # Geothermal Data Repository registered" is 1,035 records and a real
-    # question, and it is the only API route into that repository.
+    # A repository code scopes discovery to registrations in this catalog.
     filters = _search_filters(query=query, title=title, author=author,
                               research_org=research_org,
                               sponsor_org=sponsor_org, year_from=year_from,
@@ -328,6 +326,9 @@ async def search_datasets(ctx: RuntimeContext, query: str = "",
 
     data: dict[str, Any] = {
         "datasets": rows_out,
+        "repository_scope": {"requested_code": site_code.strip() or None,
+                             "returned_codes_checked": bool(site_code.strip()),
+                             "repository_coverage": "unknown"},
         "record_count": len(rows_out),
         "total_matches": result.total_matches,
         "note": "These are metadata records pointing at data held elsewhere. "
@@ -541,13 +542,14 @@ RESEARCH_TOOLS.register(ToolSpec(
 RESEARCH_TOOLS.register(ToolSpec(
     name="research.search_datasets",
     description=(
-        "Search DOE Data Explorer (1.03M records) for DOE-funded research "
+        "Search DOE Data Explorer for DOE-funded research "
         "DATASETS. Returns metadata, DOIs, and landing pages — never the "
         "data, which lives at national labs, user facilities, and "
         "universities. Use when the user wants data rather than papers, or "
         "wants a dataset's DOI to cite. site_code filters to one repository "
-        "(DOE-GDR returns the Geothermal Data Repository's 1,035 registered "
-        "submissions, which is the only API route into it). For raw "
+        "(DOE-GDR selects Geothermal Data Repository registrations). "
+        "Returned repository codes are checked; coverage of the repository "
+        "outside this catalog remains unknown. For raw "
         "user-facility experimental data — beamline shots, reactor runs — "
         "expect nothing: that is proposal-gated by design, not a gap."),
     toolset="default", contract_version="1", fn=search_datasets))

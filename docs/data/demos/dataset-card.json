@@ -71,6 +71,11 @@
               "source_id": "osti-data-explorer"
             }
           ],
+          "repository_scope": {
+            "requested_code": "DOE-GDR",
+            "returned_codes_checked": true,
+            "repository_coverage": "unknown"
+          },
           "record_count": 2,
           "total_matches": 1035,
           "note": "These are metadata records pointing at data held elsewhere. DOE Data Explorer hosts nothing itself: use the DOI or landing page in access_recipes to reach the actual data, and expect some repositories to require an account this record does not mention."

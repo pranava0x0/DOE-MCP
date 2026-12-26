@@ -1,0 +1,21 @@
+{
+  "application": "geothermal-discovery",
+  "mode": "recorded",
+  "files": [
+    {
+      "file": "inventory.csv",
+      "bytes": 490,
+      "sha256": "15159b88fe3e484f46b0e58593908b27a14f204b1c1cefa8b40706af5d3a24b5"
+    },
+    {
+      "file": "records.json",
+      "bytes": 4023,
+      "sha256": "ffb9f193bb345a6d4194f3c69b4f69a94e8ba98c9b98a1de6b2c9cd4d37e4b46"
+    },
+    {
+      "file": "report.json",
+      "bytes": 33036,
+      "sha256": "75c9a86cf3a52ceb68ab54bae7d5763f70708a2cc4f586a0cb235c03ad287c6b"
+    }
+  ]
+}

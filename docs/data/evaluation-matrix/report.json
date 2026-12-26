@@ -5,7 +5,7 @@
   "simulation": true,
   "cohorts": [
     {
-      "id": "b42a6497a7f37ee7d0af5edaa768fad5bc681c08cb509414891dcef0698de85f",
+      "id": "521a251e023c007fddfb83121931f693bff38b219c2ad0c584b0316a631367b0",
       "tasks": {
         "alias": {
           "task": {
@@ -104,6 +104,10 @@
           "ecd273d3b6eeea1cd569b2b70ef51ca0ef203bb2233d4c32f4eebab9c2947869"
         ],
         [
+          "gdr-discovery.json",
+          "80ae0439b89a236d78b477dad483b2e0a88c1ef50461e67668fef2302cf8ed73"
+        ],
+        [
           "lbnl-mp-optimade.json",
           "8a5d15ebe6a47c4103d3611661903b8f41de8b5d101ba203df541e2a7b35e280"
         ],
@@ -171,7 +175,7 @@
   "reports": [
     {
       "id": "simulation-focused-skills-off",
-      "sha256": "e0369fb460fa73ac02beafbe84824f2fda186fb2f2a6c3be22310d27038dee9d",
+      "sha256": "28a3188b8e27c84f0c66f879e1f7b1220752f4435b4b1830bf7154ab70f8d144",
       "started_at": "2026-11-21T00:00:00+00:00",
       "fixtures": [
         {
@@ -363,6 +367,15 @@
             "f8850c23fb812f70f49b383c260756e9cf137a29e1dcfd690b5eb3a8d5f52c33",
             "3b099adab4bbff37f029f50e7d4b275e68c14cad8afad66aa71ec5be561542dc",
             "ae57e69107a90d10d82b2d11668216209ef35a988248644705052e20a4aaa5eb"
+          ]
+        },
+        {
+          "file": "gdr-discovery.json",
+          "sha256": "80ae0439b89a236d78b477dad483b2e0a88c1ef50461e67668fef2302cf8ed73",
+          "captured_at": "2026-12-25T06:23:03.692856+00:00",
+          "request_signatures": [
+            "2bc49b599cf343f16b422f47118834f63c60303db7af9d1a26fb391532bae261",
+            "aa6383fa39e31784edf224e92a97a43fd1ce507fd226db012ad62574844b872e"
           ]
         },
         {
@@ -534,7 +547,7 @@
     },
     {
       "id": "simulation-focused-skills-on",
-      "sha256": "7ff32b4318dbabc151e60142bdec1871697cca126252e9880234368b9401f1f6",
+      "sha256": "e5c158a9d4898d58d1c96e224e837645cd2939bbf2a5afa0b841dd8729e45847",
       "started_at": "2026-11-21T00:00:00+00:00",
       "fixtures": [
         {
@@ -726,6 +739,15 @@
             "f8850c23fb812f70f49b383c260756e9cf137a29e1dcfd690b5eb3a8d5f52c33",
             "3b099adab4bbff37f029f50e7d4b275e68c14cad8afad66aa71ec5be561542dc",
             "ae57e69107a90d10d82b2d11668216209ef35a988248644705052e20a4aaa5eb"
+          ]
+        },
+        {
+          "file": "gdr-discovery.json",
+          "sha256": "80ae0439b89a236d78b477dad483b2e0a88c1ef50461e67668fef2302cf8ed73",
+          "captured_at": "2026-12-25T06:23:03.692856+00:00",
+          "request_signatures": [
+            "2bc49b599cf343f16b422f47118834f63c60303db7af9d1a26fb391532bae261",
+            "aa6383fa39e31784edf224e92a97a43fd1ce507fd226db012ad62574844b872e"
           ]
         },
         {
@@ -897,7 +919,7 @@
     },
     {
       "id": "simulation-all-skills-off",
-      "sha256": "2d2d9af190f64832a57c942a1bf2976dde76adb4c2bfc01f55b062cd2b350ed4",
+      "sha256": "5791f0522cba8d3a63f79cbbf06f214f621a659428ef011a736e597aaf8f438c",
       "started_at": "2026-11-21T00:00:00+00:00",
       "fixtures": [
         {
@@ -1089,6 +1111,15 @@
             "f8850c23fb812f70f49b383c260756e9cf137a29e1dcfd690b5eb3a8d5f52c33",
             "3b099adab4bbff37f029f50e7d4b275e68c14cad8afad66aa71ec5be561542dc",
             "ae57e69107a90d10d82b2d11668216209ef35a988248644705052e20a4aaa5eb"
+          ]
+        },
+        {
+          "file": "gdr-discovery.json",
+          "sha256": "80ae0439b89a236d78b477dad483b2e0a88c1ef50461e67668fef2302cf8ed73",
+          "captured_at": "2026-12-25T06:23:03.692856+00:00",
+          "request_signatures": [
+            "2bc49b599cf343f16b422f47118834f63c60303db7af9d1a26fb391532bae261",
+            "aa6383fa39e31784edf224e92a97a43fd1ce507fd226db012ad62574844b872e"
           ]
         },
         {
@@ -1260,7 +1291,7 @@
     },
     {
       "id": "simulation-all-skills-on",
-      "sha256": "c9654814b401852573c572efeef2a6d5e4f4b94c0aafdc066741405e8d30ff09",
+      "sha256": "e90f47753b7fa78b8d6731e1a7ca8515b284ee70a7812dbd0838c8ddd7cc983d",
       "started_at": "2026-11-21T00:00:00+00:00",
       "fixtures": [
         {
@@ -1452,6 +1483,15 @@
             "f8850c23fb812f70f49b383c260756e9cf137a29e1dcfd690b5eb3a8d5f52c33",
             "3b099adab4bbff37f029f50e7d4b275e68c14cad8afad66aa71ec5be561542dc",
             "ae57e69107a90d10d82b2d11668216209ef35a988248644705052e20a4aaa5eb"
+          ]
+        },
+        {
+          "file": "gdr-discovery.json",
+          "sha256": "80ae0439b89a236d78b477dad483b2e0a88c1ef50461e67668fef2302cf8ed73",
+          "captured_at": "2026-12-25T06:23:03.692856+00:00",
+          "request_signatures": [
+            "2bc49b599cf343f16b422f47118834f63c60303db7af9d1a26fb391532bae261",
+            "aa6383fa39e31784edf224e92a97a43fd1ce507fd226db012ad62574844b872e"
           ]
         },
         {
@@ -1624,148 +1664,8 @@
   ],
   "cells": [
     {
-      "cohort_id": "b42a6497a7f37ee7d0af5edaa768fad5bc681c08cb509414891dcef0698de85f",
-      "configuration_id": "0adce2442ac7475ee9cea2490ef9c9949cebcac6eb562c5535b0dba58e098b1e",
-      "model": "deterministic-simulation",
-      "model_version": "simulation-v1",
-      "sample_settings": {
-        "deterministic": true,
-        "provider_calls": 0
-      },
-      "driver": "evaluation-simulation-driver.py",
-      "driver_sha256": "d0319e1efd52092e9196105f5dd2ef8d69c841a2c74c8969e330b38733da7fa7",
-      "exposure": "focused",
-      "skills_enabled": true,
-      "simulation": true,
-      "budgets": {
-        "max_calls": 3,
-        "max_tokens": 1000,
-        "max_turns": 3,
-        "timeout_seconds": 10
-      },
-      "contexts": {
-        "alias": {
-          "skill_sha256": "5d86224925242eb92958fcdb43cdbd939380fce41c180daaa19718b61dc1c279",
-          "tool_schema_sha256": "542c88169d50becc502da03d185b2272eea1e887fb8e86c85c8dd18c22f8f55e",
-          "profiles": [
-            "research:default"
-          ],
-          "visible_tools": [
-            "discovery.list_pure_resources",
-            "discovery.search_all_catalogs",
-            "docs.get_rulemaking",
-            "docs.search_rulemakings",
-            "registry.lab_crosswalk",
-            "registry.resolve_org",
-            "research.get_record",
-            "research.resolve_doi",
-            "research.search_datasets",
-            "research.search_literature",
-            "research.search_software",
-            "tech.find_licensable_ip"
-          ],
-          "registry_revision": "2026-11-21"
-        }
-      },
-      "unknown_configuration_fields": [],
-      "reports": 1,
-      "scheduled": 3,
-      "attempted": 2,
-      "completed": 1,
-      "automatic_checked": 1,
-      "automatic_pass": 1,
-      "reviewed": 0,
-      "unreviewed_or_unrun": 3,
-      "reviewed_quality_mean": null,
-      "overall_quality_mean": null,
-      "quality_by_reviewer_kind": {},
-      "reviewers": [],
-      "status_counts": {
-        "budget_exhausted": 2,
-        "needs_review": 1
-      },
-      "usage": {
-        "input_tokens": 30,
-        "cached_input_tokens": 0,
-        "output_tokens": 15,
-        "reasoning_output_tokens": 0
-      },
-      "estimated_cost_usd": null,
-      "cost_unknown_runs": 2
-    },
-    {
-      "cohort_id": "b42a6497a7f37ee7d0af5edaa768fad5bc681c08cb509414891dcef0698de85f",
-      "configuration_id": "5c3f6c995ebee9c7d12dd0a0a335eca5044dbea2cdcc3b300d490be122dee180",
-      "model": "deterministic-simulation",
-      "model_version": "simulation-v1",
-      "sample_settings": {
-        "deterministic": true,
-        "provider_calls": 0
-      },
-      "driver": "evaluation-simulation-driver.py",
-      "driver_sha256": "d0319e1efd52092e9196105f5dd2ef8d69c841a2c74c8969e330b38733da7fa7",
-      "exposure": "focused",
-      "skills_enabled": false,
-      "simulation": true,
-      "budgets": {
-        "max_calls": 3,
-        "max_tokens": 1000,
-        "max_turns": 3,
-        "timeout_seconds": 10
-      },
-      "contexts": {
-        "alias": {
-          "skill_sha256": "5d86224925242eb92958fcdb43cdbd939380fce41c180daaa19718b61dc1c279",
-          "tool_schema_sha256": "542c88169d50becc502da03d185b2272eea1e887fb8e86c85c8dd18c22f8f55e",
-          "profiles": [
-            "research:default"
-          ],
-          "visible_tools": [
-            "discovery.list_pure_resources",
-            "discovery.search_all_catalogs",
-            "docs.get_rulemaking",
-            "docs.search_rulemakings",
-            "registry.lab_crosswalk",
-            "registry.resolve_org",
-            "research.get_record",
-            "research.resolve_doi",
-            "research.search_datasets",
-            "research.search_literature",
-            "research.search_software",
-            "tech.find_licensable_ip"
-          ],
-          "registry_revision": "2026-11-21"
-        }
-      },
-      "unknown_configuration_fields": [],
-      "reports": 1,
-      "scheduled": 3,
-      "attempted": 2,
-      "completed": 1,
-      "automatic_checked": 1,
-      "automatic_pass": 1,
-      "reviewed": 0,
-      "unreviewed_or_unrun": 3,
-      "reviewed_quality_mean": null,
-      "overall_quality_mean": null,
-      "quality_by_reviewer_kind": {},
-      "reviewers": [],
-      "status_counts": {
-        "budget_exhausted": 2,
-        "needs_review": 1
-      },
-      "usage": {
-        "input_tokens": 30,
-        "cached_input_tokens": 0,
-        "output_tokens": 15,
-        "reasoning_output_tokens": 0
-      },
-      "estimated_cost_usd": null,
-      "cost_unknown_runs": 2
-    },
-    {
-      "cohort_id": "b42a6497a7f37ee7d0af5edaa768fad5bc681c08cb509414891dcef0698de85f",
-      "configuration_id": "811f6ca6a8b275c28cb1fed9c560f234a54cba615c9a65668e7976f29d2e49b9",
+      "cohort_id": "521a251e023c007fddfb83121931f693bff38b219c2ad0c584b0316a631367b0",
+      "configuration_id": "096a717675e97e1834f0a4e07e168724979cf2e2deb76bc5df05438c3e015119",
       "model": "deterministic-simulation",
       "model_version": "simulation-v1",
       "sample_settings": {
@@ -1786,7 +1686,7 @@
       "contexts": {
         "alias": {
           "skill_sha256": "5d86224925242eb92958fcdb43cdbd939380fce41c180daaa19718b61dc1c279",
-          "tool_schema_sha256": "d1308e853effe07778e00d75ab7000fd96354ce8ba554d6fd538f90890cbd7cd",
+          "tool_schema_sha256": "3b1bc4adbf27f9d46f45fb7855bda017a2b59fe88ad217df9261c6b5aae7f2f3",
           "profiles": [
             "research:default",
             "energy:default",
@@ -1908,8 +1808,148 @@
       "cost_unknown_runs": 2
     },
     {
-      "cohort_id": "b42a6497a7f37ee7d0af5edaa768fad5bc681c08cb509414891dcef0698de85f",
-      "configuration_id": "f996e9063949bea1d5fb5f0418be2767e105922c02479ca895806962ab7a327d",
+      "cohort_id": "521a251e023c007fddfb83121931f693bff38b219c2ad0c584b0316a631367b0",
+      "configuration_id": "0eb079e279c9283f3d5efb83c732cc651497e90b85c08931031b25168919262d",
+      "model": "deterministic-simulation",
+      "model_version": "simulation-v1",
+      "sample_settings": {
+        "deterministic": true,
+        "provider_calls": 0
+      },
+      "driver": "evaluation-simulation-driver.py",
+      "driver_sha256": "d0319e1efd52092e9196105f5dd2ef8d69c841a2c74c8969e330b38733da7fa7",
+      "exposure": "focused",
+      "skills_enabled": true,
+      "simulation": true,
+      "budgets": {
+        "max_calls": 3,
+        "max_tokens": 1000,
+        "max_turns": 3,
+        "timeout_seconds": 10
+      },
+      "contexts": {
+        "alias": {
+          "skill_sha256": "5d86224925242eb92958fcdb43cdbd939380fce41c180daaa19718b61dc1c279",
+          "tool_schema_sha256": "8634325f9980eb8bd7d47d0908213ca6997b63f139555acd17d9883c9d325f53",
+          "profiles": [
+            "research:default"
+          ],
+          "visible_tools": [
+            "discovery.list_pure_resources",
+            "discovery.search_all_catalogs",
+            "docs.get_rulemaking",
+            "docs.search_rulemakings",
+            "registry.lab_crosswalk",
+            "registry.resolve_org",
+            "research.get_record",
+            "research.resolve_doi",
+            "research.search_datasets",
+            "research.search_literature",
+            "research.search_software",
+            "tech.find_licensable_ip"
+          ],
+          "registry_revision": "2026-11-21"
+        }
+      },
+      "unknown_configuration_fields": [],
+      "reports": 1,
+      "scheduled": 3,
+      "attempted": 2,
+      "completed": 1,
+      "automatic_checked": 1,
+      "automatic_pass": 1,
+      "reviewed": 0,
+      "unreviewed_or_unrun": 3,
+      "reviewed_quality_mean": null,
+      "overall_quality_mean": null,
+      "quality_by_reviewer_kind": {},
+      "reviewers": [],
+      "status_counts": {
+        "budget_exhausted": 2,
+        "needs_review": 1
+      },
+      "usage": {
+        "input_tokens": 30,
+        "cached_input_tokens": 0,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "estimated_cost_usd": null,
+      "cost_unknown_runs": 2
+    },
+    {
+      "cohort_id": "521a251e023c007fddfb83121931f693bff38b219c2ad0c584b0316a631367b0",
+      "configuration_id": "65075d1f90df59733fb10a801fdd6363d6676825247f17eb0800c9fcc9e5a883",
+      "model": "deterministic-simulation",
+      "model_version": "simulation-v1",
+      "sample_settings": {
+        "deterministic": true,
+        "provider_calls": 0
+      },
+      "driver": "evaluation-simulation-driver.py",
+      "driver_sha256": "d0319e1efd52092e9196105f5dd2ef8d69c841a2c74c8969e330b38733da7fa7",
+      "exposure": "focused",
+      "skills_enabled": false,
+      "simulation": true,
+      "budgets": {
+        "max_calls": 3,
+        "max_tokens": 1000,
+        "max_turns": 3,
+        "timeout_seconds": 10
+      },
+      "contexts": {
+        "alias": {
+          "skill_sha256": "5d86224925242eb92958fcdb43cdbd939380fce41c180daaa19718b61dc1c279",
+          "tool_schema_sha256": "8634325f9980eb8bd7d47d0908213ca6997b63f139555acd17d9883c9d325f53",
+          "profiles": [
+            "research:default"
+          ],
+          "visible_tools": [
+            "discovery.list_pure_resources",
+            "discovery.search_all_catalogs",
+            "docs.get_rulemaking",
+            "docs.search_rulemakings",
+            "registry.lab_crosswalk",
+            "registry.resolve_org",
+            "research.get_record",
+            "research.resolve_doi",
+            "research.search_datasets",
+            "research.search_literature",
+            "research.search_software",
+            "tech.find_licensable_ip"
+          ],
+          "registry_revision": "2026-11-21"
+        }
+      },
+      "unknown_configuration_fields": [],
+      "reports": 1,
+      "scheduled": 3,
+      "attempted": 2,
+      "completed": 1,
+      "automatic_checked": 1,
+      "automatic_pass": 1,
+      "reviewed": 0,
+      "unreviewed_or_unrun": 3,
+      "reviewed_quality_mean": null,
+      "overall_quality_mean": null,
+      "quality_by_reviewer_kind": {},
+      "reviewers": [],
+      "status_counts": {
+        "budget_exhausted": 2,
+        "needs_review": 1
+      },
+      "usage": {
+        "input_tokens": 30,
+        "cached_input_tokens": 0,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "estimated_cost_usd": null,
+      "cost_unknown_runs": 2
+    },
+    {
+      "cohort_id": "521a251e023c007fddfb83121931f693bff38b219c2ad0c584b0316a631367b0",
+      "configuration_id": "d300f29591bd6fd502a225fd1cb9c2e15f99f38a649fc80eda732c1e82aa7ef2",
       "model": "deterministic-simulation",
       "model_version": "simulation-v1",
       "sample_settings": {
@@ -1930,7 +1970,7 @@
       "contexts": {
         "alias": {
           "skill_sha256": "5d86224925242eb92958fcdb43cdbd939380fce41c180daaa19718b61dc1c279",
-          "tool_schema_sha256": "d1308e853effe07778e00d75ab7000fd96354ce8ba554d6fd538f90890cbd7cd",
+          "tool_schema_sha256": "3b1bc4adbf27f9d46f45fb7855bda017a2b59fe88ad217df9261c6b5aae7f2f3",
           "profiles": [
             "research:default",
             "energy:default",
@@ -2055,7 +2095,7 @@
   "runs": [
     {
       "report_id": "simulation-focused-skills-off",
-      "report_sha256": "e0369fb460fa73ac02beafbe84824f2fda186fb2f2a6c3be22310d27038dee9d",
+      "report_sha256": "28a3188b8e27c84f0c66f879e1f7b1220752f4435b4b1830bf7154ab70f8d144",
       "run_id": "simulation-focused-skills-off-1",
       "task_id": "alias",
       "repeat": 1,
@@ -2100,7 +2140,7 @@
     },
     {
       "report_id": "simulation-focused-skills-off",
-      "report_sha256": "e0369fb460fa73ac02beafbe84824f2fda186fb2f2a6c3be22310d27038dee9d",
+      "report_sha256": "28a3188b8e27c84f0c66f879e1f7b1220752f4435b4b1830bf7154ab70f8d144",
       "run_id": "simulation-focused-skills-off-2",
       "task_id": "alias",
       "repeat": 2,
@@ -2137,7 +2177,7 @@
     },
     {
       "report_id": "simulation-focused-skills-off",
-      "report_sha256": "e0369fb460fa73ac02beafbe84824f2fda186fb2f2a6c3be22310d27038dee9d",
+      "report_sha256": "28a3188b8e27c84f0c66f879e1f7b1220752f4435b4b1830bf7154ab70f8d144",
       "run_id": "simulation-focused-skills-off-3",
       "task_id": "alias",
       "repeat": 3,
@@ -2171,7 +2211,7 @@
     },
     {
       "report_id": "simulation-focused-skills-on",
-      "report_sha256": "7ff32b4318dbabc151e60142bdec1871697cca126252e9880234368b9401f1f6",
+      "report_sha256": "e5c158a9d4898d58d1c96e224e837645cd2939bbf2a5afa0b841dd8729e45847",
       "run_id": "simulation-focused-skills-on-1",
       "task_id": "alias",
       "repeat": 1,
@@ -2216,7 +2256,7 @@
     },
     {
       "report_id": "simulation-focused-skills-on",
-      "report_sha256": "7ff32b4318dbabc151e60142bdec1871697cca126252e9880234368b9401f1f6",
+      "report_sha256": "e5c158a9d4898d58d1c96e224e837645cd2939bbf2a5afa0b841dd8729e45847",
       "run_id": "simulation-focused-skills-on-2",
       "task_id": "alias",
       "repeat": 2,
@@ -2253,7 +2293,7 @@
     },
     {
       "report_id": "simulation-focused-skills-on",
-      "report_sha256": "7ff32b4318dbabc151e60142bdec1871697cca126252e9880234368b9401f1f6",
+      "report_sha256": "e5c158a9d4898d58d1c96e224e837645cd2939bbf2a5afa0b841dd8729e45847",
       "run_id": "simulation-focused-skills-on-3",
       "task_id": "alias",
       "repeat": 3,
@@ -2287,7 +2327,7 @@
     },
     {
       "report_id": "simulation-all-skills-off",
-      "report_sha256": "2d2d9af190f64832a57c942a1bf2976dde76adb4c2bfc01f55b062cd2b350ed4",
+      "report_sha256": "5791f0522cba8d3a63f79cbbf06f214f621a659428ef011a736e597aaf8f438c",
       "run_id": "simulation-all-skills-off-1",
       "task_id": "alias",
       "repeat": 1,
@@ -2332,7 +2372,7 @@
     },
     {
       "report_id": "simulation-all-skills-off",
-      "report_sha256": "2d2d9af190f64832a57c942a1bf2976dde76adb4c2bfc01f55b062cd2b350ed4",
+      "report_sha256": "5791f0522cba8d3a63f79cbbf06f214f621a659428ef011a736e597aaf8f438c",
       "run_id": "simulation-all-skills-off-2",
       "task_id": "alias",
       "repeat": 2,
@@ -2369,7 +2409,7 @@
     },
     {
       "report_id": "simulation-all-skills-off",
-      "report_sha256": "2d2d9af190f64832a57c942a1bf2976dde76adb4c2bfc01f55b062cd2b350ed4",
+      "report_sha256": "5791f0522cba8d3a63f79cbbf06f214f621a659428ef011a736e597aaf8f438c",
       "run_id": "simulation-all-skills-off-3",
       "task_id": "alias",
       "repeat": 3,
@@ -2403,7 +2443,7 @@
     },
     {
       "report_id": "simulation-all-skills-on",
-      "report_sha256": "c9654814b401852573c572efeef2a6d5e4f4b94c0aafdc066741405e8d30ff09",
+      "report_sha256": "e90f47753b7fa78b8d6731e1a7ca8515b284ee70a7812dbd0838c8ddd7cc983d",
       "run_id": "simulation-all-skills-on-1",
       "task_id": "alias",
       "repeat": 1,
@@ -2448,7 +2488,7 @@
     },
     {
       "report_id": "simulation-all-skills-on",
-      "report_sha256": "c9654814b401852573c572efeef2a6d5e4f4b94c0aafdc066741405e8d30ff09",
+      "report_sha256": "e90f47753b7fa78b8d6731e1a7ca8515b284ee70a7812dbd0838c8ddd7cc983d",
       "run_id": "simulation-all-skills-on-2",
       "task_id": "alias",
       "repeat": 2,
@@ -2485,7 +2525,7 @@
     },
     {
       "report_id": "simulation-all-skills-on",
-      "report_sha256": "c9654814b401852573c572efeef2a6d5e4f4b94c0aafdc066741405e8d30ff09",
+      "report_sha256": "e90f47753b7fa78b8d6731e1a7ca8515b284ee70a7812dbd0838c8ddd7cc983d",
       "run_id": "simulation-all-skills-on-3",
       "task_id": "alias",
       "repeat": 3,

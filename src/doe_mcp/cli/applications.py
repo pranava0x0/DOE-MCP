@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 from ..adapters.base import close_shared_client
-from ..applications import bpa_observations, dockets, energy_assumptions, forecast, forecast_panel, gcam, research_linkage, weather, weather_points
+from ..applications import geothermal, compare, bpa_observations, dockets, energy_assumptions, forecast, forecast_panel, gcam, research_linkage, weather, weather_points
 from ..applications.samples import APPLICATIONS
 from ..applications.bundle import Run, export_bundle
 from ..core.credentials import Credentials
@@ -18,6 +18,8 @@ from .workflows import asset_dir
 
 
 async def execute(args):
+    if args.application == compare.NAME:
+        return compare.build(args.before, args.after)
     if args.application == forecast_panel.NAME:
         preparing = args.prepare_bpa or args.bpa_envelope or args.availability_evidence or args.actual_timezone
         if preparing:
@@ -51,7 +53,7 @@ async def execute(args):
     if args.live:
         source = getattr(args, "source", "")
         server = {"forecast-benchmark": "doe-energy-data", "weather-package": "doe-earth", weather_points.NAME: "doe-earth",
-                  "docket-tracker": "doe-research", gcam.NAME: "doe-mcp", "research-linkage": "doe-research", "energy-assumptions": "doe-energy-tech"}[args.application]
+                  "docket-tracker": "doe-research", gcam.NAME: "doe-mcp", "research-linkage": "doe-research", "energy-assumptions": "doe-energy-tech", geothermal.NAME: "doe-research"}[args.application]
         creds = Credentials(values={}, path=Path("/nonexistent"), file_exists=False)
         if args.application == "docket-tracker" and source == "regulations":
             # The source gate precedes any read of the user's key store.
@@ -68,7 +70,9 @@ async def execute(args):
         ctx, fixtures = load_replay_context(directory, credential_names=names), fixture_manifest(directory)
     run = Run(ctx, args.application, "live" if args.live else "recorded", fixtures)
     try:
-        if args.application == "forecast-benchmark":
+        if args.application == geothermal.NAME:
+            files = await geothermal.build(run, query=args.query, rows=args.rows, page=args.page)
+        elif args.application == "forecast-benchmark":
             files = await forecast.build(run, payload=args.forecasts.read_bytes() if args.forecasts else None,
                                          timezone_name=args.actual_timezone, intervals=args.intervals)
         elif args.application == "weather-package":
@@ -141,7 +145,11 @@ def register(sub):
         parser.add_argument("--fixtures", type=Path)
         parser.add_argument("--output", type=Path, help="write a new complete bundle directory")
         parser.set_defaults(func=cmd_app)
-        if name == "forecast-benchmark":
+        if name == geothermal.NAME:
+            parser.add_argument("--query", default="FORGE")
+            parser.add_argument("--rows", type=int, default=3)
+            parser.add_argument("--page", type=int, default=1)
+        elif name == "forecast-benchmark":
             parser.add_argument("--forecasts", type=Path, help="forecast CSV; default is a retrospective recorded sample")
             parser.add_argument("--actual-timezone", help="explicit IANA timezone for unlabelled BPA times")
             parser.add_argument("--intervals", type=int, default=24)
@@ -196,3 +204,9 @@ def register(sub):
             parser.add_argument("--rows", type=int, default=5)
             parser.add_argument("--page-budget", type=int)
             parser.add_argument("--previous", type=Path, help="prior report.json with the same search parameters and mode")
+
+    comparison = apps.add_parser(compare.NAME, help="compare two checksum-verified local bundles")
+    comparison.add_argument("--before", type=Path, required=True, help="bundle directory or ZIP")
+    comparison.add_argument("--after", type=Path, required=True, help="bundle directory or ZIP")
+    comparison.add_argument("--output", type=Path, help="write a new comparison bundle")
+    comparison.set_defaults(func=cmd_app)

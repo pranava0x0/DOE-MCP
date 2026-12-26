@@ -108,3 +108,31 @@ async def test_the_cache_serves_a_repeat_request_without_a_second_fetch(ctx,
     assert fetched.from_cache is True and first.from_cache is False
     assert fetched.retrieved_at == first.retrieved_at
     assert fetched.value.total_matches == first.value.total_matches
+
+
+@pytest.mark.parametrize("code", [None, "ANOTHER-REPOSITORY"])
+async def test_repository_filter_checks_each_returned_code(ctx, replay, code):
+    import copy
+    from doe_mcp.adapters.base import JsonResponse, TTLCache
+    from doe_mcp.adapters.replay import _key
+    url = "https://www.osti.gov/dataexplorer/api/v1/records"
+    params = {"site_ownership_code": "DOE-GDR", "q": "FORGE", "rows": 3, "page": 1}
+    original = await replay.fetch_json(url, params)
+    body = copy.deepcopy(original.payload)
+    body[-1]["site_ownership_code"] = code
+
+    class ChangedRepository:
+        async def fetch_json(self, requested_url, requested_params):
+            assert _key(requested_url, requested_params) == _key(url, params)
+            return JsonResponse(payload=body, headers=original.headers, url=url)
+
+    adapter = OstiFamilyAdapter(fetcher=ChangedRepository(), cache=TTLCache())
+    with pytest.raises(SourceSchemaChanged, match="repository code"):
+        await adapter.search(ctx.sources.require_active("osti-data-explorer"),
+                             filters={"q": "FORGE", "site_ownership_code": "DOE-GDR"}, rows=3)
+
+
+async def test_recorded_repository_control_is_empty(ctx):
+    page = (await ctx.osti.search(ctx.sources.require_active("osti-data-explorer"),
+        filters={"site_ownership_code": "DOE-MCP-NONEXISTENT-CONTROL"}, rows=3)).value
+    assert page.records == [] and page.total_matches == 0
