@@ -22,11 +22,12 @@ ALLOWED_FILES = {"pyproject.toml", "README.md", "LICENSE", "NOTICE", "THIRD_PART
 def check_sdist(path: Path) -> None:
     with tarfile.open(path) as archive:
         for member in archive.getmembers():
+            if (Path(member.name).is_absolute() or ".." in Path(member.name).parts
+                    or not (member.isfile() or member.isdir())):
+                raise ValueError("source archive contains an unsafe member")
             parts = Path(member.name).parts[1:]
             if not parts:
                 continue
-            if member.issym() or member.islnk() or ".." in parts:
-                raise ValueError("source archive contains an unsafe member")
             if parts[0] not in ALLOWED_ROOTS and "/".join(parts) not in ALLOWED_FILES:
                 raise ValueError(f"source archive contains unexpected path: {parts[0]}")
             if parts[0] == "tests" and len(parts) > 1 and parts[1] != "fixtures":
