@@ -278,6 +278,20 @@ separate scheduled check. Fixture recording rewrites a whole source file;
 use the existing recorder guards and run the full suite immediately after
 recording. A targeted recording uses `--source SOURCE_ID`.
 
+Source liveness means whether a publisher answers a small request now.
+Run `doe-mcp sources probe` for readable results, or add `--json` for a
+structured report. `rate_limited` means the publisher asked the client to
+wait; `publisher_error` means it returned an HTTP server error;
+`network_error` means the request could not complete. `check_failed` needs
+investigation of the adapter, response, access requirements or local policy.
+None of these results means the dataset is empty. Every failed probe keeps
+the command's exit status nonzero; recorded tests can pass during an outage.
+
+The client does not immediately retry HTTP 429 responses or server errors
+carrying `Retry-After`. It reports the delay when that header contains a
+valid number of seconds or HTTP date. Wait before running another probe;
+the command does not schedule a later run or persist a cooldown across runs.
+
 ## Rulemaking brief
 
 `doe-mcp demo rulemaking --output ./rulemaking-brief` searches a recorded

@@ -24,7 +24,8 @@ from ..adapters.base import (HttpFetcher, close_shared_client,
 from ..adapters.replay import record_through
 from ..core.credentials import (CREDENTIAL_SPECS, Credentials, default_path,
                                 write_credential)
-from ..core.errors import DoeMcpError
+from ..core.envelope import utc_now_iso
+from ..core.errors import DoeMcpError, RateLimited, SourceUnavailable
 from ..core.organizations import OrganizationTable
 from ..core.registry import (SourceRegistry)
 from ..core.toolreg import PROFILES, expand_profile
@@ -221,8 +222,7 @@ PROBE_LATITUDE, PROBE_LONGITUDE = 35.9313, -84.3104
 
 
 async def _probe(ctx: RuntimeContext, source_id: str) -> int | None:
-    manifest = ctx.sources.get(source_id)
-    assert manifest is not None
+    manifest = ctx.sources.require_active(source_id)
     kind = manifest.adapter.type
     if kind == "osti_family":
         page = (await ctx.osti.search(manifest, filters={}, rows=1)).value
@@ -384,16 +384,47 @@ def cmd_sources_probe(args: argparse.Namespace) -> int:
     ids = ([args.source_id] if args.source_id
            else sorted(m.id for m in ctx.sources.manifests.values()
                        if m.is_active() and not m.access.credential_ref))
-    failures = 0
+    results = []
     for source_id in ids:
+        result: dict[str, Any] = {"source_id": source_id, "checked_at": utc_now_iso()}
         try:
             count = _run(_probe(ctx, source_id))
-            print(f"[{OK}] {source_id}: "
-                  + (f"{count} records" if count is not None else "reachable"))
+            result.update(status="reachable", records=count,
+                          message=f"{count} records" if count is not None else "reachable")
         except Exception as err:                   # noqa: BLE001
-            print(f"[{WARN}] {source_id}: {err}")
-            failures += 1
-    return 1 if failures else 0
+            status = "check_failed"
+            if isinstance(err, RateLimited):
+                status = "rate_limited"
+                result["http_status"] = 429
+            elif isinstance(err, SourceUnavailable):
+                result["http_status"] = err.status
+                if err.status is not None and 500 <= err.status <= 599:
+                    status = "publisher_error"
+                elif err.transport_error is not None:
+                    status = "network_error"
+                    result["transport_error"] = err.transport_error
+            if isinstance(err, (RateLimited, SourceUnavailable)):
+                result["retry_after_seconds"] = err.retry_after_seconds
+            result.update(status=status, error_type=type(err).__name__,
+                          message=str(err) if isinstance(err, DoeMcpError)
+                          else "Unexpected probe failure; investigate the check implementation.")
+        results.append(result)
+        if not args.json:
+            label = OK if result["status"] == "reachable" else BAD
+            print(f"[{label}] {source_id}: {result['status']}: {result['message']}")
+            delay = result.get("retry_after_seconds")
+            if delay is not None:
+                print(f"         Publisher retry delay: {delay} seconds.")
+    failures = sum(result["status"] != "reachable" for result in results)
+    if args.json:
+        print(json.dumps({"all_reachable": bool(results) and failures == 0,
+                          "results": results}, indent=2))
+    else:
+        print(f"Publisher availability: {len(results) - failures}/{len(results)} probes passed.")
+        if failures:
+            print("Unavailable sources are not empty datasets. Publisher/network failures "
+                  "need a later check; check_failed needs investigation.")
+    return 1 if failures or not results else 0
 
 
 def cmd_sources_sample(args: argparse.Namespace) -> int:
@@ -678,6 +709,7 @@ def main() -> int:
     sst.set_defaults(func=cmd_sources_stats)
     sp = ssub.add_parser("probe", help="live-check active keyless sources")
     sp.add_argument("source_id", nargs="?")
+    sp.add_argument("--json", action="store_true", help="show structured availability results")
     sp.set_defaults(func=cmd_sources_probe)
     sa = ssub.add_parser("sample", help="call one source and show the result")
     sa.add_argument("source_id")

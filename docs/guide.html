@@ -347,6 +347,18 @@ not a claim that the whole project is typed. Source liveness remains a
 separate scheduled check. Fixture recording rewrites a whole source file;
 use the existing recorder guards and run the full suite immediately after
 recording. A targeted recording uses <code>--source SOURCE_ID</code>.</p>
+<p>Source liveness means whether a publisher answers a small request now.
+Run <code>doe-mcp sources probe</code> for readable results, or add <code>--json</code> for a
+structured report. <code>rate_limited</code> means the publisher asked the client to
+wait; <code>publisher_error</code> means it returned an HTTP server error;
+<code>network_error</code> means the request could not complete. <code>check_failed</code> needs
+investigation of the adapter, response, access requirements or local policy.
+None of these results means the dataset is empty. Every failed probe keeps
+the command's exit status nonzero; recorded tests can pass during an outage.</p>
+<p>The client does not immediately retry HTTP 429 responses or server errors
+carrying <code>Retry-After</code>. It reports the delay when that header contains a
+valid number of seconds or HTTP date. Wait before running another probe;
+the command does not schedule a later run or persist a cooldown across runs.</p>
 <h2 id="rulemaking-brief">Rulemaking brief</h2>
 <p><code>doe-mcp demo rulemaking --output ./rulemaking-brief</code> searches a recorded
 Federal Register page and follows one returned DOE document number.
