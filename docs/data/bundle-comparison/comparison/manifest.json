@@ -1,0 +1,41 @@
+{
+  "application": "compare-bundles",
+  "mode": "local_comparison",
+  "files": [
+    {
+      "file": "after-manifest.json",
+      "bytes": 529,
+      "sha256": "be8d9e014797d511d093c673f023cc2e8e396edf629d0b5fa86b871838872b17"
+    },
+    {
+      "file": "after-report.json",
+      "bytes": 44356,
+      "sha256": "af3776e805ac4fc5ff0d966d62fbd90d4f4e3351830f6b0f514c0bd5ee76ce38"
+    },
+    {
+      "file": "before-manifest.json",
+      "bytes": 529,
+      "sha256": "7f0d3377e2d19fbff7d077b3619b9f3939315582589d4893618eacaa24806a47"
+    },
+    {
+      "file": "before-report.json",
+      "bytes": 56531,
+      "sha256": "f013a44f2b6bea73285a3c9e2dcec1a715ac1be367c6810b8ef6967f213ba5f6"
+    },
+    {
+      "file": "changes.json",
+      "bytes": 13035,
+      "sha256": "942d41a0e98badf5c326aa4abd383b81230a5ff0ba02dd9f68ec85c7babb16f4"
+    },
+    {
+      "file": "report.json",
+      "bytes": 15918,
+      "sha256": "be5df10aa7960af98a26988c8154f7671327ff2632ab2addd20e924b3185a11e"
+    },
+    {
+      "file": "summary.md",
+      "bytes": 847,
+      "sha256": "2a69024d582d84ecc1fafd39f220beb348fcb5cba133f0352fd8be7990070123"
+    }
+  ]
+}

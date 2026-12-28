@@ -134,9 +134,7 @@ Open `bibliography-worksheet.csv` to check dates, DOIs and omitted authors.
 For a count of missing soil sample measurements, run
 `doe-mcp demo soil-metadata --output ./soil`. In
 `soil-metadata-worksheet.csv`, the depth check counts a value or either end of a range in metres. The last column of each worksheet identifies the
-evidence entry in step 1 of its JSON report. See the
-[comparison with other government-data MCPs](genesis-demo-review.html#november-3-what-to-take-from-other-government-data-mcps)
-for the reasons behind these checks.
+evidence entry in step 1 of its JSON report.
 
 These examples default to recorded responses with no network or model calls. Except for the recorded Daymet package, add
 `--live` for public API reads without a key; availability and results can
@@ -279,6 +277,20 @@ not a claim that the whole project is typed. Source liveness remains a
 separate scheduled check. Fixture recording rewrites a whole source file;
 use the existing recorder guards and run the full suite immediately after
 recording. A targeted recording uses `--source SOURCE_ID`.
+
+Source liveness means whether a publisher answers a small request now.
+Run `doe-mcp sources probe` for readable results, or add `--json` for a
+structured report. `rate_limited` means the publisher asked the client to
+wait; `publisher_error` means it returned an HTTP server error;
+`network_error` means the request could not complete. `check_failed` needs
+investigation of the adapter, response, access requirements or local policy.
+None of these results means the dataset is empty. Every failed probe keeps
+the command's exit status nonzero; recorded tests can pass during an outage.
+
+The client does not immediately retry HTTP 429 responses or server errors
+carrying `Retry-After`. It reports the delay when that header contains a
+valid number of seconds or HTTP date. Wait before running another probe;
+the command does not schedule a later run or persist a cooldown across runs.
 
 ## Rulemaking brief
 

@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Genesis demo review — October 20, 2026 — DOE-MCP</title><link rel="icon" href="data:,">
-<link rel="canonical" href="https://pranava0x0.github.io/DOE-MCP/genesis-demo-review.html">
+<title>Compare saved evidence bundles — DOE-MCP</title><link rel="icon" href="data:,">
+<link rel="canonical" href="https://pranava0x0.github.io/DOE-MCP/bundle-comparison.html">
 <meta name="description" content="Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.">
-<meta property="og:title" content="Genesis demo review — October 20, 2026">
+<meta property="og:title" content="Compare saved evidence bundles">
 <meta property="og:description" content="Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://pranava0x0.github.io/DOE-MCP/genesis-demo-review.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pranava0x0.github.io/DOE-MCP/bundle-comparison.html">
 <meta name="twitter:card" content="summary">
-<link rel="alternate" type="text/markdown" href="genesis-demo-review.md">
+<link rel="alternate" type="text/markdown" href="bundle-comparison.md">
 <link rel="describedby" type="text/plain" href="llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Genesis demo review \u2014 October 20, 2026", "url": "https://pranava0x0.github.io/DOE-MCP/genesis-demo-review.html", "description": "Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.", "isPartOf": {"@type": "WebSite", "name": "DOE-MCP", "url": "https://pranava0x0.github.io/DOE-MCP/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Compare saved evidence bundles", "url": "https://pranava0x0.github.io/DOE-MCP/bundle-comparison.html", "description": "Read-only MCP servers for public DOE and national-laboratory data, with source evidence, coverage limits and recorded walkthroughs.", "isPartOf": {"@type": "WebSite", "name": "DOE-MCP", "url": "https://pranava0x0.github.io/DOE-MCP/"}}</script>
 <style>
 :root{color-scheme:light;--ink:#202630;--paper:#fff;--accent:#174ea6}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
@@ -61,125 +61,49 @@ body:has(.page-location){padding-left:15rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style></head><body class="" data-location-layout><a class="skip" href="#content">Skip to content</a>
-<aside class="page-location" data-location-nav data-location-context="Genesis demo review — October 20, 2026" data-location-topbar=""><a class="location-home" href="index.html">DOE-MCP</a><details class="location-menu" open><summary class="location-toggle"><span>Menu</span><span data-current-location>Overview</span></summary><nav aria-label="Site navigation"><p class="location-context" hidden>Genesis demo review — October 20, 2026</p><ul data-location-links><li class="location-depth-0"><a href="#genesis-demo-review--october-20-2026" aria-current="location">Overview</a></li><li class="location-depth-0"><a href="#what-can-be-tried">What can be tried</a></li><li class="location-depth-0"><a href="#research-boundaries">Research boundaries</a></li><li class="location-depth-0"><a href="#review-and-validation">Review and validation</a></li><li class="location-depth-0"><a href="#additional-demos--october-20-follow-up">Additional demos — October 20 follow-up</a></li><li class="location-depth-0"><a href="#follow-up-review-2026-10-20">Follow-up review, 2026-10-20</a></li><li class="location-depth-0"><a href="#november-3-what-to-take-from-other-government-data-mcps">November 3: what to take from other government-data MCPs</a></li></ul><ul class="site-links"><li><a href="index.html#overview-demos">Demos</a></li><li><a href="applications.html">Applications</a></li><li><a href="index.html#start-install">Install</a></li><li><a href="index.html#registry-sources">Sources</a></li><li><a href="guide.html">Guide</a></li><li><a href="reference.html">Tool reference</a></li><li><a href="evaluation-example.html">Evaluation</a></li><li><a href="backlog.html">Project backlog</a></li></ul><p class="location-source"><a href="https://github.com/pranava0x0/DOE-MCP">GitHub source</a></p></nav></details></aside><main id="content" tabindex="-1"><h1 id="genesis-demo-review--october-20-2026">Genesis demo review — October 20, 2026</h1>
-<p>PR #7 now combines Agent Skills format compatibility with two no-cost
-workflow demonstrations and a revised landing page. It does not install
-or execute the upstream Genesis catalog.</p>
-<h2 id="what-can-be-tried">What can be tried</h2>
-<ul>
-<li><code>doe-mcp demo dataset-card</code>: two geothermal catalog records, draft
-metadata and an explicit owner-review list. No assertion of Genesis or
-Croissant schema validity, file integrity, reuse rights or AI suitability.</li>
-<li><code>doe-mcp demo microbiome</code>: a shale-study search followed by five samples
-from a returned study ID. Sequence files are not retrieved.</li>
-<li>The existing literature walkthrough remains a third starting point.</li>
-</ul>
-<p>The default is recorded replay. Both new commands also completed with
-<code>--live</code> on October 20 without credentials or a model. A public metadata
-record does not grant access to the underlying dataset. Separate AI
-clients may charge for inference.</p>
-<h2 id="research-boundaries">Research boundaries</h2>
-<p>The <a href="https://www.energy.gov/science/articles/genesis-agent-skills-release-support-innovation-across-genesis-mission">DOE release</a>
-and <a href="https://www.pnnl.gov/news-media/pnnl-and-berkeley-lab-lead-genesis-mission-skills-release">PNNL announcement</a>
-establish the October 15 public release. The existing research archive and
-upstream source review informed the integration choice. Indexed LinkedIn
-announcements from PNNL and PPPL were found; no individual post permalink
-was verified. Targeted X searches yielded no relevant verifiable posts.
-Social content was not used to establish technical capability.</p>
-<p>Facility operations, data movement and metered model services are excluded.
-The facility-status demo is deferred: its existing adapter combines status
-and planned-outage fetches under the status fetch metadata. That needs a
-separate provenance review before presenting a combined status demo.</p>
-<h2 id="review-and-validation">Review and validation</h2>
-<p>Initial code review read PR #7 at <code>69d332f</code>, including the shared skill
-reader, its consumers, conformance tests and record truncation changes.
-No new blocking finding in that implementation. The final follow-up review
-checked data dependencies, empty-result refusal, publisher-text escaping,
-source references, cost claims and generated output. It corrected the
-microbiome summary so a missing total is shown as unknown.</p>
-<ul>
-<li>Full replay suite: 709 tests passed. New tests cover draft evidence,
-sample-to-study linkage, empty results and HTML escaping.</li>
-<li>Ruff clean; 83 manifests validated; envelope schema generated.</li>
-<li>Site build repeated with identical bytes; writing check has zero FAIL.</li>
-<li>Both new recorded CLI commands and both live commands completed.</li>
-<li>JSON and CSV downloads returned HTTP 200 with bytes equal to generated
-artifacts. The in-app browser's download event timed out; native download
-completion was not confirmed by that instrument.</li>
-<li>Browser checks: 768×1024 tablet, 375×812 phone, 1280×800 desktop.
-Three landing links and two dataset drafts render; the picker changes
-the visible walkthrough. No page-level horizontal overflow in checked
-views. Desktop cards use three columns; tablet and phone use one.
-Keyboard focus has a visible 3px outline. Mobile and desktop screenshots
-were inspected.</li>
-</ul>
-<p>The inherited CI liveness failure is an OSTI timeout also reported on
-main. Replay tests do not establish future publisher uptime or model
-answer accuracy. No paid service was used and the PR is left unmerged.</p>
-<h2 id="additional-demos--october-20-follow-up">Additional demos — October 20 follow-up</h2>
-<p>Added <code>rulemaking</code> and <code>outage-history</code>, bringing the walkthrough count to
-twelve. The rulemaking demo follows a returned document number and keeps
-actions, dates, docket IDs and FERC exclusions visible. The outage finder
-separates releases, documentation and denominator metadata; it calculates
-no outage rate. Both support recorded replay and completed live keyless
-reads during verification. The landing page now highlights six workflows.</p>
-<p>All 717 tests pass, including empty-result refusal, rulemaking dependency,
-unknown-date preservation, denominator-vintage visibility and safe links.
-Ruff and registry validation pass. Schema and site regenerated. Tablet,
-phone and desktop browser checks cover the new picker entries and links.
-No new dependency, paid service or upstream code was introduced.</p>
-<h2 id="follow-up-review-2026-10-20">Follow-up review, 2026-10-20</h2>
-<p>The latest Claude parent-session notes and PR review threads were checked.
-The catalog-kind count and microbiome follow-up findings were already fixed.
-The deployed guide and reference HTML pages both returned HTTP 200; the
-static local preview does not run the GitHub Pages Markdown renderer.</p>
-<p>VIPS search returned HTTP 401, &quot;Valid API key required&quot;. Its manifest now
-records API-key access and proposed status with a named blocker; live tool
-calls refuse before fetching. The site no longer advertises VIPS as an
-active source. September adapter recordings remain covered by explicit
-historical replay tests, with no change to the default runtime gate.
-No credentials, paid services or new dependencies were added.</p>
-<h2 id="november-3-what-to-take-from-other-government-data-mcps">November 3: what to take from other government-data MCPs</h2>
-<p>PR #6 added outage releases, NERSC status and microbiome records. PR #7
-added recorded walks across those sources and the research catalogs.
-PR #8 put the walks on the landing page and marked the VIPS key requirement
-in the reference. A reader could already trace a record. Preparing a
-citation list or counting missing measurements still meant working through
-the JSON.</p>
-<table>
-<thead>
-<tr>
-<th scope="col">Server</th>
-<th scope="col">What its maintainers document</th>
-<th scope="col">Choice for DOE-MCP</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-label="Server"><a href="https://github.com/uscensusbureau/us-census-bureau-data-api-mcp/blob/5dcaa637871b9ded5dab415118f9008c06d13f2a/README.md">US Census Bureau</a></td>
-<td data-label="What its maintainers document">Its geography tool resolves names to candidate FIPS codes. Aggregate queries specify a dataset and vintage.</td>
-<td data-label="Choice for DOE-MCP">Say exactly what a place filter selected. The NMDC query matches text containing “Washington”; it cannot establish a state boundary.</td>
-</tr>
-<tr>
-<td data-label="Server"><a href="https://github.com/nasa/earthdata-mcp/blob/1c3809a70ee67b93f9ccb7fe326ee7f36f8cc95a/README.md">NASA Earthdata</a></td>
-<td data-label="What its maintainers document">Separate tools find collections, check for granules and look up citations.</td>
-<td data-label="Choice for DOE-MCP">Give readers citation fields they can take away. A catalog hit by itself says nothing about whether anyone read the paper.</td>
-</tr>
-<tr>
-<td data-label="Server"><a href="https://github.com/cyanheads/eia-energy-mcp-server/blob/36e5ac081e6f44c525eda7a578806ad454f0f3b9/README.md">cyanheads EIA server</a> (community project)</td>
-<td data-label="What its maintainers document">Its query results carry units and match totals. Its guide distinguishes null from zero.</td>
-<td data-label="Choice for DOE-MCP">Keep numeric zero in the soil worksheet. Leave unreported values blank, name the unit and count missing fields only on the returned page.</td>
-</tr>
-</tbody>
-</table>
-<p>This comparison covers documented workflows. It does not measure server
-uptime, response times or the accuracy of a model using them.</p>
-<p>The <a href="demos.html#bibliography">bibliography worksheet</a> applies the Genesis
-literature-search skill's bibliography step to DOE PAGES. The
-<a href="demos.html#soil-metadata">soil sample field check</a> applies the
-data-exploration skill's missing-value check to NMDC. Neither runs the
-upstream scripts. Each worksheet row points to an evidence ID in the
-downloadable JSON. Both examples run from recordings without a model or key.</p>
+<aside class="page-location" data-location-nav data-location-context="Compare saved evidence bundles" data-location-topbar=""><a class="location-home" href="index.html">DOE-MCP</a><details class="location-menu" open><summary class="location-toggle"><span>Menu</span><span data-current-location>Overview</span></summary><nav aria-label="Site navigation"><p class="location-context" hidden>Compare saved evidence bundles</p><ul data-location-links><li class="location-depth-0"><a href="#compare-saved-evidence-bundles" aria-current="location">Overview</a></li><li class="location-depth-0"><a href="#read-the-result">Read the result</a></li><li class="location-depth-0"><a href="#recorded-example">Recorded example</a></li><li class="location-depth-0"><a href="#input-limits">Input limits</a></li></ul><ul class="site-links"><li><a href="index.html#overview-demos">Demos</a></li><li><a href="applications.html">Applications</a></li><li><a href="index.html#start-install">Install</a></li><li><a href="index.html#registry-sources">Sources</a></li><li><a href="guide.html">Guide</a></li><li><a href="reference.html">Tool reference</a></li><li><a href="evaluation-example.html">Evaluation</a></li></ul><p class="location-source"><a href="https://github.com/pranava0x0/DOE-MCP">GitHub source</a></p></nav></details></aside><main id="content" tabindex="-1"><h1 id="compare-saved-evidence-bundles">Compare saved evidence bundles</h1>
+<p>Compare two exports from the same application without querying a publisher.
+Inputs can be bundle directories or the ZIP downloads on the applications page.
+Every manifest-listed file must match its declared size and SHA256 checksum.</p>
+<pre tabindex="0"><code class="language-bash">doe-mcp app compare-bundles --before ./earlier-run --after ./later-run --output ./comparison
+</code></pre>
+<p>The command writes a new directory with a summary, exact JSON changes, original
+reports and original manifests. Existing output directories are refused.
+The manifest hashes identify the supplied inputs; they do not authenticate a
+publisher or establish when a caller obtained the data.</p>
+<h2 id="read-the-result">Read the result</h2>
+<p>Each report change carries an operation, a JSON pointer and before/after values.
+A missing field differs from a field whose value is null. Categories separate
+source data, units, coverage, assumptions, retrieval metadata, provenance and
+application results. Auxiliary files are compared by their bytes and hashes.</p>
+<p><code>unchanged</code> means the reports and declared auxiliary files match. <code>retrieval_only</code>
+means only recognized retrieval metadata changed and auxiliary files match.
+<code>changed</code> covers every other difference. Modes remain visible, including a
+comparison between recorded and live bundles.</p>
+<p>Lists and steps are compared by position. Reordering can produce several
+changes; the command does not infer identity from titles or similar rows.
+An added or removed item describes the saved reports, not a publisher creating
+or deleting a record. A different query, page, unit or coverage state can explain
+changed values. The comparison performs no arithmetic or unit conversion.</p>
+<h2 id="recorded-example">Recorded example</h2>
+<p>The example compares ten rows with five rows from the same recorded ATB
+selection. It demonstrates a changed row limit and changed returned content;
+it does not demonstrate that the publisher revised an assumption.</p>
+<p><a href="data/bundle-comparison/comparison/report.json">Comparison report</a> ·
+<a href="data/bundle-comparison/comparison/changes.json">Exact changes</a> ·
+<a href="data/bundle-comparison/before/report.json">Earlier report</a> ·
+<a href="data/bundle-comparison/after/report.json">Later report</a></p>
+<p>To reproduce with an installation that includes the energy-tech extra:</p>
+<pre tabindex="0"><code class="language-bash">doe-mcp app energy-assumptions --rows 10 --output ./ten-rows
+doe-mcp app energy-assumptions --rows 5 --output ./five-rows
+doe-mcp app compare-bundles --before ./ten-rows --after ./five-rows --output ./row-comparison
+</code></pre>
+<h2 id="input-limits">Input limits</h2>
+<p>A manifest may list up to 128 files. Each file is limited to 16 MiB and the
+bundle to 64 MiB. A comparison allows up to 10,000 report changes and 64 levels
+of JSON nesting. Exceeding a limit refuses the comparison without writing a
+partial output. ZIP files are read without extraction; nested paths, duplicate
+members and symbolic links are refused. Only manifest-listed files participate.</p>
 </main><script>
 (()=>{
   const shell=document.querySelector('[data-location-nav]');

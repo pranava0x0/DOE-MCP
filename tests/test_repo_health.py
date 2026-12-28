@@ -236,6 +236,28 @@ def test_the_research_directory_is_not_committable():
         "design/ must be gitignored; architecture docs remain local")
 
 
+def test_session_planning_and_review_notes_stay_out_of_git():
+    """Local working records must not enter a checkout or its public pages."""
+    import subprocess
+
+    private = [".sessions/checkpoint.json", "backlog.md", "issues.md", "uat.md",
+               "PLAN.md", "PLANNING.md", "NOTES.md", "CHECKPOINT.md", "HANDOFF.md",
+               "research/notes/checkpoint.json", "design/architecture.md",
+               "WORKLOG.md", "WORKLOG-ARCHIVE.md"]
+    for stem in ("backlog", "product-directions", "genesis-demo-review", "review-2026-11-21"):
+        private.extend(f"docs/{stem}{suffix}" for suffix in (".md", ".html"))
+    ignored = subprocess.check_output(
+        ["git", "check-ignore", "--no-index", "--stdin"],
+        input="\n".join(private) + "\n", text=True, cwd=ROOT).splitlines()
+    assert set(ignored) == set(private), "working notes must be ignored"
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    forbidden = set(private)
+    assert not [name for name in tracked if name in forbidden
+                or name.startswith((".sessions/", "research/", "design/"))], (
+        "working notes must not be tracked, even if force-added")
+
+
 def test_the_agent_instructions_are_platform_neutral():
     """AGENTS.md is the cross-platform convention. A vendor-specific file
     would leave every other coding agent without the rules — including the

@@ -600,7 +600,8 @@ async function homepageLayouts(browser) {
         {id: 'research-linkage', anchor: 'research-artifact-linkage-explorer'},
         {id: 'forecast-panel', anchor: 'forecast-panel-with-common-cohorts'},
         {id: 'bpa-observations', anchor: 'bpa-observations-for-forecast-panels'},
-        {id: 'energy-assumptions', anchor: 'atb-energy-assumptions-reader'}])
+        {id: 'energy-assumptions', anchor: 'atb-energy-assumptions-reader'},
+        {id: 'geothermal-discovery', anchor: 'geothermal-dataset-discovery'}])
         await applicationJourney(browser, viewport, task);
       await evaluationJourney(browser, viewport);
       await stability(browser, viewport);

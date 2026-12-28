@@ -13,7 +13,7 @@ from doe_mcp.applications.samples import APPLICATIONS, recorded_sample
 from doe_mcp.replay import fixture_manifest, load_replay_context
 from doe_mcp.workflows import freeze
 
-TITLES = {"forecast-benchmark": "Grid forecast benchmark lab",
+TITLES = {"geothermal-discovery": "Geothermal dataset discovery", "forecast-benchmark": "Grid forecast benchmark lab",
           "weather-package": "Weather package builder", "weather-points": "Multi-point weather packages", "docket-tracker": "DOE docket notice tracker",
           "gcam-comparison": "GCAM comparison receipts",
           "research-linkage": "Research artifact linkage explorer",
@@ -83,7 +83,15 @@ async def write_applications(root: Path) -> None:
                   f"[Download complete bundle](data/apps/{name}/bundle.zip) · "
                   f"[View report and source evidence](data/apps/{name}/report.json) · "
                   f"[File checksums](data/apps/{name}/manifest.json)", ""]
-        if name == "forecast-benchmark":
+        if name == "geothermal-discovery":
+            lines += ["Find GDR registrations through DOE Data Explorer. The recorded FORGE query retains "
+                      "publisher metadata and checks the returned repository codes.", "",
+                      f"Returned **{report['record_count']} records**. Repository coverage remains **unknown**; "
+                      "the catalog total describes this query in DOE Data Explorer, not the whole GDR repository.", "",
+                      f"[Inventory CSV](data/apps/{name}/inventory.csv) · [Normalized catalog records](data/apps/{name}/records.json)", "",
+                      "Use `--live --query YOUR_TOPIC --rows 3 --page 1` for a bounded publisher query. "
+                      "This application never downloads dataset files. A topic match does not verify a well or experiment association.", ""]
+        elif name == "forecast-benchmark":
             lines += ["Compare uploaded forecasts with BPA timestamped load samples. "
                 "The preset creates retrospective forecasts for illustration; it does not measure prospective skill.", "",
                 f"Run status: **{report['status']}**. Matched {report['scoring']['matched']} of {report['scoring']['submitted']} forecasts.", "",

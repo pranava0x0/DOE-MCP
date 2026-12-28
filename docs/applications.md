@@ -312,6 +312,31 @@ PVWatts remains **proposed**: no user key, model call or real model recording is
 - PVWatts remains proposed without a real credential-redacted recording. No model result, API request, DEMO\_KEY use or key configuration is part of this application.
 - Source text is third-party data. CSV expression-like text is prefixed with an apostrophe; JSON retains original content.
 
+## Geothermal dataset discovery
+
+**Recorded example. Runs locally.**
+
+```bash
+doe-mcp app geothermal-discovery --output ./geothermal-discovery-run
+```
+
+[Download complete bundle](data/apps/geothermal-discovery/bundle.zip) · [View report and source evidence](data/apps/geothermal-discovery/report.json) · [File checksums](data/apps/geothermal-discovery/manifest.json)
+
+Find GDR registrations through DOE Data Explorer. The recorded FORGE query retains publisher metadata and checks the returned repository codes.
+
+Returned **3 records**. Repository coverage remains **unknown**; the catalog total describes this query in DOE Data Explorer, not the whole GDR repository.
+
+[Inventory CSV](data/apps/geothermal-discovery/inventory.csv) · [Normalized catalog records](data/apps/geothermal-discovery/records.json)
+
+Use `--live --query YOUR_TOPIC --rows 3 --page 1` for a bounded publisher query. This application never downloads dataset files. A topic match does not verify a well or experiment association.
+
+### Scope and limits
+
+- This is a bounded page of GDR registrations in DOE Data Explorer, not the complete GDR repository.
+- The publisher&#x27;s returned repository codes are checked. Topic matching uses the publisher&#x27;s search semantics.
+- Records provide catalog metadata and publisher links. No files, landing pages or scientific measurements are downloaded.
+- A FORGE topic match does not establish a verified well, experiment or project association.
+
 ## BPA observations for forecast panels
 
 **Recorded example. Runs locally.**

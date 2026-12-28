@@ -19,9 +19,11 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import math
 import time
 from contextvars import ContextVar
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from typing import Any, Generic, Protocol, TypeVar
 from urllib.parse import parse_qsl, quote, quote_plus, urlparse
 
@@ -108,6 +110,22 @@ def _redact_secrets(message: str, secrets: set[str]) -> str:
 PER_HOST_CONCURRENCY = 2
 RETRY_BUDGET = 1
 REQUEST_TIMEOUT_SECONDS = 30.0
+
+
+def _retry_after_seconds(value: str | None) -> int | None:
+    """Read either HTTP Retry-After form without scheduling a request."""
+    if value is None or len(value) > 128:
+        return None
+    value = value.strip()
+    if value.isascii() and value.isdigit():
+        return int(value)
+    try:
+        when = parsedate_to_datetime(value)
+        if when.tzinfo is None:
+            return None
+        return max(0, math.ceil(when.timestamp() - time.time()))
+    except (ValueError, TypeError, OverflowError):
+        return None
 
 # An honest User-Agent, with a contact path. A publisher who wants to talk to
 # us — or block us — should not have to guess who this is.
@@ -360,22 +378,27 @@ class HttpFetcher:
                     f"request to {urlparse(url).hostname} failed after "
                     f"{RETRY_BUDGET + 1} attempts "
                     f"({err.__class__.__name__}). This is an outage or "
-                    "network problem, not an empty result.") from err
-            if body.status_code == 429 or body.status_code >= 500:
+                    "network problem, not an empty result.",
+                    transport_error=err.__class__.__name__) from err
+            if body.status_code == 429:
+                raise RateLimited(
+                    f"{urlparse(url).hostname} is rate-limiting "
+                    "(HTTP 429); no automatic retry was sent. Wait before trying again.",
+                    _retry_after_seconds(body.headers.get("retry-after")))
+            if body.status_code >= 500:
+                if "retry-after" in body.headers:
+                    raise SourceUnavailable(
+                        f"{urlparse(url).hostname} returned HTTP {body.status_code} "
+                        "with Retry-After; no automatic retry was sent.",
+                        body.status_code,
+                        retry_after_seconds=_retry_after_seconds(body.headers["retry-after"]))
                 if attempt < RETRY_BUDGET:
                     await asyncio.sleep(1.5 * (attempt + 1))
                     continue
-                if body.status_code == 429:
-                    retry_after = body.headers.get("retry-after")
-                    raise RateLimited(
-                        f"{urlparse(url).hostname} is rate-limiting "
-                        "(HTTP 429); respect the politeness budget",
-                        int(retry_after) if retry_after
-                        and retry_after.isdigit() else None)
                 raise SourceUnavailable(
                     f"{urlparse(url).hostname} returned HTTP "
                     f"{body.status_code} after retry. Outage, not an empty "
-                    "result.")
+                    "result.", body.status_code)
             return body
         raise SourceUnavailable("unreachable") from last
 

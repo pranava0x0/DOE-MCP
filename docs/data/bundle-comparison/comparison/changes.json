@@ -1,0 +1,440 @@
+[
+  {
+    "operation": "replace",
+    "pointer": "/pagination/returned",
+    "category": "results",
+    "before": 10,
+    "after": 5
+  },
+  {
+    "operation": "replace",
+    "pointer": "/parameters/rows",
+    "category": "assumptions",
+    "before": 10,
+    "after": 5
+  },
+  {
+    "operation": "remove",
+    "pointer": "/records/5",
+    "category": "results",
+    "before": {
+      "row_number": 151040,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289318",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class6",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class6",
+        "display_name": "Utility PV - Class 6",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_06",
+      "evidence_pointer": "/steps/1/envelope/evidence/5",
+      "record_pointer": "/steps/1/envelope/data/records/5"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/records/6",
+    "category": "results",
+    "before": {
+      "row_number": 151044,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289321",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class7",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class7",
+        "display_name": "Utility PV - Class 7",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_07",
+      "evidence_pointer": "/steps/1/envelope/evidence/6",
+      "record_pointer": "/steps/1/envelope/data/records/6"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/records/7",
+    "category": "results",
+    "before": {
+      "row_number": 151047,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289324",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class8",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class8",
+        "display_name": "Utility PV - Class 8",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_08",
+      "evidence_pointer": "/steps/1/envelope/evidence/7",
+      "record_pointer": "/steps/1/envelope/data/records/7"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/records/8",
+    "category": "results",
+    "before": {
+      "row_number": 151050,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289327",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class9",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class9",
+        "display_name": "Utility PV - Class 9",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_09",
+      "evidence_pointer": "/steps/1/envelope/evidence/8",
+      "record_pointer": "/steps/1/envelope/data/records/8"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/records/9",
+    "category": "results",
+    "before": {
+      "row_number": 151054,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289330",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class10",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class10",
+        "display_name": "Utility PV - Class 10",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_10",
+      "evidence_pointer": "/steps/1/envelope/evidence/9",
+      "record_pointer": "/steps/1/envelope/data/records/9"
+    }
+  },
+  {
+    "operation": "replace",
+    "pointer": "/steps/1/args/rows",
+    "category": "assumptions",
+    "before": 10,
+    "after": 5
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/data/records/5",
+    "category": "source_data",
+    "before": {
+      "row_number": 151040,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289318",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class6",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class6",
+        "display_name": "Utility PV - Class 6",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_06"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/data/records/6",
+    "category": "source_data",
+    "before": {
+      "row_number": 151044,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289321",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class7",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class7",
+        "display_name": "Utility PV - Class 7",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_07"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/data/records/7",
+    "category": "source_data",
+    "before": {
+      "row_number": 151047,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289324",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class8",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class8",
+        "display_name": "Utility PV - Class 8",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_08"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/data/records/8",
+    "category": "source_data",
+    "before": {
+      "row_number": 151050,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289327",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class9",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class9",
+        "display_name": "Utility PV - Class 9",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_09"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/data/records/9",
+    "category": "source_data",
+    "before": {
+      "row_number": 151054,
+      "values": {
+        "atb_year": 2024,
+        "core_metric_key": "289330",
+        "core_metric_parameter": "CAPEX",
+        "core_metric_case": "Market",
+        "tax_credit_case": "PTC",
+        "crpyears": 20,
+        "technology": "UtilityPV",
+        "technology_alias": "Utility PV",
+        "techdetail": "Class10",
+        "techdetail2": "Tracking PV",
+        "resourcedetail": "Class10",
+        "display_name": "Utility PV - Class 10",
+        "default": 0,
+        "scale": "Utility",
+        "maturity": "Y",
+        "scenario": "Moderate",
+        "core_metric_variable": 2035,
+        "units": "$/kW",
+        "value": 895.3211436190419
+      },
+      "evidence_ref": "evidence_10"
+    }
+  },
+  {
+    "operation": "replace",
+    "pointer": "/steps/1/envelope/data/returned",
+    "category": "source_data",
+    "before": 10,
+    "after": 5
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/evidence/5",
+    "category": "provenance",
+    "before": {
+      "id": "evidence_06",
+      "source_ref": "source_01",
+      "record_id": "ATB 2024 v4.0.0:data row 151040",
+      "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+      "retrieved_at": "2026-11-21T00:00:00Z",
+      "effective_at": null,
+      "transformations": [
+        "verify_sha256",
+        "parse_parquet",
+        "exact_filter"
+      ],
+      "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+      "raw_recovery": "available"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/evidence/6",
+    "category": "provenance",
+    "before": {
+      "id": "evidence_07",
+      "source_ref": "source_01",
+      "record_id": "ATB 2024 v4.0.0:data row 151044",
+      "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+      "retrieved_at": "2026-11-21T00:00:00Z",
+      "effective_at": null,
+      "transformations": [
+        "verify_sha256",
+        "parse_parquet",
+        "exact_filter"
+      ],
+      "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+      "raw_recovery": "available"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/evidence/7",
+    "category": "provenance",
+    "before": {
+      "id": "evidence_08",
+      "source_ref": "source_01",
+      "record_id": "ATB 2024 v4.0.0:data row 151047",
+      "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+      "retrieved_at": "2026-11-21T00:00:00Z",
+      "effective_at": null,
+      "transformations": [
+        "verify_sha256",
+        "parse_parquet",
+        "exact_filter"
+      ],
+      "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+      "raw_recovery": "available"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/evidence/8",
+    "category": "provenance",
+    "before": {
+      "id": "evidence_09",
+      "source_ref": "source_01",
+      "record_id": "ATB 2024 v4.0.0:data row 151050",
+      "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+      "retrieved_at": "2026-11-21T00:00:00Z",
+      "effective_at": null,
+      "transformations": [
+        "verify_sha256",
+        "parse_parquet",
+        "exact_filter"
+      ],
+      "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+      "raw_recovery": "available"
+    }
+  },
+  {
+    "operation": "remove",
+    "pointer": "/steps/1/envelope/evidence/9",
+    "category": "provenance",
+    "before": {
+      "id": "evidence_10",
+      "source_ref": "source_01",
+      "record_id": "ATB 2024 v4.0.0:data row 151054",
+      "locator": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2024/v4.0.0/ATBe.parquet",
+      "retrieved_at": "2026-11-21T00:00:00Z",
+      "effective_at": null,
+      "transformations": [
+        "verify_sha256",
+        "parse_parquet",
+        "exact_filter"
+      ],
+      "payload_hash": "13047eac66774851e861c3e9fa45c52d8b7f819cd3f21b1a41762125f466690e",
+      "raw_recovery": "available"
+    }
+  }
+]

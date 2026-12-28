@@ -21,8 +21,12 @@ class DoeMcpError(Exception):
 class SourceUnavailable(DoeMcpError):
     code = "SourceUnavailable"
 
-    def __init__(self, msg: str, status: int | None = None) -> None:
+    def __init__(self, msg: str, status: int | None = None, *,
+                 retry_after_seconds: int | None = None,
+                 transport_error: str | None = None) -> None:
         super().__init__(msg)
+        self.retry_after_seconds = retry_after_seconds
+        self.transport_error = transport_error
         self.status = status
         """The HTTP status behind this, when there was one.
 

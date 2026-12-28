@@ -1,0 +1,21 @@
+{
+  "application": "energy-assumptions",
+  "mode": "recorded",
+  "files": [
+    {
+      "file": "assumptions.csv",
+      "bytes": 1445,
+      "sha256": "c81f7c26c034cb9ac2e59f53b574d995273c69b9dbcdd602b2f3e09e0d3e4fef"
+    },
+    {
+      "file": "assumptions.json",
+      "bytes": 4698,
+      "sha256": "fbe64434940f50177ac3faf267e6bc7796df72de45b9ec47964637f931248c20"
+    },
+    {
+      "file": "report.json",
+      "bytes": 44356,
+      "sha256": "af3776e805ac4fc5ff0d966d62fbd90d4f4e3351830f6b0f514c0bd5ee76ce38"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "note": "Recorded live from the anonymous DOE Data Explorer API by tools/record_fixtures.py --gdr-discovery. GDR FORGE discovery and nonexistent repository control. Historical recordings preserved; metadata only.",
+  "recorded_at": "2026-12-25T06:23:03.692856+00:00",
+  "redaction": "Email addresses replaced with redacted@example.invalid and credential values with 'redacted' at record time. Field shapes and lengths are otherwise the publisher's.",
+  "interactions": [
+    {
+      "url": "https://www.osti.gov/dataexplorer/api/v1/records",
+      "params": {
+        "site_ownership_code": "DOE-GDR",
+        "q": "FORGE",
+        "rows": "3",
+        "page": "1"
+      },
+      "headers": {
+        "content-type": "application/json",
+        "link": "<https://www.osti.gov/dataexplorer/api/v1/records?q=FORGE&site_ownership_code=DOE-GDR&page=2&rows=3>; rel=\"next\", <https://www.osti.gov/dataexplorer/api/v1/records?q=FORGE&site_ownership_code=DOE-GDR&page=92&rows=3>; rel=\"last\"",
+        "x-total-count": "275"
+      },
+      "body": [
+        {
+          "language": "English",
+          "entry_date": "2019-11-16T19:23:39Z",
+          "contributing_organizations": "Sandia National Laboratories",
+          "country_publication": "United States",
+          "doi": "https://doi.org/10.15121/1287558",
+          "description": "A zip file containing two ArcGIS polygons of the FORGE site located in Fallon, Nevada. FallonFORGE3DGeologicModelRange is the 3D geologic model range and FallonFORGESite is the FORGE site location.",
+          "availability": "redacted@example.invalid",
+          "title": "Fallon FORGE: ArcGIS Site Location and Geologic Model Range Polygons",
+          "publication_date": "2016-02-29T19:00:00Z",
+          "site_ownership_code": "DOE-GDR",
+          "osti_id": "1287558",
+          "product_type": "Dataset",
+          "authors": [
+            "Blankenship, Doug [Sandia National Laboratories]"
+          ],
+          "subjects": [
+            "15 GEOTHERMAL ENERGY",
+            "ArcGIS",
+            "EGS",
+            "Fallon",
+            "FORGE",
+            "geologic",
+            "geology",
+            "geospatial data",
+            "geothermal",
+            "GIS",
+            "location",
+            "model",
+            "Nevada",
+            "polygon",
+            "project file",
+            "shapefile",
+            "site",
+            "site boundaries",
+            "site location"
+          ],
+          "contributing_org": "Sandia National Laboratories",
+          "product_number": "784",
+          "site_url": "https://gdr.openei.org/submissions/784",
+          "doe_contract_number": "; ",
+          "sponsor_orgs": [
+            "USDOE Office of Energy Efficiency and Renewable Energy (EERE), Geothermal Technologies Program (EE-2C)"
+          ],
+          "research_orgs": [
+            "DOE Geothermal Data Repository",
+            "Sandia National Laboratories"
+          ],
+          "links": [
+            {
+              "rel": "citation",
+              "href": "https://www.osti.gov/dataexplorer/biblio/1287558"
+            },
+            {
+              "rel": "fulltext",
+              "href": "https://www.osti.gov/dataexplorer/servlets/purl/1287558"
+            }
+          ]
+        },
+        {
+          "language": "English",
+          "entry_date": "2019-11-16T19:01:29Z",
+          "contributing_organizations": "Sandia National Laboratories",
+          "country_publication": "United States",
+          "doi": "https://doi.org/10.15121/1254445",
+          "description": "Geologic ArcGIS data of West Flank Coso, Ca FORGE site from a unpublished map by Rich Whitmarsh. The zip file includes a DEM, hillshade and four shapefiles of the general outlines of FORGE area.",
+          "availability": "redacted@example.invalid",
+          "title": "West Flank Coso FORGE Digital Elevation Model and Geology Shapefiles",
+          "publication_date": "2015-12-20T19:00:00Z",
+          "site_ownership_code": "DOE-GDR",
+          "osti_id": "1254445",
+          "product_type": "Dataset",
+          "authors": [
+            "Blankenship, Doug [Sandia National Laboratories]"
+          ],
+          "subjects": [
+            "15 GEOTHERMAL ENERGY",
+            "3D model",
+            "ArcGIS data",
+            "boundaries",
+            "boundary",
+            "California",
+            "Coso",
+            "DEM",
+            "digital elevation model",
+            "EGS",
+            "FORGE",
+            "Geologic map",
+            "geology",
+            "geospatial data",
+            "geothermal",
+            "hillshade",
+            "LiDAR",
+            "remote sensing",
+            "shape file",
+            "shapefile",
+            "site map",
+            "west flank",
+            "West Flank Coso"
+          ],
+          "contributing_org": "Sandia National Laboratories",
+          "product_number": "668",
+          "site_url": "https://gdr.openei.org/submissions/668",
+          "doe_contract_number": "; ",
+          "sponsor_orgs": [
+            "USDOE Office of Energy Efficiency and Renewable Energy (EERE), Geothermal Technologies Program (EE-2C)"
+          ],
+          "research_orgs": [
+            "DOE Geothermal Data Repository",
+            "Sandia National Laboratories"
+          ],
+          "links": [
+            {
+              "rel": "citation",
+              "href": "https://www.osti.gov/dataexplorer/biblio/1254445"
+            },
+            {
+              "rel": "fulltext",
+              "href": "https://www.osti.gov/dataexplorer/servlets/purl/1254445"
+            }
+          ]
+        },
+        {
+          "language": "English",
+          "entry_date": "2022-01-12T17:26:38Z",
+          "contributing_organizations": "Golder Associates Inc.",
+          "country_publication": "United States",
+          "doi": "https://doi.org/10.15121/1787506",
+          "description": "The FORGE team is making these fracture models available to researchers wanting a set of natural fractures in the FORGE reservoir for use in their own modeling work. They have been used to predict stimulation distances during hydraulic stimulation at the open toe section of well 16A(78)-32. This is a simplified DFN (discrete fracture network) dataset, that was generated using FracMan, for Utah FORGE well 16A(78)-32. A short, well-illustrated, report describing the data is also included in the provided archive file.",
+          "availability": "redacted@example.invalid",
+          "title": "Utah FORGE Well 16A(78)-32 Simplified Discrete Fracture Network Data",
+          "publication_date": "2021-05-31T20:00:00Z",
+          "site_ownership_code": "DOE-GDR",
+          "osti_id": "1787506",
+          "product_type": "Dataset",
+          "authors": [
+            "Finnila, Aleta [Golder Associates Inc.]"
+          ],
+          "subjects": [
+            "15 GEOTHERMAL ENERGY",
+            "CSV",
+            "DFN",
+            "discrete fracture network",
+            "drilling",
+            "EGS",
+            "energy",
+            "Engineered Geothermal System",
+            "engineering",
+            "Enhanced Geothermal System",
+            "FORGE",
+            "FracMan",
+            "fracturing",
+            "geothermal",
+            "hydraulic",
+            "Milford",
+            "model",
+            "modeling",
+            "pressure",
+            "processed data",
+            "reservoir",
+            "Roosevelt Hot Springs",
+            "Roosevelt Hot Springs Geothermal Site",
+            "stimulation",
+            "Utah",
+            "Utah FORGE",
+            "Utah geothermal",
+            "well",
+            "well 16A78-32"
+          ],
+          "contributing_org": "Golder Associates Inc.",
+          "product_number": "1317",
+          "site_url": "https://gdr.openei.org/submissions/1317",
+          "doe_contract_number": "EE0007080; ",
+          "sponsor_orgs": [
+            "USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Geothermal Technologies Program (EE-4G)"
+          ],
+          "research_orgs": [
+            "DOE Geothermal Data Repository",
+            "Golder Associates Inc."
+          ],
+          "links": [
+            {
+              "rel": "citation",
+              "href": "https://www.osti.gov/dataexplorer/biblio/1787506"
+            },
+            {
+              "rel": "fulltext",
+              "href": "https://www.osti.gov/dataexplorer/servlets/purl/1787506"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.osti.gov/dataexplorer/api/v1/records",
+      "params": {
+        "site_ownership_code": "DOE-MCP-NONEXISTENT-CONTROL",
+        "rows": "3",
+        "page": "1"
+      },
+      "headers": {
+        "content-type": "application/json",
+        "x-total-count": "0"
+      },
+      "body": []
+    }
+  ]
+}

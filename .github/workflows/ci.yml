@@ -57,15 +57,10 @@ jobs:
         # publisher responses, so a failure is this project's fault.
         run: python -m pytest
 
-      - name: Preflight installed wheels with and without energy technology extras
+      - name: Build source release and verify fresh installations
         run: |
-          uv build --wheel --out-dir /tmp/doe-preflight-wheel
-          python tools/check_preflight_wheel.py /tmp/doe-preflight-wheel/*.whl
-          uv venv /tmp/doe-installed
-          for wheel_file in /tmp/doe-preflight-wheel/*.whl; do
-            uv pip install --python /tmp/doe-installed/bin/python "${wheel_file}[energy-tech]"
-          done
-          /tmp/doe-installed/bin/python tools/check_installed.py
+          uv pip install build==1.3.0 hatchling==1.27.0
+          python tools/prepare_release.py --output /tmp/doe-release
 
       - name: Compare published demo downloads with recorded CLI exports
         run: python tools/check_demo_exports.py

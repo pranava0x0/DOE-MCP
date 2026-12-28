@@ -11,7 +11,7 @@ def navigation(entries: list[tuple[str, str, int]], *, context: str = "", topbar
     destinations = [("index.html#overview-demos", "Demos"), ("applications.html", "Applications"),
                     ("index.html#start-install", "Install"), ("index.html#registry-sources", "Sources"),
                     ("guide.html", "Guide"), ("reference.html", "Tool reference"),
-                    ("evaluation-example.html", "Evaluation"), ("backlog.html", "Project backlog")]
+                    ("evaluation-example.html", "Evaluation")]
     if home:
         destinations = [pair for pair in destinations if not pair[0].startswith("index.html#")]
     site = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in destinations)
