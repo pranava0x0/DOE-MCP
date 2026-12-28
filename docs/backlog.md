@@ -28,7 +28,7 @@ when its dependency, credential or operating boundary requires one.
 
 | Status | Change | Evidence |
 |---|---|---|
-| Done | DNS connection pinning and credential safeguards.| [PR 19](https://github.com/pranava0x0/DOE-MCP/pull/19) |
+| Done | DNS connection pinning and credential safeguards. | [PR 19](https://github.com/pranava0x0/DOE-MCP/pull/19) |
 | Done | Search metadata, llms.txt, site journeys and CI checks. | [PR 20](https://github.com/pranava0x0/DOE-MCP/pull/20) |
 | Done | Forecast benchmark, weather packages and Federal Register notice tracker. Regulations.gov remained gated. | [PR 21](https://github.com/pranava0x0/DOE-MCP/pull/21) |
 | Done | GCAM comparison receipts across fields and region conventions. | [PR 22](https://github.com/pranava0x0/DOE-MCP/pull/22) |

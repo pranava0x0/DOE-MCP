@@ -142,8 +142,7 @@ def test_no_recorded_fixture_carries_a_real_email_address():
     """Government APIs return people's contact details, and this repository
     commits recorded responses publicly. Those are two different acts.
 
-    Redaction happens at
-    record time in `RecordingFetcher`; this test is what makes a regression
+    Redaction happens at record time in `RecordingFetcher`; this test is what makes a regression
     in that visible instead of silent.
     """
     import re
